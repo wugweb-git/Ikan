@@ -1,88 +1,121 @@
 # iKan Health — Project Structure
 
-> **Last updated**: 2026-09-21 (codebase separation, branch `restructure/codebase-separation`)
-> **Audience**: All developers
+> **Audience**: All developers & AI agents contributing to iKan.
+> **Key Principle**: Dual-repository architecture (`ikan` for WordPress Marketing & Clinical Authority; `ikan2` for Member PWA & Android Shell).
 
-The frontend is split into three **surfaces** that never share UI — `admin/`, and the two
-product surfaces `product/app/` and `product/site/` — plus one **non-UI** layer they all import. The split is enforced by a lint boundary
-(`eslint.config.js`, counted by `npm run lint:boundary` in CI).
+The frontend and CMS surfaces are separated by strict boundary rules to prevent unwanted coupling.
 
 ---
 
-## Root
+## 1. High-Level Workspace Structure
 
 ```
-/
-├── CLAUDE.md · AGENTS.md    # AI/developer rules (read every session)
-├── README.md
-├── index.html               # the only Vite entry (GA tag, OG/Twitter meta)
-├── vite.config.ts · tsconfig.json · eslint.config.js · package.json
-├── vercel.json              # SPA rewrites, headers, git deploy branches
-├── scripts/                 # ratchets + guarded deploy scripts; baselines/ holds each ratchet's number
-├── public/                  # static files served at /
-├── docs/                    # all other documentation: PENDING, CHANGELOG, SESSIONS, BUILD, BRAND, GOVERNANCE, architecture… (archive/ = superseded)
-├── dev/                     # dev-only harness pages (vite dev → /dev/<name>.html); not built
-└── src/
+ikan/
+├── AGENTS.md · CLAUDE.md      # Operating rules, stack specification, clinical guidelines
+├── README.md                  # Ecosystem overview, architecture, and deployment guide
+├── index.html                 # Vite HTML entry point (GA tag, typography tokens, OG meta)
+├── vite.config.ts             # Vite build pipeline and alias resolution
+├── tsconfig.json              # TypeScript compilation configuration
+├── eslint.config.js           # Lint configuration and boundary enforcement
+├── package.json               # Node packages and ratchet verification scripts
+├── scripts/                   # Verification ratchets & deployment automation
+│   ├── deploy-prod.sh         # Production deploy script to Hostinger Cloud
+│   ├── deploy-guard.sh        # Safety verification guard
+│   ├── baselines/             # Ratchet baseline counters (typecheck, rawhex, etc.)
+│   ├── check-design-compliance.mjs # Cross-repo design and PWA compliance checks
+│   ├── sync-design-tokens.mjs # Synchronizes design tokens from ikan2
+│   └── update-theme-manifest.mjs   # Generates theme-manifest.json for Vite assets
+├── docs/                      # Architectural specs, governance rules, and clinical audits
+│   ├── ARCHITECTURE.md        # Deep-dive two-tier architecture specification
+│   ├── PROJECT-STRUCTURE.md   # This document
+│   ├── GOVERNANCE.md          # Engineering rules, lessons learned, and incident retros
+│   ├── PENDING.md             # Active engineering backlogs
+│   ├── CHANGELOG.md           # Dated production release history
+│   ├── SESSIONS.md            # Multi-agent session protocol
+│   └── systems/               # Specific system technical audits and notes
+└── src/                       # Application source code
 ```
 
-## src/
+---
 
-Every surface is organised **by feature**: each feature folder holds its screens,
-components, hooks and helpers together. `shell/` is the frame (routing, login,
-navigation); `ui/` is the surface's own design system, including its stylesheet.
+## 2. Source Code Organization (`src/`)
 
 ```
 src/
-├── App.tsx                # composition root — routes admin, app and site
-├── main.tsx               # entry; loads product/site/ui/styles/index.css
+├── App.tsx                    # Composition root: routing dispatcher, provider tree, MemberRedirect
+├── main.tsx                   # Client entry: loads design styles and mounts React DOM
 │
-├── admin/                 # STAFF surface — ikanhealth.in/admin, server-verified admins only
-│   ├── shell/             # AdminDashboard (frame + router), AdminGate, login, header, SideNav,
-│   │                      #   sections.ts = the ONE list of admin sections (nav, search, routes)
-│   ├── ui/                # primitives · kit/ (DataTable, Empty/Error/Loading states,
-│   │                      #   ConfirmDialog, EntityEditPage, LandingCopyForm, FormField…) ·
-│   │                      #   hooks/ (useAdminResource, useUnsavedChanges…) · lib/ · styles/
-│   ├── block-builder/     # programme builder (+ model/ = the block model, DayComposer)
-│   ├── block-types/ · programs/ · assessments/ · recommendations/ · check-ins/ · catalog/
-│   ├── resources/ · media/ · consultations/ · users/ · communication/ · analytics/
-│   ├── payments/ · settings/ · system/ (KV audit; backup + CRUD tools kept unwired)
-│   └── engines/           # scoring + recommendation engines (admin's copy)
+├── admin/                     # CLINICAL & ADMIN SURFACE — ikanhealth.in/admin
+│   ├── shell/                 # AdminDashboard layout, routing, AdminGate, navigation
+│   ├── ui/                    # Shared administrative primitives, DataTable, kit
+│   ├── block-builder/         # Curriculum day composer and block editors
+│   ├── block-types/           # Block definitions (check-in scales, exercises, reflections)
+│   ├── programs/              # Equip program editor and preview players
+│   ├── assessments/           # Clinical assessment editor and scoring inspection
+│   └── engines/               # Clinical scoring and recommendation rule engines
 │
 ├── product/
-│   ├── site/              # MARKETING + policy — static pages for ikanhealth.in
-│   │   ├── pages/         # homepage/ sections, About, FAQ, Contact, LegalPage (4 policies),
-│   │   │                  #   Sitemap, static Assessments/Equip/Consultation, NotFound
-│   │   ├── ui/            # Footer, public nav, PageHero, Container, SiteLink, primitives,
-│   │   │                  #   blocks/, hooks/, lib/ (sanitize), styles/ (product stylesheet)
-│   │   └── content/       # cms-defaults.ts (page copy) · nav.ts (every nav list) ·
-│   │                      #   site-settings.ts · catalog.ts + data/ (frozen public catalogue,
-│   │                      #   refreshed by scripts/snapshot-site-data.mjs) · app-origin.ts · assets/
-│   └── app/               # MEMBER app (legacy — members use app.ikanhealth.in; cleanup deferred)
-│       ├── shell/         # route guard, login, error boundary, offline, security, navigation/
-│       ├── ui/            # app's own UI (primitives, blocks/, svg/, hooks/, lib/)
-│       ├── dashboard/ · assessments/ · programs/ (player + BlockRenderer + block-model/)
-│       ├── journal/ · resources/ · consultations/ · account/ · onboarding/
-│       └── payments/ · integrations/ · notifications/ · safety/ · engines/
+│   ├── site/                  # MARKETING, CMS & THEME SURFACE — ikanhealth.in
+│   │   ├── pages/             # Public pages (Homepage, About, Services, Assessments, Equip,
+│   │   │                      #   Consultation, Resources, FAQ, Legal, BurnoutCostCalculator,
+│   │   │                      #   TherapistPartnership, ProfessionalApplication)
+│   │   ├── ui/                # Marketing UI kit (Header, Footer, PageHero, Container, Icon)
+│   │   ├── content/           # Static content catalogs, CMS defaults, and navigation lists
+│   │   └── themes/demo/       # WordPress Block Theme 'demo' deployed to Hostinger:
+│   │       ├── style.css      # Theme definition header & core WordPress styles
+│   │       ├── theme.json     # Full-site editing tokens (colors, typography, spacing)
+│   │       ├── functions.php  # Theme setup, Vite asset enqueuing, script translations
+│   │       ├── composer.json  # Theme PHP dependencies
+│   │       ├── templates/     # Full Site Editing templates (index.html, single.html, etc.)
+│   │       ├── parts/         # Block template parts (header.html, footer.html)
+│   │       ├── includes/      # Core clinical backend architecture:
+│   │       │   ├── class-ikan-db-schema.php      # Custom MySQL schema (wp_ikan_*)
+│   │       │   ├── class-ikan-interim-sync.php   # Login sync worker & Action Scheduler
+│   │       │   ├── class-ikan-scf-fields.php     # Secure Custom Fields on wp_users
+│   │       │   ├── class-ikan-clinical-admin.php # iKAN Clinical admin dashboard menu
+│   │       │   └── class-ikan-rest-api.php       # Custom REST endpoints for resources & sync
+│   │       └── assets/        # Theme stylesheets, Storybook link, and static icons
+│   │
+│   ├── org/                   # B2B WORKPLACE ORGANIZATIONAL PORTAL — ikanhealth.in/org
+│   │   ├── OrgPortal.tsx      # Corporate workplace burnout and wellness dashboard
+│   │   ├── api.ts             # Organizational analytics and cohort endpoints
+│   │   └── auth.tsx           # Enterprise authentication flow
+│   │
+│   └── app/                   # MEMBER APP (LEGACY SHELL / REDIRECT BRIDGE)
+│       └── shell/             # Maintained for architectural compatibility and clean redirects:
+│                              # Authenticated member routes (/dashboard, /login, /signup,
+│                              # /timeline, /learning-diary) redirect to app.ikanhealth.in (ikan2)
 │
-├── shared/                # ONLY runtime singletons — must exist once
-│   ├── api/               # api.ts (apiClient), api-types, supabase.ts, supabase-info,
-│   │                      #   user-storage, and api's two helpers
-│   └── state/             # AuthContext, NotificationContext
-│
-└── supabase/functions/server/   # the edge function (Deno/Hono) — deployed separately
+└── shared/                    # SINGLETON INFRASTRUCTURE (No shared UI)
+    ├── api/                   # API clients, TypeScript definitions, storage helpers
+    └── state/                 # Authentication and notification context providers
 ```
 
-## The boundary rules
+---
 
-| from | may import | may NOT import |
+## 3. Surface Boundary Rules
+
+Boundary rules are enforced by linting (`npm run lint:boundary`) to prevent tight coupling across disparate surfaces:
+
+| Surface | May Import | May NOT Import |
 |---|---|---|
-| `admin/` | itself, `shared/` | `product/` — except `product/app/programs/BlockRenderer` and `product/app/programs/ProgramPlayer`, allowed by name so admin previews match what members see |
-| `product/app/` | itself, `shared/` | `admin/`, `product/site/` |
-| `product/site/` | itself, `shared/` | `admin/`, `product/app/` |
-| `shared/` | itself | any surface |
+| `admin/` | Itself, `shared/` | `product/site/`, `product/org/` (except program renderers for preview) |
+| `product/site/` | Itself, `shared/` | `admin/`, `product/app/` |
+| `product/org/` | Itself, `shared/` | `admin/`, `product/app/` |
+| `product/app/` | Itself, `shared/` | `admin/`, `product/site/` |
+| `shared/` | Itself only | Any surface (`admin/`, `product/`) |
 
-`App.tsx` is exempt: it is the composition root that mounts all three.
+*Note: `App.tsx` serves as the composition root and is exempt from boundary restrictions.*
 
-**No UI or styles are shared.** admin/ and product/site each own their stylesheet; `shared/` holds no UI. Anything two surfaces need that is not a runtime singleton is copied into each. Where two surfaces need the same primitive, each holds its
-own copy (`admin/ui/button.tsx`, `product/app/ui/button.tsx`, `product/site/ui/button.tsx`).
-They may drift — that is the point.
+---
+
+## 4. Relationship with the Child Repository (`ikan2`)
+
+- **`ikan` (This Repo)**:
+  - Manages the authoritative data layer, public marketing funnels, and enterprise corporate offerings.
+  - Houses the WordPress theme, custom MySQL clinical tables, and FluentCRM automated communication sequences.
+- **`ikan2` (Child Repo)**:
+  - Repository location: `https://github.com/wugweb-git/ikan2` (Local: `/Users/abcom/Documents/GitHub/ikan2`).
+  - Implements the complete Google Material 3 (M3) design system.
+  - Powers `https://app.ikanhealth.in` and compiles to Android APK/AAB via Capacitor.
+  - Acts as the client test-taker and daily journal shock absorber, unmarshaling data into `ikan` on user login.

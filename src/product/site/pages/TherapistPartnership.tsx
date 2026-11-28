@@ -132,10 +132,10 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
   ];
 
   return (
-    <div className={`ikan2-theme ikan2-type accent-calm site-page-below-nav therapist-alignment-page ${className}`} style={{ fontFamily: 'var(--font-sans)', background: '#FAF9F6', color: '#151515' }}>
+    <div className={`ikan2-theme ikan2-type accent-calm site-page-below-nav therapist-alignment-page ${className}`} style={{ fontFamily: 'var(--font-sans)', background: 'var(--color-bg-base)', color: 'var(--color-text-main)' }}>
 
       {/* ── 1. Hero Section ── */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-200/70" style={{ background: 'radial-gradient(100% 85% at 50% 0%, #F5F1EA 0%, #FAF9F6 100%)' }}>
+      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-200/70" style={{ background: 'radial-gradient(100% 85% at 50% 0%, var(--color-bg-muted) 0%, var(--color-bg-base) 100%)' }}>
         {/* Ambient Glows */}
         <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-teal-100/40 blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-100/40 blur-3xl pointer-events-none" aria-hidden="true" />
@@ -388,7 +388,7 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
       </section>
 
       {/* ── 3. End-to-End Journey (Step-by-Step Interactive Flow) ── */}
-      <section className="py-16 md:py-24 bg-[#FAF9F6] border-b border-gray-200/70">
+      <section className="py-16 md:py-24 bg-[var(--color-bg-base)] border-b border-gray-200/70">
         <div className="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mx-auto text-center mb-16">
@@ -533,7 +533,7 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
 
             {/* Gale-Shapley Algorithm Illustration Card */}
             <div className="lg:col-span-6">
-              <div className="bg-[#FAF9F6] p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-md">
+              <div className="bg-[var(--color-bg-base)] p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-md">
                 <div className="flex items-center justify-between pb-4 mb-5 border-b border-gray-200/80">
                   <span className="text-xs font-bold uppercase tracking-wider text-teal-800">Bilateral Deferred Acceptance (Gale-Shapley)</span>
                   <span className="text-[11px] font-semibold text-gray-500">Mutual Compatibility</span>
@@ -591,7 +591,7 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
       </section>
 
       {/* ── 5. The Integrated Care Ecosystem (Therapy + Self-Care) ── */}
-      <section className="py-16 md:py-24 bg-[#F5F2EB] border-b border-gray-200/70">
+      <section className="py-16 md:py-24 bg-[var(--color-bg-muted)] border-b border-gray-200/70">
         <div className="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mx-auto text-center mb-16">
@@ -703,7 +703,7 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
             </p>
           </div>
 
-          <div className="bg-[#FAF9F6] rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200/90 shadow-lg">
+          <div className="bg-[var(--color-bg-base)] rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200/90 shadow-lg">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               
               {/* Controls Column */}
@@ -834,7 +834,7 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
       </section>
 
       {/* ── 7. Side-by-Side Comparison Grid ── */}
-      <section className="py-16 md:py-24 bg-[#FAF9F6] border-b border-gray-200/70">
+      <section className="py-16 md:py-24 bg-[var(--color-bg-base)] border-b border-gray-200/70">
         <div className="site-container max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-2xl mx-auto text-center mb-16">
@@ -1004,7 +1004,7 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
       </section>
 
       {/* ── 9. Deep Co-Founder FAQ Accordion (From Alignment Workbook) ── */}
-      <section className="py-16 md:py-24 bg-[#FAF9F6] border-b border-gray-200/70">
+      <section className="py-16 md:py-24 bg-[var(--color-bg-base)] border-b border-gray-200/70">
         <div className="site-container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-14">
