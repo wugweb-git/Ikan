@@ -112,6 +112,7 @@ export interface EquipProgramBlock {
 export interface EquipProgramDay {
   day_number: number;
   title: string;
+  subtitle?: string;
   description?: string;
   image_url?: string;
   day_type?: string;

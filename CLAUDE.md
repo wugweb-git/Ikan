@@ -85,16 +85,17 @@ purges LiteSpeed & CDN caches, and verifies live HTTP 200 smoke tests across all
 
 ---
 
-**Why this is not optional.** `vercel deploy --prod` ships whatever branch is checked out, and a
-stale branch builds, passes every ratchet and reports `● Ready`. On 2026-09-15 a session opened on
-`page-manager-remove-admin` — already merged, 19 commits behind — and deploying it would have
-rolled back the brand-mark unification, the mobile onboarding screens, the Hero Banner removal and
-two merged PRs. The same day the edge function was found five days stale: those features had been
-removed and the frontend redeployed, but their backend routes were still live. The two deploy
-independently and nothing links them — `deploy-edge.sh` downloads the live function first, so its
-rollback restores what was actually running rather than a guessed commit.
+## Why Guarded Deployment Is Not Optional
 
-`.vercel/` is gitignored and holds the local project link. The team is `wugweb` (team ID `team_8QvHezSgBzUD4STdma9lk5UF`).
+`scripts/deploy-prod.sh` and `scripts/deploy-guard.sh` guarantee that only verified, clean code on the `wordpress` branch is ever pushed and synced to the Hostinger production server. 
+
+On 2026-09-15 a session opened on an un-merged, stale branch 19 commits behind production; deploying it would have rolled back crucial features. The deploy guard prevents this by strictly enforcing:
+1. Current branch must be `wordpress`.
+2. Working tree must be clean with no uncommitted changes in shipping paths.
+3. Local branch must be exactly level with `origin/wordpress`.
+4. CI checks and all design/typecheck/contrast/raw-hex/a11y/boundary ratchets must be green.
+
+Theme and asset synchronization to Hostinger Cloud (`u544169507@46.28.45.135:65002`) handles cache invalidation and smoke testing across all core endpoints automatically.
 
 ---
 

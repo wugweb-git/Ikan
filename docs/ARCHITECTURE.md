@@ -1,110 +1,132 @@
-# iKan Health — Architecture Overview
+# iKan Health — Comprehensive Architecture Overview
 
-> **Last updated**: July 2026
-> **Audience**: All developers contributing to iKan
-
----
-
-## Tech Stack
-
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| **Frontend** | React + TypeScript | React 18.3.1, TS 5 |
-| **Styling** | Tailwind CSS v4 + Radix UI | 4.1.12 |
-| **Animation** | Framer Motion | 12.x |
-| **Build** | Vite | 6.3.5 |
-| **Backend** | Supabase Edge Functions (Deno + Hono) | single function |
-| **Database** | Supabase Postgres (KV table) | `kv_store_cc205da9` |
-| **Auth** | Supabase Auth | v2, email confirmation ON |
-| **Deployment** | Vercel CLI (frontend) + Supabase CLI (backend), via `scripts/deploy-prod.sh` / `scripts/deploy-edge.sh` — see `docs/BUILD.md` | |
-| **Analytics** | Vercel Analytics + Speed Insights | |
+> **Audience**: Engineering Team, System Architects, AI Agents.
+> **Last Updated**: November 2026.
 
 ---
 
-## Three-Tier Architecture
+## 1. System Ecosystem & Dual-Repository Architecture
+
+iKan Health operates as a hybrid, distributed mental healthcare platform comprised of two dedicated repositories:
 
 ```
-Browser (React SPA / PWA)
-    |
-    |  HTTPS — Authorization: Bearer <jwt>
-    v
-Supabase Edge Function  (make-server-cc205da9)
-  Deno runtime, Hono router, one *-routes.ts module per area
-    |
-    |  Supabase client (service-role key)
-    v
-Supabase Postgres  (kv_store_cc205da9 table)
-  key TEXT PK  |  value JSONB  |  RLS enabled, no public policies
+                                  USER BROWSERS & CLIENTS
+                                             │
+             ┌───────────────────────────────┴───────────────────────────────┐
+             │                                                               │
+      Public Traffic & Leads                                     Enrolled Patients & Members
+             │                                                               │
+             ▼                                                               ▼
+   ┌───────────────────┐                                           ┌───────────────────┐
+   │       ikan        │                                           │       ikan2       │
+   │ (Parent / Hostinger) │                                        │ (Child / PWA App) │
+   │ ikanhealth.in     │                                           │ app.ikanhealth.in │
+   └─────────┬─────────┘                                           └─────────┬─────────┘
+             │                                                               │
+             │  • Marketing Pages & SEO (Rank Math)                          │  • Material 3 (M3) UI
+             │  • Burnout Calculator & Therapist Hub                         │  • Daily Mood & Journal
+             │  • Lead Capture (FluentCRM & Fluent Forms)                    │  • Equip Program Player
+             │  • WordPress Block Theme ('demo')                             │  • Clinical Assessments
+             │  • Authoritative MySQL DB (wp_ikan_*)                         │  • Capacitor Android Shell
+             │  • Action Scheduler Login Sync Worker                         │  • Supabase Interim Buffer
+             │                                                               │
+             │ ◄────────────────── Event-Driven State Sync ──────────────────┤
+             │     POST /wp-json/ikan/v1/sync/trigger or wp_login hook       │
+             └───────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Frontend Architecture
+## 2. Parent Repository: `ikan` (WordPress & Clinical Authority)
 
-### Manual routing (no React Router)
+### Infrastructure & Hosting
+- **Target URL**: `https://ikanhealth.in`
+- **Hosting**: Hostinger Cloud Enterprise (`46.28.45.135:65002`)
+- **Runtime Environment**: PHP 8.3, LiteSpeed Web Server, MySQL 8.0, Redis Object Cache.
+- **Git Branch**: `wordpress` (Production default branch).
 
-`src/App.tsx` is the single routing hub. It maintains `currentRoute` state and `handleNavigate()`. There is no `<Route>` or `<Link>` — every navigation is a function call.
+### Core Components
+1. **WordPress Block Theme (`demo`)**:
+   - Location: `src/product/site/themes/demo/`.
+   - Built as a Full Site Editing (FSE) block theme (`theme.json`, `templates/`, `parts/`).
+   - Dynamically enqueues production-compiled Vite assets (`dist/assets/`) mapped through `theme-manifest.json`.
+   - Adheres to the shared Google Material 3 typography (Sora and Manrope) and design tokens defined in `ikan2`.
 
-- Slug-based routes `/assessment/<slug>` and `/equip/<slug>` are parsed in three places in `App.tsx`: initial `useState`, `handleNavigate`, and the `popstate` listener.
-- Slug helpers: `src/product/app/ui/slug.ts` (`slugify`, `assessmentUrl`, `equipUrl`) — always build links with these.
-- Each slug route maps to the existing `/assessment-detail` / `/equip-detail` screen and passes the slug as the id.
-- Legacy `?id=<id>` URLs still resolve (backend tries id, then slug; assessment detail also has a client-side list fallback for resilience during deploys).
+2. **Authoritative Clinical Database Schema (`class-ikan-db-schema.php`)**:
+   Patient health data and longitudinal scores are stored in dedicated custom MySQL tables:
+   - `wp_ikan_assessment_results`: Stores completed clinical tests, raw item answers, calculated scores, and validated severity bands.
+   - `wp_ikan_program_progress`: Stores active Equip program state, completed days, module reflections, and user ratings.
+   - `wp_ikan_journals`: Stores encrypted daily mood entries, sleep metrics, and journal prompts.
+   - `wp_ikan_wellness_scores`: Stores composite wellness index evaluations over time.
 
-### Footer / hero layout
+3. **Secure Custom Fields (SCF) on Member Profiles (`class-ikan-scf-fields.php`)**:
+   Extends standard WordPress `wp_users` with 15 clinical fields grouped under `group_ikan_member_clinical`:
+   - Program Pacing: `current_program`, `program_id`, `program_current_day`, `program_status`, `last_active_at`, `last_journal_date`.
+   - Clinical Triaging: `latest_assessment`, `assessment_id`, `assessment_result_id`, `latest_score`, `latest_severity`, `scoring_matrix`, `clinical_risk_flag`.
+   - Longitudinal Wellness: `wellness_index_score`.
 
-`shouldShowFooter` in `src/App.tsx` controls both the footer and (via `isHeroRoute`) whether a page gets the desktop top offset. Detail routes are included so the hero sits flush to the top and the footer renders.
+4. **Event-Driven Member Synchronization Worker (`class-ikan-interim-sync.php`)**:
+   - Captures `wp_login` events and unmarshals user state asynchronously via Action Scheduler (`as_enqueue_async_action`).
+   - Exposes authenticated REST endpoint `POST /wp-json/ikan/v1/sync/trigger` to allow immediate PWA state flushing.
+   - Automatically synchronizes member tags into FluentCRM following strict canonical naming conventions.
 
-### Context providers (App.tsx order)
-
-`AuthProvider → NotificationProvider → PaymentProvider → JourneyProvider → GoogleFitProvider → SecurityProvider → (children)`
-
-### Content model
-
-Site page copy is code-only: it lives in `src/product/site/content/cms-defaults.ts` and is not fetched. The marketing site makes no reads beyond the professional-application form's category list: its assessment, equip and consultant pages render the build-time snapshot (`content/catalog.ts`), and the footer's contact details come from `content/site-settings.ts` rather than `/settings`. Its other network calls are the contact form, newsletter and application submissions. The Page Manager, `usePageContent` and the `/cms/pages` routes were removed (PR #14); leftover `cms_page:`/`page:` KV rows are dead and nothing reads them. In the member app, assessments, equip programs, settings and check-in scales are still dynamic, read from the KV store via the edge function.
-
-### Images / banners
-
-Hero/banner images come from record fields. Two historical data hazards:
-- Assessments referenced the discontinued `source.unsplash.com` (replaced with `images.unsplash.com`).
-- Equip cover images were Supabase Storage **signed URLs** that expire — prefer the public `image_url`; `EquipDetail` skips `/object/sign/` URLs, and the hero (`SectionHero` in the app, `PageHero variant="split"` on the site) logs an image failure and shows a neutral plate rather than a stock photo. Store **public** URLs going forward.
-
-Some equip bento sub-blocks (right-column items, "how it works" subtitle/footer) have no CMS data and fall back to generic defaults — populate them from the admin to make them program-specific.
-
-### SEO
-
-- `useSeo` (`src/product/site/ui/hooks/useSeo.ts`) sets title/description/canonical/OpenGraph/Twitter + JSON-LD per page. **Every public page calls it** as of 2026-10-03 — six did not, so their tab kept whatever title the previous route had set.
-- `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt` are static. The sitemap lists **10 URLs**: the marketing pages only. Assessment and equip slug URLs were removed on 2026-10-03 when `/assessment`, `/equip`, `/resource` and `/consultation` began 301-ing to `app.ikanhealth.in`, so there are no slugs here to keep in step any more.
-- Google Analytics gtag lives in the root `index.html` (the measurement id is hardcoded there).
-- Limitation: this is a client-rendered SPA. Googlebot renders JS, but non-JS social scrapers see only the static `index.html` tags. Prerendering/SSR is a future improvement for richer link previews.
-
----
-
-## Backend Architecture
-
-One deployed Supabase Edge Function (`make-server-cc205da9`) handles every route module. See `src/supabase/functions/server/CLAUDE.md` for the full backend guide and `docs/BACKEND-GUIDE.md` for the route reference.
-
-### KV key prefixes
-
-The canonical key-prefix table (including which prefixes are dead) lives in [`CLAUDE.md` → KV store model](../CLAUDE.md#kv-store-model) — don't copy it here. Records relate through fields inside the value, not through key structure.
+5. **Clinical Admin Dashboard Hub (`class-ikan-clinical-admin.php`)**:
+   - Accessible in WordPress Admin under **iKAN Clinical** (`wp-admin/admin.php?page=ikan-clinical`).
+   - Provides medical staff and clinical administrators with read-only overviews of patient progress, validated instrument registries, and cohort distributions.
 
 ---
 
-## Auth Architecture
+## 3. Child Repository: `ikan2` (Member PWA & Native Android App)
 
-- **Sign-up**: client-side `supabase.auth.signUp()` → Supabase sends a native confirmation email. Users must verify before accessing protected routes.
-- **Sign-in**: standard Supabase email+password. Wrong password returns an error — no silent account creation.
-- **Password reset**: `/reset-password` route (`src/product/app/account/ResetPassword.tsx`) handles the `PASSWORD_RECOVERY` session event.
-- **Google OAuth**: used for Google Fit linking via `supabase.auth.linkIdentity({ provider: 'google' })`. Supabase Auth has Google provider enabled.
-- **Security**: manual linking ON, PKCE flow. Leaked-password protection is **not** enabled.
+### Infrastructure & Hosting
+- **Target URL**: `https://app.ikanhealth.in`
+- **Hosting**: Supabase Cloud Edge + Cloudflare.
+- **Git Branch**: `main`.
+- **Framework**: React 18, TypeScript, Vite, Tailwind CSS v4, Google Material 3 Design Tokens.
+- **Native Shell**: Capacitor 6 (`com.ikan.wugweb` on Google Play Store).
+
+### Roles & Responsibilities
+- **Authenticated Experience**: Dedicated purely to enrolled members, active therapy clients, and corporate workplace program participants.
+- **Interim State Buffer**: Acts as a high-concurrency, low-latency buffer for user interactions (e.g. daily mood swipes, audio module playback).
+- **Offline First**: Utilizes local storage and IndexedDB via Capacitor storage plugins to ensure uninterrupted care access in low-connectivity areas.
 
 ---
 
-## Health Connect / Google Fit
+## 4. Locked Clinical Framework
 
-`src/product/app/integrations/GoogleFitContext.tsx` provides `useHealthConnect()` and `useGoogleFit()`. Data flows into `/health-connect/data` on the edge function and is stored under `hc_data:{userId}`. Native Android Health Connect uses a TWA bridge; web Google Fit uses OAuth + the Fit REST API (`src/product/app/integrations/google-fit.ts`).
+Clinical instruments and neurobehavioral algorithms are locked in source code to preserve clinical validity:
+
+| Focus Area | Instrument | Key Metrics | Validated Range & Action Cutoff |
+|---|---|---|---|
+| Depression | **PHQ-9** | 9 Items (0–3 scale) | 0–4: Minimal, 5–9: Mild, 10–14: Moderate, 15–19: Moderately Severe, 20–27: Severe |
+| Anxiety | **GAD-7** | 7 Items (0–3 scale) | 0–4: Minimal, 5–9: Mild, 10–14: Moderate, 15–21: Severe |
+| Perceived Stress | **PSS-10** | 10 Items (0–4 scale) | 0–13: Low Stress, 14–26: Moderate Stress, 27–40: High Stress |
+| Burnout | **BAT-23** | 23 Items (1–5 scale) | <2.59: Green (Healthy), 2.59–3.39: Orange (At Risk), ≥3.40: Red (Severe Burnout) |
+| Sleep Disturbance | **SCI** | 8 Items (0–4 scale) | ≤16: Probable Insomnia Disorder, >16: Normal Sleep |
+| Well-Being | **WHO-5** | 5 Items (0–5 scale) | <50%: Poor Well-Being (Depression Risk), ≥50%: Good Well-Being |
+
+### FluentCRM Tagging Standard
+Tags applied to member profiles follow the strict canonical pattern:
+`assess:{$CODE}:{$SEVERITY}` (e.g. `assess:BAT-23:Orange`, `assess:PHQ-9:Moderate`).
+Legacy unnormalized tags are scrubbed via automated cleanup routines.
 
 ---
 
-## Design System
+## 5. Deployment Architecture
 
-Tokens in `src/product/site/ui/styles/globals.css`. Brand standards in `/BRAND.md`. Code layout (`src/{admin,app,site,shared}`): `docs/PROJECT-STRUCTURE.md`.
+Deployments are executed exclusively through `bash scripts/deploy-prod.sh`. Direct manual FTP/SSH uploads or unverified pushes are strictly banned.
+
+```
+Developer / CI
+     │
+     ▼
+scripts/deploy-prod.sh
+     │
+     ├── 1. scripts/deploy-guard.sh (Branch = wordpress, clean working tree, CI green)
+     ├── 2. Vite Build & Manifest Generation (npm run build -> dist/assets/)
+     ├── 3. Composer dependency check (src/product/site/themes/demo/)
+     ├── 4. Rsync WordPress Theme to Hostinger
+     ├── 5. Rsync Vite Assets to Hostinger public_html/assets/
+     ├── 6. LiteSpeed Web Server Cache Flush
+     └── 7. Automated HTTP 200 Smoke Tests (12 routes)
+```
