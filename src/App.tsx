@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, lazy, Suspense, startTransitio
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { useTokens } from './product/app/shell/react-tokens';
 import { crossHostSignInUrl } from './product/app/shell/app-host';
-import { useIsMobile } from './admin/ui/hooks/useIsMobile';
+import { useIsMobile } from './shared/lib/useIsMobile';
 import { useMobileOptimizations, useMobileViewport, useMobileKeyboard } from './product/app/shell/useMobileOptimizations';
 import { AuthProvider, useAuth } from './shared/state/AuthContext';
 import { NotificationProvider, useNotifications } from './shared/state/NotificationContext';
@@ -180,7 +180,7 @@ import { Footer } from './product/site/ui/Footer';
 import { ErrorBoundary } from './product/app/ui/ErrorBoundary';
 import { ChunkErrorBoundary } from './product/app/shell/ChunkErrorBoundary';
 import { SecurityProvider } from './product/app/shell/SecurityProvider';
-import { usePublicSettings } from './admin/ui/hooks/usePublicSettings';
+import { usePublicSettings } from './shared/lib/usePublicSettings';
 const useCrisisSupport = () => ({ isVisible: false, triggerReason: null, hideCrisisSupport: () => {} });
 const CrisisSupport = () => null;
 import { SafePerformanceMonitor } from './product/app/shell/SafePerformanceMonitor';
