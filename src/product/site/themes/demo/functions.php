@@ -283,11 +283,27 @@ add_action( 'template_redirect', function() {
     'calculator'              => 'burnout-cost-calculator.php',
     'faq'                     => 'faq.php',
     'faqs'                    => 'faq.php',
+    'delete-account'          => 'delete-account.php',
+    'account-deletion'        => 'delete-account.php',
+    'delete-data'             => 'delete-data.php',
+    'delete-user-data'        => 'delete-data.php',
+    'delete-content'          => 'delete-data.php',
   ];
 
   if ( isset( $route_alias_templates[ $req_path ] ) ) {
     $tpl = locate_template( $route_alias_templates[ $req_path ] );
     if ( $tpl ) {
+      global $wp_query;
+      if ( $wp_query ) {
+        $wp_query->is_404 = false;
+      }
+      if ( in_array( $req_path, [ 'delete-account', 'account-deletion' ], true ) ) {
+        add_filter( 'pre_get_document_title', fn() => 'Delete Your Account — iKAN by Wugweb', 999 );
+        add_filter( 'rank_math/frontend/title', fn() => 'Delete Your Account — iKAN by Wugweb', 999 );
+      } elseif ( in_array( $req_path, [ 'delete-data', 'delete-user-data', 'delete-content' ], true ) ) {
+        add_filter( 'pre_get_document_title', fn() => 'Delete Your User Data — iKAN by Wugweb', 999 );
+        add_filter( 'rank_math/frontend/title', fn() => 'Delete Your User Data — iKAN by Wugweb', 999 );
+      }
       status_header( 200 );
       load_template( $tpl );
       exit;
@@ -430,6 +446,11 @@ add_filter( 'template_include', function( $template ) {
     'return-policy'            => 'return-policy.php',
     'returns'                  => 'return-policy.php',
     'workplace-privacy'        => 'workplace-privacy.php',
+    'delete-account'           => 'delete-account.php',
+    'account-deletion'         => 'delete-account.php',
+    'delete-data'              => 'delete-data.php',
+    'delete-user-data'         => 'delete-data.php',
+    'delete-content'           => 'delete-data.php',
     'partner'                  => 'partner.php',
     'join/partner'             => 'partner.php',
     'join/professional'        => 'partner.php',
