@@ -1,29 +1,21 @@
 import React, { useState, useMemo } from 'react';
 import {
   ShieldCheck,
-  Scale,
   Sliders,
-  CalendarCheck,
   Percent,
   Lock,
   CheckCircle2,
   XCircle,
   ArrowRight,
   ChevronDown,
-  Sparkles,
   UserCheck,
   HeartHandshake,
   FileCheck,
   Activity,
-  Clock,
-  CreditCard,
-  HelpCircle,
   Brain,
   BookOpen,
   Award,
   Check,
-  ShieldAlert,
-  Flame,
   CheckCircle
 } from 'lucide-react';
 import { useSeo } from '../ui/hooks/useSeo';
@@ -44,11 +36,9 @@ export function TherapistPartnership({ onNavigate, className = '' }: TherapistPa
   const [fee, setFee] = useState<number>(2000);
   const [sessions, setSessions] = useState<number>(20);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [activeTab, setActiveTab] = useState<'principles' | 'journey' | 'matching' | 'commercials' | 'safety'>('principles');
 
   const therapistNetSession = useMemo(() => Math.round(fee * 0.90), [fee]);
   const platformFeeSession = useMemo(() => Math.round(fee * 0.10), [fee]);
-  const monthlyGross = useMemo(() => fee * sessions, [fee, sessions]);
   const monthlyNet = useMemo(() => therapistNetSession * sessions, [therapistNetSession, sessions]);
   const annualNet = useMemo(() => monthlyNet * 12, [monthlyNet]);
 
