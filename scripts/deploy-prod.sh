@@ -84,6 +84,8 @@ URLS=(
   "https://ikanhealth.in/corporate/join/"
   "https://ikanhealth.in/corporate/portal/"
   "https://ikanhealth.in/faq/"
+  "https://ikanhealth.in/delete-account/"
+  "https://ikanhealth.in/delete-data/"
   "https://ikanhealth.in/storybook/"
 )
 
