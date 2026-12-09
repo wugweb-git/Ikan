@@ -4,6 +4,30 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-09] — SEO pass on Resources and CMS pages (Rank Math + RankWeb, no duplicates)
+
+### Added
+- `includes/class-ikan-media-schema.php`. Video Resources keep their YouTube link in `video_url`, which
+  RankWeb's video module never read (it scans the content only), so none had a VideoObject. The link is
+  now handed to RankWeb's own store (`_rankweb_videos`, after RankWeb's scan on save); RankWeb still prints
+  the one VideoObject and lists it in video-sitemap.xml. Missing upload dates take the post's date.
+  Audio Resources get one AudioObject in Rank Math's graph (neither plugin has one).
+
+### Changed (data, via wp-cli; not in this repo)
+- SEO titles: all 33 under 60 characters, RankWeb's rules (one " – iKAN Health" separator, no colons or
+  brackets). RankWeb wrote most; 18 were typed where its generator dropped hyphens ("PHQ 9", "Long Term")
+  or lower-cased after "?" ("? a Simple Guide"), or ran past 60. Typed titles are cleared from
+  `_rankweb_seo_auto`, so RankWeb leaves them alone.
+- Meta descriptions: 17 that were a bare first sentence (30–85 characters) rewritten to 120–160.
+- Focus keywords: 28 replaced (many were just "Mental Health").
+- Cover alt text and media-library description filled where empty.
+- Rank Math → Redirections: CMS aliases the theme served as duplicate 200s, each with its own canonical,
+  now 301 to the page in the sitemap: /about → /about-us/; /contact, /support → /contact-us/;
+  /terms, /terms-of-service, /legal/terms → /terms-of-use/; /privacy, /legal/privacy-policy →
+  /privacy-policy/; /legal/cancellation-policy → /cancellation-policy/; /refund-policy,
+  /legal/return-policy → /return-policy/; /legal/workplace-privacy → /workplace-privacy/; /faqs → /faq/.
+  The app's About, FAQ, Contact and legal pages name these website pages as canonical (ikan2).
+
 ## [2026-12-09] — Resources: app is the source of truth; media, FAQ schema, cache purge
 
 ### Fixed
