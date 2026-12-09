@@ -4,6 +4,30 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-09] — SEO audit (wugweb-seo page check on all 68 sitemap URLs)
+
+### Fixed
+- **Two `<title>` elements on 48 pages** (every post, category archive, /join, /org). Pages built from block
+  templates get core's unconditional `_block_template_render_title_tag`, which Rank Math does not remove; it
+  is now removed when Rank Math is active (functions.php). org.php's hard-coded `<title>` and robots tag are
+  gone: Rank Math prints both (page 76 title and noindex stored in Rank Math, so it also leaves the sitemap).
+- The website's sitemap index listed app.ikanhealth.in/sitemap.xml (functions.php and
+  class-ikan-seo-analytics.php). An index may list only same-host sitemaps; the app sitemap stays in robots.txt.
+- robots.txt: `Disallow: /storybook/` (the static design-system build was crawlable).
+- homepage.php: 152 decorative mosaic photos had filler alt text ("Acceptance 1", "96% 2"); now `alt=""`.
+- `twitter:image:alt` added beside Rank Math's twitter:image (featured image alt, else the page title).
+
+### Changed (data and settings, via wp-cli)
+- Jetpack's Sitemaps module off: it published a second sitemap set (sitemap.xml, news-sitemap.xml, image
+  sitemaps) beside Rank Math's. /sitemap.xml and /news-sitemap.xml 301 to /sitemap_index.xml (Rank Math).
+- Category archives `noindex, follow` and out of the sitemap: they printed every article's full body with no H1.
+- Body H1s demoted to H2 on Terms, Privacy, Cancellation, Return, Legal and Join (each template has its own H1).
+  Backup: ~/domains/ikanhealth.in/ikan-backups/pages-h1-before-20261209.json.
+- Page SEO titles over 60 characters shortened (home, services, assessments, equip-programs, consultation,
+  burnout-cost-calculator, therapist-partnership).
+- Cover alt text: four still named an older article (#84, #85, #89, #91); all 33 now "Illustration for “<title>”",
+  with the media-library title and description to match.
+
 ## [2026-12-09] — SEO pass on Resources and CMS pages (Rank Math + RankWeb, no duplicates)
 
 ### Added

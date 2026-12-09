@@ -13,6 +13,30 @@ function demo_theme_menus() {
 }
 add_action( 'init', 'demo_theme_menus' );
 
+// One <title> per page. Rank Math moves WordPress's title tag into its own head block, but a page built from a
+// block template (single.html, index.html: posts and category archives) gets a second, unconditional one from core
+// (_block_template_render_title_tag), which Rank Math does not remove. Those pages printed two <title> elements.
+add_action( 'wp_head', function () {
+  if ( defined( 'RANK_MATH_VERSION' ) ) {
+    remove_action( 'wp_head', '_block_template_render_title_tag', 1 );
+  }
+}, 0 );
+
+// twitter:image:alt beside Rank Math's twitter:image (it prints og:image:alt only): the featured image's alt text on a
+// single item, else the page title.
+add_action( 'rank_math/opengraph/twitter', function ( $twitter ) {
+  $alt = '';
+  if ( is_singular() && has_post_thumbnail() ) {
+    $alt = (string) get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true );
+  }
+  if ( '' === trim( $alt ) ) {
+    $alt = wp_strip_all_tags( wp_get_document_title() );
+  }
+  if ( '' !== trim( $alt ) && is_object( $twitter ) && method_exists( $twitter, 'tag' ) ) {
+    $twitter->tag( 'twitter:image:alt', $alt );
+  }
+}, 99 );
+
 // Add support for theme features
 function demo_theme_features() {
   add_theme_support( 'title-tag' );
@@ -1588,13 +1612,8 @@ add_action( 'template_redirect', function() {
 /**
  * Hook into Rank Math's sitemap index to add ikan2 app sitemap
  */
-add_filter( 'rank_math/sitemap/index', function( $xml ) {
-  $app_sitemap = "\n\t<sitemap>\n\t\t<loc>https://app.ikanhealth.in/sitemap.xml</loc>\n\t\t<lastmod>" . date( 'c' ) . "</lastmod>\n\t</sitemap>";
-  if ( strpos( $xml, '</sitemapindex>' ) !== false ) {
-    return str_replace( '</sitemapindex>', $app_sitemap . "\n</sitemapindex>", $xml );
-  }
-  return $xml;
-} );
+// The app's sitemap is announced in robots.txt only. A sitemap index may list only sitemaps on its own host, so
+// adding app.ikanhealth.in/sitemap.xml to this index made search engines reject that entry.
 
 /**
  * Clean Crawler & Robots Rules:
@@ -1606,6 +1625,7 @@ add_filter( 'robots_txt', function( $output, $public ) {
     $output .= "Disallow: /wp-admin/\n";
     $output .= "Disallow: /wp-login.php\n";
     $output .= "Disallow: /portal\n";
+    $output .= "Disallow: /storybook/\n";
     $output .= "Allow: /wp-admin/admin-ajax.php\n\n";
     $output .= "Sitemap: " . esc_url( home_url( '/sitemap_index.xml' ) ) . "\n";
     $output .= "# iKAN Health Member App Sitemap\n";
