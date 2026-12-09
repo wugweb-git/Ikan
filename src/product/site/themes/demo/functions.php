@@ -62,6 +62,9 @@ require_once get_template_directory() . '/includes/class-ikan-fluentcrm-template
 // Load Rank Math SEO & Google Site Kit / GTM Event Mapping
 require_once get_template_directory() . '/includes/class-ikan-seo-analytics.php';
 
+// FAQPage structured data from each article's own FAQ section
+require_once get_template_directory() . '/includes/class-ikan-faq-schema.php';
+
 // Enqueue Block Editor Assets (Fonts & Design System for Gutenberg)
 add_action( 'enqueue_block_editor_assets', function() {
   wp_enqueue_style( 'demo-editor-fonts', 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap', [], null );

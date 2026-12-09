@@ -57,11 +57,20 @@ echo "✓ Production assets synced successfully"
 ssh -p "$HOSTINGER_PORT" -i "$HOSTINGER_KEY" "$HOSTINGER_USER@$HOSTINGER_HOST" \
   "ln -sfn $THEME_DEST/assets/storybook $REMOTE_PATH/storybook" >/dev/null 2>&1
 
-# Purge LiteSpeed & CDN Caches
-echo "→ Purging LiteSpeed and CDN caches on server..."
+# Purge page caches. Two layers serve pages here:
+# - Jetpack Boost's page cache (x-jetpack-boost-cache) — cached pages are files under
+#   wp-content/boost-cache/cache/; Boost's own "Clear cache" deletes them (index.html files are
+#   directory placeholders and stay).
+# - LiteSpeed — `wp litespeed-purge all` cannot reach the web server from SSH ("Could not notify
+#   the web server"), so fire the plugin's purge hook instead.
+# A failure here means visitors may see the old site, so it stops the deploy.
+echo "→ Purging Jetpack Boost and LiteSpeed page caches on server..."
 ssh -p "$HOSTINGER_PORT" -i "$HOSTINGER_KEY" "$HOSTINGER_USER@$HOSTINGER_HOST" \
-  "cd $REMOTE_PATH && wp litespeed-purge all" || {
-    echo "⚠ Warning: LiteSpeed purge command encountered an issue" >&2
+  "cd $REMOTE_PATH \
+   && { [ ! -d wp-content/boost-cache/cache ] || find wp-content/boost-cache/cache -type f -name '*.html' ! -name index.html -delete; } \
+   && wp eval 'do_action(\"litespeed_purge_all\"); wp_cache_flush(); echo \"purged\n\";'" || {
+    echo "✗ Cache purge failed — pages may be stale" >&2
+    exit 1
   }
 
 # Smoke test live production endpoints

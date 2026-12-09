@@ -4,6 +4,36 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-09] — Resources: app is the source of truth; media, FAQ schema, cache purge
+
+### Fixed
+- **8 resource posts were blank on the live site** (empty body and excerpt): BAT-23, PSS-10, PHQ-9, SCI,
+  Workplace Stress Scale, The Late-Night Tax, Physical Health Is Measured, Prioritizing Mental Wellness.
+  Restored from the app.
+- All 33 resource posts now match ikan2 exactly (title, slug, excerpt, body, category, date, medium,
+  minutes, author, art, programme/assessment/journal/consult meta). The only intended difference: media
+  are media-library URLs. Categories "Stress Management" → "Stress", "Workplace Wellbeing" → "General"
+  (renamed; slugs `stress`/`general` unchanged).
+- Media: every post has a featured image in the media library (was 1 of 33); inline images that 404'd
+  (`/resources/*.webp`) now use media-library URLs; posts' social images are their own covers instead of
+  the shared default (#71).
+- Five November drafts of existing pieces (#78–82) trashed, with 301s in Rank Math → Redirections:
+  5-minutes-…→five-minutes-…, listen-a-5-minute-…→a-five-minute-…, podcast-…-akinola→stress-performance-…,
+  a-guided-visualization-…→what-happens-when-stress-takes-over, great-a-framework-…→practical-ways-….
+- `deploy-prod.sh`: the cache purge never worked (`wp litespeed-purge all` cannot reach the server from
+  SSH) and the page cache that actually serves stale pages is **Jetpack Boost** (`x-jetpack-boost-cache`).
+  The script now deletes Boost's cached page files and fires LiteSpeed's purge hook, and fails if that fails.
+
+### Added
+- `includes/class-ikan-faq-schema.php`: FAQPage JSON-LD built from each article's own "Frequently asked
+  questions" section, added to Rank Math's graph (standalone script if Rank Math is off). Same rule as ikan2.
+- `assets/resources.json` regenerated from the app (33 entries; eight old entries had UUIDs as slugs).
+
+### Note
+- `deploy-prod.sh` says it runs behind `deploy-guard.sh` but never calls it; run the guard first by hand.
+
+---
+
 ## [2026-12-09] — Five new resources (Kartik), media library, sync notes
 
 ### Added

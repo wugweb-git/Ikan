@@ -8,12 +8,25 @@
     "minutes": 8,
     "medium": "article",
     "src": null,
-    "poster": "/resources/covers/what-does-burnout-cost-a-startup-a-practical-guide.webp",
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "An Indian business could be losing roughly 4.5% of payroll a year to burnout, through exits, slower work and extra sick days.",
     "html": "<p><strong>TL;DR:</strong> An Indian business could be losing roughly 4.5% (estimated) of payroll every year. This cost comes from three places: people who leave, people who work below their best, and extra sick days.</p><p>Businesses lose money when <a href=\"/resources/what-happens-when-stress-takes-over\">chronic work stress</a> pushes people out, lowers the quality and speed of their work, and increases time off. The World Health Organization describes burnout as an occupational phenomenon rather than a medical condition. For a business, the useful question is practical: what does it cost us each year?</p><figure><a href=\"/resources/burnout-cost-comic-1.webp\"><img src=\"/resources/burnout-cost-comic-1.webp\" width=\"800\" height=\"1018\" loading=\"lazy\" alt=\"Comic panel headed “Costs up. Margins down. Where is the money going?” A chart shows costs rising as margins fall. A worried executive says “What am I missing? We track every line.” A voice off-panel replies “Well, not every line.”\"></a><figcaption>C-suite executives track every line item, yet one cost often goes untracked.</figcaption></figure><h2>Why doesn’t burnout show up in your accounts?</h2><p>Burnout has no line in the books. Exits are recorded as resignations, slower work is absorbed into deadlines, and sick days are logged as leave. Because each cost sits in a different place, nobody adds them up, and the total stays invisible.</p><figure><a href=\"/resources/burnout-cost-comic-2.webp\"><img src=\"/resources/burnout-cost-comic-2.webp\" width=\"800\" height=\"1012\" loading=\"lazy\" alt=\"Comic panel of two people talking. The executive says “What do you mean not every line item? I am very thorough.” The other asks “Have you considered mental health?” The executive answers “Mental health? Isn’t that an HR topic? How’s it on my bottom line?” and the other says “I’ll explain.”\"></a><figcaption>“Isn’t that an HR topic?” Mental health reaches the bottom line through the three costs below.</figcaption></figure><h2>The three costs of burnout</h2><figure><a href=\"/resources/burnout-cost-comic-3.webp\"><img src=\"/resources/burnout-cost-comic-3.webp\" width=\"800\" height=\"1026\" loading=\"lazy\" alt=\"Comic panel in a meeting room. A presenter points at a leaking bucket on a board, with leaks labelled sick days, slower work and exits, and says “Burnt-out people quit, they take extra leave or are just at work without doing anything. This is what we call presenteeism.” The executive at the table says “I am paying for mental health without even realising it. This is a big problem.”\"></a><figcaption>Burned-out people quit, take extra leave, or stay without being fully productive. The three leaks: exits, slower work and sick days.</figcaption></figure><h3>1. Exits (turnover)</h3><p>When a burned-out employee resigns, the company pays for recruiting, notice-period overlap, training and the months before a new hire is fully effective. Published estimates of replacement cost vary widely: a US review of 30 case studies found a median of 21% of annual salary, while Gallup puts it at half to two times salary.</p><h3>2. Reduced productivity (presenteeism)</h3><p>People who stay but are exhausted tend to make more mistakes, redo more work and decide more slowly. When a colleague leaves, those who remain often absorb the extra work, which can push the next person towards burnout. Deloitte India’s 2022 estimate put presenteeism at about 46% of the national cost, the largest share.</p><h3>3. Extra sick days (absenteeism)</h3><p>Burned-out employees take more time off, and colleagues or contractors cover the gap. It is usually the smallest of the three costs, and the one most employers already track.</p><h2>How do you calculate the cost of burnout?</h2><p>Add three numbers. Use your own attrition and salary data where you have it.</p><figure><a href=\"/resources/burnout-cost-comic-4.webp\"><img src=\"/resources/burnout-cost-comic-4.webp\" width=\"800\" height=\"1016\" loading=\"lazy\" alt=\"Comic panel in the same meeting room. The presenter, pointing at the leaking bucket labelled sick days, slower work and exits, says “Exactly. Let’s find out.” The executive at the table asks “How?” and “So how much am I paying?”\"></a><figcaption>The natural next question: how much is it costing us?</figcaption></figure><table class=\"data-table\"><thead><tr><th>Cost</th><th>Formula</th></tr></thead><tbody><tr><td>Exits</td><td data-label=\"Formula\">Employees × annual attrition × share of exits linked to burnout × replacement cost per leaver</td></tr><tr><td>Reduced productivity</td><td data-label=\"Formula\">People affected by burnout (who stay) × share of pay lost × average CTC</td></tr><tr><td>Extra sick days</td><td data-label=\"Formula\">People affected × extra days off × daily pay (CTC ÷ working days)</td></tr><tr><td>Total</td><td data-label=\"Formula\">Exits + productivity + sick days</td></tr></tbody></table><h2>Example: a 75-person SaaS startup</h2><p>These inputs are typical for an Indian SaaS startup and are used for illustration only.</p><table class=\"data-table\"><thead><tr><th>Step</th><th>Assumption</th><th>Result</th></tr></thead><tbody><tr><td>Payroll</td><td data-label=\"Assumption\">75 people × Rs 12 lakh average CTC</td><td data-label=\"Result\">Rs 9 crore a year</td></tr><tr><td>Exits</td><td data-label=\"Assumption\">19% attrition (about 14 leavers); 25% linked to burnout (3.6 people); replacement cost 60% of CTC (Rs 7.2 lakh each)</td><td data-label=\"Result\">About Rs 26 lakh</td></tr><tr><td>Reduced productivity</td><td data-label=\"Assumption\">28% of staff affected (21 people); 6% of pay lost for the 17 who stay</td><td data-label=\"Result\">About Rs 13 lakh</td></tr><tr><td>Extra sick days</td><td data-label=\"Assumption\">21 people × 2 extra days × Rs 4,800 daily pay</td><td data-label=\"Result\">About Rs 2 lakh</td></tr><tr><td>Total</td><td data-label=\"Assumption\">About 4.5% of payroll, or about Rs 53,600 per employee</td><td data-label=\"Result\">About Rs 40 lakh</td></tr></tbody></table><p>On conservative assumptions the same team comes out at about Rs 20 lakh, and on higher assumptions about Rs 70 lakh.</p><h2>What does the research say?</h2><ul><li><strong>Cost to employers:</strong> Deloitte India estimated poor mental health costs Indian employers about Rs 1.1 lakh crore a year (2022). The survey was self-selected, white-collar and run during COVID.</li><li><strong>Resignations:</strong> about one in five Deloitte India respondents said they had resigned to manage their mental health. An Indeed and Valuvox study (2025) found over 30% of respondents said they quit in the past year to protect their mental health. Both are self-reports.</li><li><strong>Attrition:</strong> Aon reports India’s overall attrition at 18% in 2026, up from 16.2% in 2025.</li><li><strong>Prevalence:</strong> Great Place To Work India found about 13% of employees in a high-burnout category. Other studies report much higher figures because they measure symptoms, not a category.</li><li><strong>Job-seeking (US data):</strong> Gallup found burned-out employees were 2.6 times as likely to be seeking a different job.</li></ul><h2>What doesn’t fix burnout?</h2><p>In our view, perks such as snacks or game tables are pleasant but rarely change the workload, deadlines and expectations that drive burnout. Start with <a href=\"/resources/how-employers-can-prevent-employee-burnout-8-proven-steps\">what is driving it</a>, then decide what to change.</p><h2>How accurate is this estimate?</h2><p>It is directional. Attrition, burnout prevalence and the cost mix draw on published Indian sources. Productivity loss and extra sick days have no Indian study behind them, so treat them as judgement and look at a range. The estimate excludes insurance and medical costs, notice-period costs and the risk of losing a key person. Your own data will always beat a benchmark.</p><h2>What to do next</h2><p>Pull your last twelve months of attrition and the average CTC of the people who left, then run the three formulas above. If you would like help working through it, check out our <a href=\"https://ikanhealth.in/burnout-cost-calculator\" target=\"_blank\" rel=\"noopener noreferrer\">burnout calculator<span class=\"sr-only\"> (opens in a new tab)</span></a>.</p><h2>Frequently asked questions</h2><h3>What is the cost of burnout?</h3><p>Burnout costs a business in three ways: people who leave, people who stay but work below their best, and extra sick days. For an Indian business, we estimate this at roughly 4.5% of payroll every year.</p><h3>How do you calculate the cost of employee burnout?</h3><p>Add three numbers: the cost of exits linked to burnout, the pay lost to reduced productivity among the people who stay, and the cost of extra sick days. The formulas are in the table above; use your own attrition and salary data where you have it.</p><h3>How much can burnout cost an Indian startup?</h3><p>In our worked example, a 75-person SaaS startup with Rs 9 crore of payroll loses about Rs 40 lakh a year, or about Rs 53,600 per employee. On conservative assumptions the same team comes out at about Rs 20 lakh, and on higher assumptions about Rs 70 lakh.</p><h3>How many employees in India quit because of burnout?</h3><p>About one in five Deloitte India respondents said they had resigned to manage their mental health, and an Indeed and Valuvox study (2025) found over 30% of respondents said they quit in the past year to protect their mental health. Both are self-reports.</p><h3>Which part of the cost is usually the biggest?</h3><p>Across India, reduced productivity (presenteeism) is the largest share: Deloitte India’s 2022 estimate put it at about 46% of the national cost. In a single company it can differ; in our example, exits are the biggest at about Rs 26 lakh. Extra sick days are usually the smallest.</p><h3>What does the estimate leave out?</h3><p>Insurance and medical costs, notice-period costs and the risk of losing a key person. Productivity loss and extra sick days also have no Indian study behind them, so treat those figures as judgement and look at a range.</p><p><em>This article is general information, not financial or medical advice. Figures are estimates based on published benchmarks and the stated assumptions.</em></p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Deloitte India (2022).</strong> <a href=\"https://www.deloitte.com/content/dam/assets-shared/legacy/docs/perspectives/2022/gx-mental-health-2022-report-noexp.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Mental health and well-being in the workplace<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Aon India (2026).</strong> <a href=\"https://www.wocult.com/news/india-attrition-rate-18-percent-2026-aon-survey\" target=\"_blank\" rel=\"noopener noreferrer\">Salary Increase and Turnover Survey 2026–27<span class=\"sr-only\"> (opens in a new tab)</span></a> (press coverage).</li><li><strong>Great Place To Work India.</strong> Study on burnout, via <a href=\"https://www.freepressjournal.in/education/13-employees-report-high-burnout-as-gen-z-nearly-doubles-its-share-of-indias-workforce-to-26-study\" target=\"_blank\" rel=\"noopener noreferrer\">Free Press Journal<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Indeed and Valuvox (2025).</strong> Indian employees and mental health, via <a href=\"https://storyboard18.com/how-it-works/over-30-of-indian-employees-quit-jobs-for-mental-health-indeed-study-82284.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Storyboard18<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Gallup.</strong> <a href=\"https://www.gallup.com/workplace/237059/employee-burnout-part-main.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">Employee Burnout<span class=\"sr-only\"> (opens in a new tab)</span></a> (US data).</li><li><strong>Center for American Progress.</strong> <a href=\"https://www.americanprogress.org/article/there-are-significant-business-costs-to-replacing-employees/\" target=\"_blank\" rel=\"noopener noreferrer\">There are significant business costs to replacing employees<span class=\"sr-only\"> (opens in a new tab)</span></a> (US data).</li><li><strong>Gallup.</strong> <a href=\"https://www.gallup.com/workplace/247391/employee-turnover-costs-businesses.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">The True Cost of Employee Turnover<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li></ul></section>",
-    "art": "leak"
+    "art": "leak",
+    "source": null,
+    "tags": [
+      "Workplace Mental Health",
+      "Corporate ROI",
+      "Presenteeism",
+      "Employee Attrition",
+      "Burnout Cost"
+    ],
+    "labels": [
+      "8 Mins",
+      "Analysis",
+      "Workplace"
+    ]
   },
   {
     "id": "resource-burnout-resilience",
@@ -24,13 +37,26 @@
     "minutes": 5,
     "medium": "article",
     "src": null,
-    "poster": "/resources/covers/how-to-build-resilience-against-burnout-8-practical-steps.webp",
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "Protect your recovery, set boundaries, stay connected and check in with yourself, so you recover faster than stress builds up.",
     "html": "<p><strong>TL;DR:</strong> You can build resilience against burnout by protecting your recovery (sleep, movement, breaks), setting clear boundaries around work, staying connected to people who support you, and regularly checking whether your workload and role still fit you. Personal habits help, but they work best alongside healthy working conditions.</p><h2>What does burnout resilience mean?</h2><p>Resilience is your capacity to absorb stress and recover from it without becoming depleted. It isn’t about toughing it out. Burnout, as the World Health Organization describes it, comes from chronic workplace stress that hasn’t been successfully managed, and it shows up as exhaustion, cynicism, and reduced effectiveness. Building resilience means strengthening the habits and relationships that let you recover faster than stress accumulates.</p><h2>8 steps to build resilience against burnout</h2><h3>1. Protect your sleep</h3><p><a href=\"/resources/sleep-and-burnout-breaking-the-cycle-of-poor-sleep\">Sleep is the foundation of stress recovery</a>. Aim for 7–9 hours, keep a consistent schedule, and create a wind-down window with no work email. Poor sleep weakens emotional regulation and focus, which makes every other step harder.</p><h3>2. Take real breaks during the day</h3><p>Short breaks away from your screen restore attention. Step outside, stretch, or simply stop working while you eat. Use your leave, too. Recovery time is part of sustainable performance, not a reward for finishing everything.</p><h3>3. Move your body regularly</h3><p>Regular physical activity is linked to lower stress and better mood. It doesn’t need to be intense. A daily walk counts, and consistency matters more than intensity.</p><h3>4. Set boundaries around work</h3><p>Decide when your workday ends and stick to it as often as you can. Turn off non-urgent notifications after hours, and say no or negotiate deadlines when your plate is full. A short shutdown ritual, such as writing tomorrow’s priorities, helps your mind let go.</p><h3>5. Stay connected to other people</h3><p>Social support is one of the most consistent buffers against stress. Keep up friendships, talk openly with a trusted colleague or mentor, and don’t wait until you’re exhausted to ask for help.</p><h3>6. Reconnect with meaning</h3><p>Cynicism grows when work feels pointless. Identify the parts of your job that matter to you, and look for ways to spend more time on them. Outside work, make room for hobbies and interests that aren’t tied to productivity.</p><h3>7. Practise stress-management skills</h3><p>Techniques such as <a href=\"/resources/a-five-minute-guided-breathing-exercise-for-anxious-moments\">slow breathing</a>, mindfulness, journaling, and reframing unhelpful thoughts can lower stress reactivity. Even five minutes a day builds the skill over time.</p><h3>8. Check in with yourself regularly</h3><p>Once a month, ask: Is my workload manageable? Do I have enough control over how I work? Am I recognised for my effort? Do my values fit this job? Catching a mismatch early gives you time to raise it with your manager or change course before exhaustion sets in.</p><h2>Warning signs you need more than self-care</h2><ul><li>Exhaustion that doesn’t improve after rest or time off</li><li>Growing dread, irritability, or detachment from your work</li><li>Declining performance despite working harder</li><li>Physical symptoms such as headaches, frequent illness, or disrupted sleep</li></ul><p>If these persist for several weeks, talk to a doctor or mental health professional.</p><h2>Frequently asked questions</h2><h3>Can resilience alone prevent burnout?</h3><p>No. Burnout is driven largely by <a href=\"/resources/how-employers-can-prevent-employee-burnout-8-proven-steps\">workplace factors</a> such as excessive workload, lack of control, and unfair treatment. Personal resilience helps you cope, but it can’t fully offset a job that is chronically unsustainable.</p><h3>How long does it take to build resilience?</h3><p>Small habits can improve how you feel within a few weeks, but resilience is built gradually through consistent practice.</p><h3>What is the single most effective step?</h3><p>For most people, protecting sleep and setting work boundaries give the biggest return, because they directly reduce stress and improve recovery.</p><h3>When should I change jobs or roles?</h3><p>If you’ve raised concerns and tried adjusting your workload and boundaries without improvement, a change in role or employer may be the healthiest option.</p><h2>Key takeaway</h2><p>Resilience is built through everyday habits: rest, movement, boundaries, connection, and regular self-checks. Start with one or two steps, make them routine, and add more over time.</p><p><em>This post is for general information and isn’t medical advice.</em></p>",
     "art": "buffer",
-    "programme": "unburn"
+    "programme": "unburn",
+    "source": null,
+    "tags": [
+      "Burnout Prevention",
+      "Resilience",
+      "Stress Recovery",
+      "Sleep",
+      "Self-Care"
+    ],
+    "labels": [
+      "5 Mins",
+      "Practical Guide",
+      "Burnout"
+    ]
   },
   {
     "id": "resource-employer-burnout",
@@ -41,12 +67,25 @@
     "minutes": 5,
     "medium": "article",
     "src": null,
-    "poster": "/resources/covers/how-employers-can-prevent-employee-burnout-8-proven-steps.webp",
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "Burnout is driven mainly by working conditions, so the steps that prevent it change the work, not just the perks.",
     "html": "<p><strong>TL;DR:</strong> Employers can prevent burnout by fixing its root causes rather than only offering wellness perks. The most effective steps are keeping workloads manageable, giving employees control over how they work, training managers to support their teams, treating people fairly, recognising effort, and building a culture where rest and speaking up are normal.</p><h2>Why burnout is an employer issue</h2><p>The World Health Organization classifies burnout as an occupational phenomenon resulting from chronic workplace stress that hasn’t been successfully managed. That framing matters: burnout is driven mainly by working conditions, not personal weakness. Research by Christina Maslach and Michael Leiter identifies six areas of work life where a mismatch between person and job raises burnout risk: workload, control, reward, community, fairness, and values. Large workforce surveys, including Gallup’s, point to similar drivers: unmanageable workloads, unfair treatment, unclear roles, poor manager support, and unreasonable time pressure.</p><p>Burnout also carries <a href=\"/resources/what-does-burnout-cost-a-startup-a-practical-guide\">business costs</a>, including absenteeism, turnover, lower engagement, and reduced quality of work.</p><h2>8 steps employers can take to prevent burnout</h2><h3>1. Keep workloads realistic</h3><p>Review capacity regularly, not just when someone complains. Match deadlines and targets to available staff, redistribute work when teams are stretched, and avoid treating overtime as the default. Sustained overload is the most common burnout driver.</p><h3>2. Give employees more control and flexibility</h3><p>People with a say in how, when, and where they work are less prone to exhaustion. Offer flexible hours or remote options where the job allows, and involve employees in decisions that affect their work.</p><h3>3. Train managers to spot and respond to burnout</h3><p>Managers shape daily experience more than any policy does. Train them to hold regular one-to-ones, notice early warning signs such as withdrawal, irritability, and slipping performance, and respond with support instead of pressure.</p><h3>4. Clarify roles and expectations</h3><p>Unclear responsibilities and shifting priorities cause avoidable stress. Make sure every employee knows what is expected of them, who decides what, and how success is measured.</p><h3>5. Build a culture of rest and respect for boundaries</h3><p>Leaders set the tone. Discourage after-hours messaging for non-urgent matters, encourage people to take their full leave, and model it yourself. Policies mean little if senior staff send emails at midnight and expect replies.</p><h3>6. Ensure fairness and recognition</h3><p>Apply rules, pay, and promotion criteria consistently and transparently. Recognise effort and results regularly through specific feedback, not only through annual reviews. Feeling undervalued fuels cynicism, a core part of burnout.</p><h3>7. Provide accessible mental health support</h3><p>Offer confidential support such as an employee assistance programme, counselling coverage, or mental health days, and make sure people know how to use them. Reduce stigma by having leaders talk openly about well-being. Support is a safety net and works best alongside the steps above, not instead of them.</p><h3>8. Measure, listen, and act</h3><p>Use anonymous pulse surveys, exit interviews, and team conversations to track workload, morale, and turnover. Then act on what you learn and tell employees what changed. Collecting feedback without follow-through damages trust.</p><h2>Warning signs your team may be heading toward burnout</h2><ul><li>Rising absenteeism, sick leave, or turnover</li><li>Missed deadlines or declining quality of work</li><li>Increased conflict, cynicism, or disengagement</li><li>Employees regularly working late or skipping leave</li><li>Top performers appearing exhausted or withdrawn</li></ul><h2>Frequently asked questions</h2><h3>Are wellness programmes enough to prevent burnout?</h3><p>Usually not. Yoga classes and wellness apps can <a href=\"/resources/how-to-build-resilience-against-burnout-8-practical-steps\">help individuals cope</a>, but if workload, control, and fairness problems remain, burnout risk stays high. Interventions that change the work itself tend to be more effective than those that only target individuals.</p><h3>What is the most important thing a manager can do?</h3><p>Have regular, honest conversations about workload and priorities, and act on what they hear.</p><h3>Does preventing burnout reduce productivity?</h3><p>No. Sustainable workloads and adequate rest support better focus, quality, and retention over time, while chronic overload tends to reduce them.</p><h3>How can small businesses prevent burnout with limited budgets?</h3><p>Focus on low-cost basics: realistic deadlines, clear priorities, flexible scheduling where possible, respect for time off, and regular check-ins.</p><h2>Key takeaway</h2><p>Preventing burnout is mostly about how work is designed and managed. Employers who keep workloads sustainable, support managers, treat people fairly, and listen to feedback protect both their people and their results.</p><p><em>This post is for general information and isn’t medical, legal, or HR advice.</em></p>",
-    "art": "shelter"
+    "art": "shelter",
+    "source": null,
+    "tags": [
+      "Workplace Mental Health",
+      "Burnout Prevention",
+      "Corporate Wellness",
+      "Human Resources",
+      "Manager Training"
+    ],
+    "labels": [
+      "5 Mins",
+      "Practical Guide",
+      "Workplace"
+    ]
   },
   {
     "id": "resource-sleep-burnout",
@@ -57,13 +96,26 @@
     "minutes": 4,
     "medium": "article",
     "src": null,
-    "poster": "/resources/covers/sleep-and-burnout-breaking-the-cycle-of-poor-sleep.webp",
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "Poor sleep and burnout reinforce each other, and improving sleep is one of the most practical ways to reduce burnout risk.",
     "html": "<p><strong>TL;DR:</strong> Poor sleep and burnout are closely linked and reinforce each other. <a href=\"/resources/the-late-night-tax-how-bad-sleep-impacts-your\">Poor or inadequate sleep</a> weakens emotional regulation, focus, and stress recovery. These are the same things that burnout erodes. Burnout, on the other hand, drives racing thoughts and sleep disruption. Improving sleep is one of the most practical ways to reduce burnout risk.</p><h2>What is burnout?</h2><p>The World Health Organization’s ICD-11 describes burnout as an occupational phenomenon resulting from chronic workplace stress that hasn’t been successfully managed. It has three dimensions:</p><ul><li><strong>Exhaustion:</strong> persistent energy depletion</li><li><strong>Cynicism:</strong> mental distance from or negativity toward your job</li><li><strong>Reduced efficacy:</strong> feeling less capable or productive</li></ul><h2>How does sleep affect burnout?</h2><p>Sleep is when your brain and body recover from stress. When it’s cut short, several things happen:</p><ul><li><strong>Emotional regulation weakens.</strong> Neuroimaging research shows that sleep deprivation heightens the amygdala’s reactivity to negative stimuli, so everyday setbacks feel bigger.</li><li><strong>Cognitive performance drops.</strong> Attention, memory, and decision-making suffer, making work feel harder and more draining.</li><li><strong>Stress recovery stalls.</strong> Poor sleep is associated with disrupted stress hormones such as cortisol, keeping the body in a prolonged “on” state.</li><li><strong>Motivation declines.</strong> Tiredness feeds cynicism and detachment, two hallmarks of burnout.</li></ul><h2>Is the relationship two-way?</h2><p>Yes. Longitudinal studies have found that insomnia symptoms can predict later burnout, and burnout predicts later sleep problems. Work stress leads to rumination at night, which cuts into sleep, which lowers resilience the next day. This is the <strong>sleep-burnout cycle</strong>.</p><h2>Warning signs the cycle has started</h2><ul><li>Waking up tired despite enough hours in bed</li><li>Dreading the workday, or feeling emotionally flat about it</li><li>Relying on caffeine to function and on screens to wind down</li><li>Lying awake replaying work conversations</li><li>Growing irritability or detachment from colleagues</li></ul><h2>4 evidence-based ways to protect your sleep and reduce burnout</h2><ol><li><strong>Keep a consistent sleep schedule,</strong> including weekends, to stabilise your circadian rhythm.</li><li><strong>Set a work shutdown ritual.</strong> Write tomorrow’s to-do list and close your laptop at a fixed time.</li><li><strong>Limit caffeine in the afternoon</strong> and avoid alcohol close to bedtime, since it fragments sleep.</li><li><strong>Create a wind-down window</strong> of 30–60 minutes with dim light and no work email.</li></ol><h2>Frequently asked questions</h2><h3>Can lack of sleep cause burnout?</h3><p>Sleep loss alone doesn’t cause burnout, which is rooted in chronic workplace stress, but it is a significant risk factor and makes the symptoms worse.</p><h3>Can fixing sleep reverse burnout?</h3><p>Better sleep can ease exhaustion and improve mood and focus, but lasting recovery usually also requires <a href=\"/resources/how-employers-can-prevent-employee-burnout-8-proven-steps\">addressing workload, boundaries, and support at work</a>.</p><h3>How much sleep do adults need?</h3><p>Most adults need about 7–9 hours per night, according to major sleep medicine guidelines.</p><h3>When should I see a professional?</h3><p>If sleeplessness or exhaustion lasts several weeks, or you feel persistently hopeless, talk to a doctor or mental health professional.</p><h2>Key takeaway</h2><p>Sleep isn’t a luxury for high performers. It’s a core defence against burnout. Protecting it is one of the most effective, low-cost steps you can take for your well-being and your work.</p><p><em>This post is for general information and isn’t medical advice.</em></p>",
     "art": "cycle",
-    "programme": "sleep-tight"
+    "programme": "sleep-tight",
+    "source": null,
+    "tags": [
+      "Sleep",
+      "Burnout",
+      "Insomnia",
+      "Sleep Hygiene",
+      "Stress Recovery"
+    ],
+    "labels": [
+      "4 Mins",
+      "Practical Guide",
+      "Sleep"
+    ]
   },
   {
     "id": "resource-good-bad-stress",
@@ -74,7 +126,7 @@
     "minutes": 5,
     "medium": "article",
     "src": null,
-    "poster": "/resources/covers/not-all-stress-is-bad-good-stress-vs-bad.webp",
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "Some stress helps you grow and perform, and some drains you. Duration, control, and recovery tell them apart.",
@@ -82,11 +134,167 @@
     "art": "dial",
     "programme": "stress-buster",
     "assessment": "feeling-worried-and-stressed",
-    "assessmentRole": "next"
+    "assessmentRole": "next",
+    "source": null,
+    "tags": [
+      "Eustress",
+      "Distress",
+      "Stress Appraisal",
+      "Stress Recovery",
+      "PSS-10"
+    ],
+    "labels": [
+      "5 Mins",
+      "Explainer",
+      "Stress"
+    ]
+  },
+  {
+    "id": "resource-personal-cost",
+    "slug": "mental-health-has-a-personal-cost-and-it-is",
+    "title": "Mental Health Has a Personal Cost and It Is High",
+    "category": "General",
+    "date": "2026-10-17",
+    "minutes": 4,
+    "medium": "article",
+    "src": null,
+    "poster": null,
+    "featured": false,
+    "author": "Kartik",
+    "description": "How untreated problems can shape a lifetime of earnings and opportunity.",
+    "html": "<h2>The Indian household and budgets</h2><p>A 2023 study in the Journal of Health Management analysed 6,679 households reporting a member with mental illness in India’s Persons with Disabilities survey. On average these households spent ₹2,115 a month on health care. This comes to around 18.1% of monthly consumption. Affluent households spent more in rupees (₹3,754), but the share was highest among the poorest. These households spent about a quarter of their monthly spending on health care. Roughly one in five of these households, 20–21% depending on the report, fell below the poverty line because of the spending. The rate was higher in rural (22.5%) than urban (17%) households.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Monthly health spending, Indian households with a mentally ill member</figcaption><ol><li style=\"--v:0.563\"><span class=\"bar-label\">Average household</span><span class=\"bar-value\">₹2,115</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\"><span class=\"bar-label\">Affluent household</span><span class=\"bar-value\">₹3,754</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\">Share of consumption: 18.1% on average; about 25% for the poorest. Source: J. Health Management, 2023.</p></figure><h2>Poor mental health takes a physical toll</h2><p>Those who have mental health problems end up using around 60% more physical health care than equally ill people without them. The mortality rate for those with mental health comorbidities is typically around 50% higher than that for someone with the same initial conditions (Layard). McKinsey notes that people with depression are up to four times more likely to have, and die from, cardiac problems. WHO’s 2025 data say people with severe mental conditions have shorter life expectancy than the general population.</p><h2>The earnings also take a heavy hit</h2><p>Ronald Kessler’s team at Harvard used US survey data from 2001–03 and estimated adults with serious mental illness earned on average $16,306 a year less than comparable adults without it. Of the national total of $193.2 billion in <a href=\"/resources/a-countrys-development-depends-on-the-health-of-its\">lost earnings</a>, 75% came from people with mental illness who were working but earning less, and 25% from higher rates of having no earnings at all. The study excluded people with the most severe conditions, so the authors call it conservative. Evidently, untreated mental health burns a deep hole in the pocket… However, the cost isn’t always monetary.</p><table class=\"data-table\"><thead><tr><th>Cost</th><th>How it can affect a household</th></tr></thead><tbody><tr><td>Education and career</td><td data-label=\"How it can affect a household\">Delayed qualifications or missed opportunities</td></tr><tr><td>Family caregiving</td><td data-label=\"How it can affect a household\">Reduced hours or unpaid time spent providing care</td></tr><tr><td>Financial insecurity</td><td data-label=\"How it can affect a household\">Savings depletion, missed bills or borrowing</td></tr></tbody></table><h2>Early care matters</h2><p>The strongest financial argument for early care is that treatment works while untreated illness tends to worsen. The Indian study’s authors link the high cost of care in low- and middle-income countries partly to people not getting care in time, which leads to chronic illness. Evidence-based psychological therapy produces recovery in about half of people with depression or anxiety and halves the chance of relapse, according to Layard. A meta-analysis of 91 studies, mostly from the US, found psychological treatment cut annual physical health care costs by 20% on average. These savings accrue to the health system, but the person gains too, through <a href=\"/resources/the-people-who-run-the-payroll-are-paying-more\">fewer sick days</a> and the chance to stay employed.</p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Chisholm, D., et al. (2016).</strong> Scaling-up treatment of depression and anxiety: a global return on investment analysis. The Lancet Psychiatry, 3(5), 415–424.</li><li><strong>Kessler, R. C., et al. (2008).</strong> The individual-level and societal-level effects of mental disorders on earnings in the United States. American Journal of Psychiatry, 165(6), 703–711. <a href=\"https://www.nimh.nih.gov/news/science-news/2008/mental-disorders-cost-society-billions-in-unearned-income\" target=\"_blank\" rel=\"noopener noreferrer\">NIMH release<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Insel, T. R. (2008).</strong> <a href=\"https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2008.08030366\" target=\"_blank\" rel=\"noopener noreferrer\">Assessing the economic costs of serious mental illness<span class=\"sr-only\"> (opens in a new tab)</span></a>. American Journal of Psychiatry, 165(6), 663–665.</li><li><strong>Layard, R. (2017).</strong> The economics of mental health. IZA World of Labor, Article 321.</li><li><strong>McKinsey Health Institute &amp; Clinton Health Access Initiative (2025).</strong> Investing in the future: how better mental health benefits everyone.</li><li><strong>Journal of Health Management (2023).</strong> Catastrophic health expenditure and poverty impact due to mental illness in India. Reported by <a href=\"https://www.downtoearth.org.in/news/health/expenditure-on-treatment-of-mental-illness-pushes-20-indian-households-into-poverty-finds-new-study-88606\" target=\"_blank\" rel=\"noopener noreferrer\">Down To Earth<span class=\"sr-only\"> (opens in a new tab)</span></a> and <a href=\"https://www.business-standard.com/economy/news/mental-illness-treatment-pushes-20-indian-households-into-poverty-study-123062500335_1.html\" target=\"_blank\" rel=\"noopener noreferrer\">Business Standard<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>World Health Organization (2022).</strong> WHO guidelines on mental health at work.</li><li><strong>World Health Organization (2025).</strong> World mental health today.</li></ul></section>",
+    "art": "earnings",
+    "tags": [
+      "Personal Experience",
+      "Stigma Reduction",
+      "Work-Life Quality",
+      "Mental Health Support"
+    ],
+    "labels": [
+      "5 Mins",
+      "Essay",
+      "Personal Insights"
+    ],
+    "source": null
+  },
+  {
+    "id": "resource-mood-tracking",
+    "slug": "the-pros-and-pros-of-tracking-your-mood",
+    "title": "The Pros and Pros of Tracking Your Mood",
+    "category": "Wellness",
+    "date": "2026-10-17",
+    "minutes": 7,
+    "medium": "article",
+    "src": null,
+    "poster": null,
+    "featured": false,
+    "author": "Kartik",
+    "description": "Tracking your mood reveals what actually drives your joy, helps protect your mental baseline, and keeps you thriving long-term.",
+    "html": "<figure><a href=\"/resources/mood-tracker.webp\"><img src=\"/resources/mood-tracker.webp\" width=\"783\" height=\"478\" loading=\"lazy\" alt=\"Daily check-ins: your mood tracker. Track how you feel, one day at a time, from Awful, Bad and Meh to Good and Great, with a 15-day streak and a 14-day average of 3.8 out of 5. The iKAN journal shows a month of check-ins on a calendar, a 14-day mood line, and today’s check-in asking how you are feeling.\"></a></figure><p>Imagine someone on a weight-loss journey: no matter how they approach it, they will be tracking their weight regularly. I do it every morning, and so do my friends and family. This is what gives you an idea of the progress you’ve made and whether or not your efforts are bearing fruit. Mood trackers work on the same principle. In fact, they go one step further. Instead of tracking parameters for a specific goal, mood tracking works across every stage of life. Even when things are going great, tracking your mood reveals what actually drives your joy, helps protect your mental baseline, and keeps you thriving long-term.</p><p><em>We at iKAN are strong proponents of the fact that <a href=\"/resources/physical-health-is-measured-why-should-mental-health-be\">physical health is measured</a>, so why should mental health be any different?</em></p><h2>Your mood isn’t mere noise. It actually says something</h2><p>Victoria’s Better Health Channel describes a mood as part of your emotional rhythm. It is a little less intense than an emotion, and usually set off by something. It also notes that a negative mood can be a useful signal that a problem needs tackling. Moods shape how you think and behave, so tracking them is how you start reading that signal instead of just being pushed around by it.</p><h2>It’ll uncover your triggers</h2><p>Better Health lists plenty of everyday causes of low mood, like stress, poor sleep, tiredness, overwork, hunger, difficult interactions, the news, the weather, hormonal changes, too little exercise, or simply needing a break. In the moment, it is almost impossible to tell which one is at work.</p><p>When you log your mood alongside things like sleep, stress or pain, the patterns reveal themselves. Maybe your Mondays are reliably flat. Maybe your mood dips the day after <a href=\"/resources/the-late-night-tax-how-bad-sleep-impacts-your\">a short night</a>. The Black Dog Institute recommends deciding what else to record next to your mood (sleep is its example), because once you can see what moves it, you can put strategies in place to manage it.</p><h2>Noticing actually helps you feel better</h2><p>Better Health’s position is straightforward: understanding your moods helps you manage them and feel better faster. Being more aware lets you make better lifestyle choices, avoid known triggers and make more informed health decisions.</p><p>The research points the same way, with some honest caveats:</p><ul><li>A research paper reviewing earlier work reports randomised trials in which mobile mood self-monitoring increased emotional self-awareness, which in turn reduced depressive and anxious symptoms in people with clinical depression.</li><li>In the MeMO study, 47 young people with mental health problems used a mood-monitoring app twice a day for three weeks. Their momentary negative mood and impulsivity both dropped significantly.</li><li>A study of 301 adults with elevated depression symptoms found that people who used self-tracking features, at any level of intensity, improved significantly over eight weeks.</li><li>In an Australian trial of the BlueWatch app, the mood-chart feature, which summarised participants’ moods over time, was among the most used and best-liked parts of the app.</li><li>A 2024 study revealed that tracking emotions leads to a persistent improvement in positive emotions.</li></ul><p><em>Keep in mind, a tracker is a tool which builds awareness, not a treatment on its own.</em></p><h2>It makes appointments more useful</h2><p>Psychiatrist Jim Phelps points out that visits are often rushed, and a simple graph can say more than you can recall on the spot. It is also the clearest way to find out whether something is working when you start a new medication, therapy or exercise routine. The Black Dog Institute adds that mood monitoring can show when you need extra support, and it offers a chart for people with bipolar disorder that lets them plot mood swings against medications and triggers.</p><h2>It helps you catch changes early</h2><p>Better Health advises watching for changes in mood, especially very high swings or very low dips, which may mean you need help evening out. It also says that if low moods last more than two weeks, you feel sad or miserable most of the time, or you have lost interest in most of your usual activities, you should talk to your GP or therapist.</p><p>That is hard to judge from memory. A dated record makes it obvious: was it a bad few days, or has it really been a fortnight?</p><h2>It takes almost no time</h2><p>Trackers are quick, and easier once they become part of your daily routine. A tap on an emoji, a quick rating for sleep and stress, and a one-line note is plenty.</p><h2>When tracking isn’t enough, or isn’t helping</h2><p>A mood tracker is not a diagnosis. If your moods make it hard to work, socialise or function day to day, you should see a GP, therapist or other health professional. Frequent bad moods do not automatically mean you have a mood disorder, but they deserve attention when they disrupt your life.</p><p>It is also fine if daily tracking doesn’t suit you. Phelps admits that many people will not track regularly, and that a daily reminder of a health problem can feel heavy. He suggests tracking at the times it helps most, such as during a treatment change. If logging makes you more anxious, or you find yourself using the data to criticise yourself, scale back to a weekly check-in and talk it over with a therapist or doctor.</p><h2>The bottom line</h2><p>A mood tracker will not fix a bad day. What it gives you is a clearer picture: your triggers, your patterns, your early warning signs and the evidence to back up a conversation with a professional. Start small, stay curious and be kind to yourself about the numbers.</p><p><em>This article is general information, not medical advice. If you are struggling, please speak to a doctor or mental health professional.</em></p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Better Health Channel, Victoria.</strong> <a href=\"https://www.betterhealth.vic.gov.au/health/healthyliving/monitoring-your-mood\" target=\"_blank\" rel=\"noopener noreferrer\">Monitoring your mood<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Black Dog Institute.</strong> <a href=\"https://www.blackdoginstitute.org.au/wp-content/uploads/2020/06/Working-Towards-Wellbeing-Mood-Monitoring.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Working Towards Wellbeing: Mood Monitoring<span class=\"sr-only\"> (opens in a new tab)</span></a> and <a href=\"https://blackdoginstitute.org.au/wp-content/uploads/2022/06/Mood-chart-for-bipolar-disorder.pdf?sfvrsn=6\" target=\"_blank\" rel=\"noopener noreferrer\">Mood chart for bipolar disorder<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Dubad M, Elahi F, Marwaha S (2021).</strong> <a href=\"https://www.frontiersin.org/articles/10.3389/fpsyt.2021.687270/full\" target=\"_blank\" rel=\"noopener noreferrer\">The clinical impacts of mobile mood-monitoring in young people with mental health problems: the MeMO study<span class=\"sr-only\"> (opens in a new tab)</span></a>. Frontiers in Psychiatry.</li><li><strong>Zhang R, et al. (2019).</strong> Clinically meaningful use of mental health apps and its effects on depression. Journal of Medical Internet Research, summarised by the <a href=\"https://www.c4tbh.org/?p=8278\" target=\"_blank\" rel=\"noopener noreferrer\">Center for Technology and Behavioral Health<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Australian Rotary Health.</strong> <a href=\"https://australianrotaryhealth.org.au/?p=2819\" target=\"_blank\" rel=\"noopener noreferrer\">An effective treatment for depression on the go<span class=\"sr-only\"> (opens in a new tab)</span></a> (BlueWatch study, Deakin University).</li><li><strong>Review of app-based mood monitoring studies.</strong> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8365890/table/Tab1\" target=\"_blank\" rel=\"noopener noreferrer\">Review table<span class=\"sr-only\"> (opens in a new tab)</span></a> on PubMed Central, and the randomised-trial summary in <a href=\"https://arxiv.org/pdf/2306.00723\" target=\"_blank\" rel=\"noopener noreferrer\">Inferring Mood-While-Eating with Smartphone Sensing<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Phelps J, MD.</strong> <a href=\"https://psycheducation.org/mood-tracking/\" target=\"_blank\" rel=\"noopener noreferrer\">Mood tracking<span class=\"sr-only\"> (opens in a new tab)</span></a>. PsychEducation.org.</li><li><strong>Bansal Neuro.</strong> <a href=\"https://www.bansalneuro.com/mood-trackers-self-monitoring-tools\" target=\"_blank\" rel=\"noopener noreferrer\">Mood trackers and self-monitoring tools<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Boghrati R, et al. (2024).</strong> <a href=\"https://asu.elsevierpure.com/en/publications/emotion-tracking-vs-reporting-increases-the-persistence-of-positi/\" target=\"_blank\" rel=\"noopener noreferrer\">Emotion tracking (vs. reporting) increases the persistence of positive (vs. negative) emotions<span class=\"sr-only\"> (opens in a new tab)</span></a>. Arizona State University.</li></ul></section>",
+    "journal": true,
+    "art": "tracker",
+    "tags": [
+      "Mood Tracking",
+      "Behavioral Activation",
+      "Affective Awareness",
+      "Journaling",
+      "Pattern Recognition"
+    ],
+    "labels": [
+      "5 Mins",
+      "Practical Guide",
+      "Habit Building"
+    ],
+    "source": null
+  },
+  {
+    "id": "resource-payroll-hidden-cost",
+    "slug": "the-people-who-run-the-payroll-are-paying-more",
+    "title": "The People Who Run the Payroll Are Paying More Than They Realise",
+    "category": "Work-Life",
+    "date": "2026-10-12",
+    "minutes": 5,
+    "medium": "article",
+    "src": null,
+    "poster": null,
+    "featured": false,
+    "author": "Kartik",
+    "description": "The most expensive employee problem may be the one that never appears on an invoice.",
+    "html": "<p>Missed deadlines, resignations, vacant positions, recruitment fees and long periods of sick leave are all visible and generally brought up in budget discussions. Beyond those, however, are signs that are seldom noticed but leave a mark.</p><p>An extended leave doesn’t sprout spontaneously. Things begin to go awry well before an employee goes on a mental health break or resigns because of mental health issues. Someone usually checks out well before they even realise it or take steps to rectify it.</p><p>The best long-running estimate of what poor mental health costs employers comes from Deloitte, which has repeated the exercise for UK employers since 2017. The 2024 edition puts it at £51 billion a year, down from £55 billion in 2021 but up from £45 billion in 2019. Presenteeism, meaning people at work but not performing at full ability, is the largest part, at roughly £24 billion. A new line in the latest report: working parents’ worries about their children’s mental health cost employers about £8 billion a year in lost productivity, absence and turnover.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Annual cost of poor mental health to UK employers (Deloitte)</figcaption><ol><li style=\"--v:0.818\"><span class=\"bar-label\">2019</span><span class=\"bar-value\">£45bn</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\"><span class=\"bar-label\">2021</span><span class=\"bar-value\">£55bn</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.927\" class=\"is-key\"><span class=\"bar-label\">2024</span><span class=\"bar-value\">£51bn</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\">Deloitte revised its method between editions. Its 2017 edition estimated £33–42bn; it is left out of the chart because it used an earlier method.</p></figure><h2>Presence is cheaper to miss than absence</h2><p>Most managers watch sick days. The research says to watch what happens on days people do come in. Layard’s review finds that between a third and half of all days off work are attributable to mental illness, and in at least 80% of cases it is an underlying condition rather than a bad workplace atmosphere. Presenteeism, studied mostly through self-reported effort, reduces output by at least as much as absenteeism does. Deloitte’s £24 billion for presenteeism supports the same conclusion.</p><p>The wider picture is no better. WHO and ILO estimate 12 billion working days a year are lost globally to depression and anxiety, costing nearly US$1 trillion. That is lost output, not employer cost, so it should not be added to Deloitte’s number. Deloitte’s survey also found 63% of respondents with at least one characteristic of <a href=\"/resources/what-is-the-burnout-assessment-tool-an-easy-guide\">burnout</a>, up from 51% in 2021.</p><table class=\"data-table\"><thead><tr><th>Item</th><th>Figure</th><th>Source, scope</th></tr></thead><tbody><tr><td>Total cost to UK employers</td><td data-label=\"Figure\">£51bn a year</td><td data-label=\"Source, scope\">Deloitte 2024</td></tr><tr><td>Of which presenteeism</td><td data-label=\"Figure\">~£24bn</td><td data-label=\"Source, scope\">Deloitte 2024</td></tr><tr><td>Parents worried about children’s mental health</td><td data-label=\"Figure\">£8bn</td><td data-label=\"Source, scope\">Deloitte 2024</td></tr><tr><td>Staff with a burnout symptom</td><td data-label=\"Figure\">63% (51% in 2021)</td><td data-label=\"Source, scope\">Deloitte survey</td></tr><tr><td>Days off attributable to mental illness</td><td data-label=\"Figure\">One-third to one-half</td><td data-label=\"Source, scope\">Layard, IZA</td></tr><tr><td>Global days lost, depression and anxiety</td><td data-label=\"Figure\">12 billion a year</td><td data-label=\"Source, scope\">WHO/ILO</td></tr></tbody></table><h2>Does the investment pay for itself?</h2><p>The evidence is encouraging, but employers should resist the temptation to promise a guaranteed return.</p><p>A 2020 review in The Lancet Psychiatry examined 56 studies of economic evaluations of workplace mental health and substance-use interventions. It found moderate-strength evidence that cognitive behavioural therapy was cost-saving, and in some circumstances cost-effective, for depression.</p><p>A separate 2023 systematic review examined 138 workplace prevention interventions across health and safety topics. Of the interventions with reported return-on-investment calculations, 78 had positive results, 12 negative results, 13 neutral results and 35 undetermined results.</p><p>That review was not exclusively about mental healthcare. Its findings support the business case for evaluating preventive workplace health programmes, but they should not be presented as proof that 56.5% of mental health programmes generate a positive return.</p><p>The distinction matters. Different interventions have different costs, different outcomes and different levels of supporting evidence. A programme that improves health may still be worthwhile even if its direct financial savings do not exceed its cost.</p><p>Some examples of what prevention looks like.</p><table class=\"data-table\"><thead><tr><th>Cost</th><th>What to measure</th><th>Preventive response</th></tr></thead><tbody><tr><td>Absence</td><td data-label=\"What to measure\">Days absent, duration and recurrence</td><td data-label=\"Preventive response\">Early support and appropriate leave</td></tr><tr><td>Reduced performance</td><td data-label=\"What to measure\">Aggregated self-reported work functioning; relevant operational indicators</td><td data-label=\"Preventive response\">Workload review, manager support and access to care</td></tr><tr><td>Staff turnover</td><td data-label=\"What to measure\">Voluntary exits, vacancy duration and replacement costs</td><td data-label=\"Preventive response\">Better work design, supportive management and retention practices</td></tr><tr><td>Team disruption</td><td data-label=\"What to measure\">Overtime, workload redistribution and missed milestones</td><td data-label=\"Preventive response\">Staffing resilience and realistic deadlines</td></tr><tr><td>Treatment access</td><td data-label=\"What to measure\">Waiting times, utilisation and barriers to care</td><td data-label=\"Preventive response\">Confidential, timely and affordable support</td></tr></tbody></table><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Deloitte UK (2024).</strong> <a href=\"https://deloitte.com/uk/en/about/press-room/poor-mental-health-costs-uk-employers-51-billion-a-year-for-employees\" target=\"_blank\" rel=\"noopener noreferrer\">Poor mental health costs UK employers £51 billion a year<span class=\"sr-only\"> (opens in a new tab)</span></a>. Press release.</li><li><strong>Deloitte UK (2020).</strong> <a href=\"https://deloitte.com/uk/en/about/story/impact/it-pays-to-support-mental-health-at-work.html\" target=\"_blank\" rel=\"noopener noreferrer\">Mental health and employers: Refreshing the case for investment<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Layard R.</strong> <a href=\"https://wol.iza.org/articles/economics-of-mental-health/long\" target=\"_blank\" rel=\"noopener noreferrer\">The economics of mental health<span class=\"sr-only\"> (opens in a new tab)</span></a>. IZA World of Labor.</li><li><strong>WHO/ILO (2022).</strong> <a href=\"https://who.int/europe/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work\" target=\"_blank\" rel=\"noopener noreferrer\">Joint release<span class=\"sr-only\"> (opens in a new tab)</span></a>. 28 Sept 2022.</li><li><strong>de Oliveira et al. (2020).</strong> Economic analyses of mental health and substance use interventions in the workplace: A systematic literature review and narrative synthesis. The Lancet Psychiatry, 7(10), 893–910.</li><li><strong>European Journal of Public Health (2023).</strong> Return on investment of workplace-based prevention interventions: A systematic review.</li></ul></section>",
+    "art": "iceberg",
+    "tags": [
+      "Workplace Mental Health",
+      "Corporate ROI",
+      "Absenteeism",
+      "Presenteeism",
+      "Human Resources"
+    ],
+    "labels": [
+      "5 Mins",
+      "Analysis",
+      "Workplace"
+    ],
+    "source": null
+  },
+  {
+    "id": "resource-country-development",
+    "slug": "a-countrys-development-depends-on-the-health-of-its",
+    "title": "A Country’s Development Depends on the Health of Its People",
+    "category": "General",
+    "date": "2026-10-12",
+    "minutes": 7,
+    "medium": "article",
+    "src": null,
+    "poster": null,
+    "featured": false,
+    "author": "Kartik",
+    "description": "A country’s mental health is an economic asset. We should start treating it like one.",
+    "html": "<p>Words like GDP growth, industrial output, exports, employment and infrastructure are everyday words. You’ll see them in the news and on social media every day. Oftentimes, these come up in our mealtime conversations. Mental health, on the other hand, barely features in the same conversations, unless a crisis makes it impossible to ignore.</p><p><em>This at times proves to be a pretty costly omission.</em></p><p>If a struggling person can’t access appropriate support, the consequences can be far-reaching. They do not end with their symptoms. These have the ability to affect a great deal of other things, like whether that person completes their education, enters the workforce, keeps a job, earns a stable income or supports their family. Across a population, this individual health problem becomes a development challenge.</p><p>The economic case for mental healthcare is not that every person must be productive to deserve support. It is that avoidable suffering also creates avoidable barriers to participation, opportunity and economic security.</p><h2>The price of leaving mental health underfunded</h2><p>The McKinsey Health Institute’s 2025 analysis, developed with the Clinton Health Access Initiative, estimates that mental health conditions account for approximately 290 million disability-adjusted life years* (DALYs) globally. Despite this staggering amount, mental health receives only about 2% of domestic government healthcare spending worldwide. This figure, according to most estimates, is highly inadequate. The report estimates an annual global mental health investment gap of US$200 billion to US$350 billion, depending on the scale of intervention coverage pursued.</p><p>What about India, one may ask? India spends just about half of the global average. A mere 1%. We have had a few successful interventions like <a href=\"/resources/mental-health-in-india\">Tele-MANAS</a>, a mental health helpline which has handled around 3 million calls, and even there the budget has been cut while demand is growing.</p><p>These gaps indicate a mismatch between the scale of the problem and the resources directed towards tackling it. What must be kept in mind is that not all countries have the same funding gap. In addition to this, what also needs to be noted is that spending alone does not guarantee better outcomes.</p><p>Along with the funding itself, we also need to evaluate whether the funding is reaching the right places and measures. Measures such as prevention, early intervention, treatment and recovery support.</p><h2>The economic consequences are far-reaching and wide</h2><p>According to the WHO, mental health costs a country an average of 4% of its GDP. Mental health affects an economy in more than one way, often through multiple connected channels.</p><figure><a href=\"/resources/economic-impact-of-mental-health.webp\"><img src=\"/resources/economic-impact-of-mental-health.webp\" width=\"1224\" height=\"1285\" loading=\"lazy\" alt=\"The economic impact of mental health, through five channels. 1, Workforce participation: people with mental health conditions may struggle to enter or stay in work, and others keep working but find it harder to concentrate, make decisions or sustain their usual performance. 2, Education and future earnings: difficulties in childhood and adolescence can interfere with attendance, learning and attainment, and when left unaddressed can follow a person into adulthood and limit opportunities. 3, Public finances: governments bear the cost of healthcare and sometimes income support, may collect less tax when people cannot work or earn less, and see more use of physical healthcare when mental and physical conditions occur together. 4, Caregivers and families: parents, partners and other family members may reduce their hours, turn down opportunities or leave work to support someone who is unwell, costs often missing from health spending figures. 5, Chronicity and comorbidities: existing conditions can become chronic and make other physical or mental conditions worse, such as diabetes, heart disease and substance use disorders, needing more intensive and prolonged care. The result: an economic burden spread across employers (lost productivity and higher costs), households (reduced income and caregiving costs), healthcare systems (greater demand and higher costs) and the public purse (higher spending and lower tax revenue).\"></a></figure><h2>The return on investment is worth taking seriously</h2><p>According to the McKinsey Health Institute, cost-effective mental health interventions could generate up to US$4.4 trillion in additional global economic value by 2050. They also estimate that each US$1 invested in scaling these interventions could produce US$5–US$6 in economic returns, measured through GDP growth. The World Health Organization reached similar conclusions. Its 2016 global investment case for scaling up treatment for depression and anxiety estimated a US$147 billion investment requirement over 2016–2030. The study projected US$399 billion in productivity gains from treating depression and anxiety, alongside substantial health benefits.</p><p>While they estimate different returns, both highlight the importance of providing effective care. They emphasise the need to change how governments across the world see mental healthcare. Instead of treating it like a recurring cost which needs to be absorbed, it needs to be treated as an investment in the country’s growth.</p><h2>Prevention flips the economics</h2><p>McKinsey’s model finds that scaling proven interventions to 90% coverage could avert 150 million DALYs in 2050, add 1.1 years of healthy life per person and return $5 to $6 of GDP per dollar invested. Its authors note that treatment dominates their result (over 82% of the impact) mainly because treatment has more published trials.</p><p>The prevention evidence that does exist is mostly from the UK. A Department of Health and LSE review found that each £1 spent on parenting programmes to prevent conduct disorder saves about £8 over the child’s lifetime. It also found that each £1 spent on early intervention for first-episode psychosis saves about £18. A later Public Health England tool estimated £1.58 returned per £1 on a whole-school anti-bullying programme over four years. Those are modelled returns, not guarantees, and they vary a lot by programme. Even so, none of them is a loss.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Estimated return per 1 unit invested</figcaption><ol><li style=\"--v:0.088\"><span class=\"bar-label\">Anti-bullying, UK (4 yrs)</span><span class=\"bar-value\">£1.58</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.222\"><span class=\"bar-label\">WHO, treatment</span><span class=\"bar-value\">$4</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.306\"><span class=\"bar-label\">McKinsey, treatment</span><span class=\"bar-value\">$5–6</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.444\"><span class=\"bar-label\">Parenting programmes (lifetime)</span><span class=\"bar-value\">£8</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\"><span class=\"bar-label\">Early psychosis care</span><span class=\"bar-value\">£18</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\">Different studies, currencies and time frames; not directly comparable. The McKinsey bar is drawn at the midpoint of $5–6.</p></figure><h2>Measure what improves, not just what gets spent</h2><p>Mental health budgets should be assessed against outcomes that matter. Shorter delays before treatment, fewer avoidable interruptions to education and work, better recovery, reduced financial hardship and more equitable access to care.</p><p>The strongest economic argument for mental healthcare is not that a person becomes more valuable when they return to work. It is that preventable illness should not deprive people of the opportunity to learn, earn, participate and live well.</p><p>A country cannot develop to its full potential while leaving a substantial part of its population without the support needed to participate in society. Mental health deserves a place in development policy not as an afterthought to economic growth, but as one of the conditions that makes lasting growth possible.</p><p>The policy choice is not between economic development and mental healthcare. It is whether development plans account for the health of the people expected to sustain them.</p><p><strong>*Disability-adjusted life year (DALY).</strong> A disability-adjusted life year is a measure of overall disease burden, representing a year lost due to ill-health, disability, or early death.</p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>McKinsey Health Institute (2025).</strong> <a href=\"https://mckinsey.com/mhi/our-insights/investing-in-the-future-how-better-mental-health-benefits-everyone\" target=\"_blank\" rel=\"noopener noreferrer\">Investing in the future: How better mental health benefits everyone<span class=\"sr-only\"> (opens in a new tab)</span></a>. April 2025.</li><li><strong>Layard R.</strong> <a href=\"https://wol.iza.org/articles/economics-of-mental-health/long\" target=\"_blank\" rel=\"noopener noreferrer\">The economics of mental health<span class=\"sr-only\"> (opens in a new tab)</span></a>. IZA World of Labor.</li><li><strong>WHO (2025).</strong> <a href=\"https://who.int/publications/i/item/9789240113817\" target=\"_blank\" rel=\"noopener noreferrer\">World mental health today: latest data<span class=\"sr-only\"> (opens in a new tab)</span></a>, and press release. 2 Sept 2025.</li><li><strong>WHO/ILO (2022).</strong> <a href=\"https://who.int/europe/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work\" target=\"_blank\" rel=\"noopener noreferrer\">Joint release<span class=\"sr-only\"> (opens in a new tab)</span></a>. 28 Sept 2022.</li><li><strong>Chisholm et al. (2016).</strong> Lancet Psychiatry, via the <a href=\"https://weforum.org/stories/economic-growth/treating-depression-is-good-for-the-global-economy/\" target=\"_blank\" rel=\"noopener noreferrer\">World Economic Forum summary<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Knapp, McDaid, Parsonage (eds.) (2011).</strong> Mental health promotion and mental illness prevention: the economic case. DH/LSE (<a href=\"https://kcl.ac.uk/archive/news/ioppn/records/2011/apr2011/promotion,preventionandearlyintervention\" target=\"_blank\" rel=\"noopener noreferrer\">summary<span class=\"sr-only\"> (opens in a new tab)</span></a>).</li><li><strong>Public Health England/LSE.</strong> <a href=\"https://lse.ac.uk/news/latest-news-from-lse/new-tool-identifies-eight-ways-for-local-areas-to-prevent-mental-ill-health\" target=\"_blank\" rel=\"noopener noreferrer\">Return on investment tool<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li></ul></section>",
+    "art": "growth",
+    "tags": [
+      "Public Health",
+      "Economic Development",
+      "Social Well-being",
+      "Healthcare Systems"
+    ],
+    "labels": [
+      "5 Mins",
+      "Analysis",
+      "Public Policy"
+    ],
+    "source": null
+  },
+  {
+    "id": "resource-india-open-data",
+    "slug": "mental-health-in-india",
+    "title": "Mental Health in India",
+    "category": "General",
+    "date": "2026-10-07",
+    "minutes": 6,
+    "medium": "article",
+    "src": null,
+    "poster": null,
+    "featured": true,
+    "author": "Kartik",
+    "description": "An analysis from open government and institutional data.",
+    "html": "<p><em>This article presents an overview of mental health in India based on publicly available data from national surveys, government budgets, and crime records. It examines prevalence, access to care, demographic disparities, and the <a href=\"/resources/a-countrys-development-depends-on-the-health-of-its\">economic burden</a> of mental illness.</em></p><h2>The scale of the challenge</h2><ul><li>The National Mental Health Survey (NMHS 2015–16), conducted by NIMHANS, remains India’s only nationally representative mental health survey. It found 10.6% of adults had a diagnosable mental disorder at the time of the survey, and 13.7% had experienced one in their lifetime.</li><li>The same survey estimated that nearly 150 million Indians require active mental health care, while fewer than 30 million were receiving it. A treatment gap exceeding 80%, rising to over 90% for some disorders.</li><li>The rural–urban divide is quite stark, with prevalence being roughly twice as high in urban areas (13.5%) as in rural areas (6.9%).</li><li>No updated nationally representative survey has been published since 2015–16. More recent figures rely on programme data (Tele-MANAS), NCRB suicide statistics, and smaller regional studies. A staggering data gap in itself.</li></ul><figure><a href=\"/resources/india-at-a-glance.webp\"><img src=\"/resources/india-at-a-glance.webp\" width=\"625\" height=\"454\" loading=\"lazy\" alt=\"India at a glance. 10.6% of adults have a diagnosable mental disorder (NMHS 2015–16). 150 million people need care, and fewer than 30 million receive it. 0.75 psychiatrists per 1,00,000 people, against a global average of 4.7 (WHO, Indian Journal of Psychiatry). 12.2 suicides per 1,00,000 people in 2024, near a 56-year high (NCRB). Tele-MANAS, the national tele-mental health helpline, had handled about 29.8 lakh (2.98 million) calls by November 2025, with call volume growing eight-fold between December 2022 and May 2024; it runs 53 cells across 36 states and union territories in 20 languages, and its budget for FY2024–25 was cut by a third.\"></a></figure><p><strong>There are mental health disparities among demographic cohorts.</strong> By gender, women report depression and anxiety symptoms at 2–3x the male rate, while men carry far higher rates of substance use disorders. By age, adolescent prevalence (7.3% in 2015–16) is rising faster than any other cohort, and suicide is now the leading cause of death for Indians aged 18–30. By geography, the four states of Maharashtra, Madhya Pradesh, Uttar Pradesh and Tamil Nadu account for over a third of all student suicides.</p><h2>Access is the binding constraint</h2><p>We are training fewer psychiatrists and psychologists than we need. We have ~9,000 practising psychiatrists for a population of 1.4 billion people. We need around 36,000 to hit WHO’s minimum benchmark of 3 per 1,00,000 (the global average is 4.7). This is only compounded by India’s inadequate funding of mental healthcare.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Union mental health budget, ₹ crore</figcaption><ol><li style=\"--v:0.788\"><span class=\"bar-label\">FY22–23</span><span class=\"bar-value\">791</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.915\"><span class=\"bar-label\">FY23–24</span><span class=\"bar-value\">919</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\" class=\"is-key\"><span class=\"bar-label\">FY25–26</span><span class=\"bar-value\">1,004</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol></figure><p>Spending has held at roughly 1% of the total health budget for three straight years, with over 90% concentrated in two centrally funded institutes. The global average for spending on mental healthcare is 2% of the total health budget. Most experts agree 2% is an extremely low amount.</p><h2>Psychiatrists aren’t the only shortage</h2><p><em>India’s talk-therapy workforce, i.e. psychologists and counsellors, is proportionally even thinner.</em></p><p>According to the RCI (Rehabilitation Council of India), India has <strong>4,309</strong> registered clinical psychologists for all of India, plus 801 rehabilitation social workers. Most talk therapy is provided by clinical psychologists and general counsellors. Since there is no single mandatory licensing body for general counsellors, quality and availability vary widely by region.</p><p>Recently <strong>two new rules have been passed which will test this gap.</strong> In 2026 CBSE amended its affiliation bye-laws making it mandatory for every school to have a Counselling &amp; Wellness Teacher, at a ratio of one per 500 students in classes 9–12. Prior to 2026, only schools with more than 300 students had to follow this rule.</p><p>Taking note of the campus suicides, the Supreme Court has made the UGC mandate one trained counsellor per 100 students in universities and colleges.</p><p>Both these guidelines highlight and acknowledge that <strong>India does not currently have enough trained counsellors to fill these mandated roles,</strong> particularly outside large cities.</p><h2>Youth mental health is worsening fastest</h2><p><em>Student suicides have climbed for three straight years, reaching a decade high in 2024.</em></p><figure class=\"chart\"><figcaption class=\"chart-title\">Student suicides in India, by year</figcaption><ol><li style=\"--v:0.903\"><span class=\"bar-label\">2021</span><span class=\"bar-value\">13,089</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.900\"><span class=\"bar-label\">2022</span><span class=\"bar-value\">13,044</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.959\"><span class=\"bar-label\">2023</span><span class=\"bar-value\">13,892</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\" class=\"is-key\"><span class=\"bar-label\">2024</span><span class=\"bar-value\">14,488</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\"><strong>14,488 student suicides in 2024.</strong> Up 65% since 2013, even as the national total edged down slightly. ‘Failure in examinations’ is the leading recorded cause among children under 18.</p></figure><figure class=\"chart\"><figcaption class=\"chart-title\">Student suicides by gender, 2024</figcaption><ol><li style=\"--v:0.530\"><span class=\"bar-label\">Male</span><span class=\"bar-value\">53%</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.470\"><span class=\"bar-label\">Female</span><span class=\"bar-value\">47%</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\"><strong>A 53:47 split.</strong> Far narrower than the national suicide gender ratio of roughly 74:26. Academic pressure appears to affect girls and boys far more equally than other suicide drivers.</p><p class=\"chart-note\"><strong>Over a third</strong> of all Indian suicides occur among 18–30-year-olds. Suicide is now the single leading cause of death in that age group.</p><p class=\"chart-note\">Source: National Crime Records Bureau, Accidental Deaths &amp; Suicides in India (ADSI) 2021–2024.</p></figure><p>1 in 7 adolescents in India aged 10–19 faces a mental health condition. Most of them either get inadequate care or rarely get any care at all. This is an entire generation of young adults who will grow up with untreated mental health issues.</p><h2>All of this comes at an extremely steep cost</h2><p><em>Poor mental health is expensive for everyone.</em></p><figure><a href=\"/resources/india-cost-of-poor-mental-health.webp\"><img src=\"/resources/india-cost-of-poor-mental-health.webp\" width=\"871\" height=\"265\" loading=\"lazy\" alt=\"The cost of poor mental health in India. 14 billion dollars a year lost by employers (Deloitte). About 15 days lost per month by a worker with poor mental health, against 2 to 3 days otherwise (Economic Survey 2024–25). 7,000 rupees of productivity lost per worker per day (based on WHO estimates). Over 1 trillion dollars lost across a decade (WHO). India carries about 15% of the world’s mental health burden.\"></a></figure><p>The costs aren’t limited to productivity and <a href=\"/resources/the-people-who-run-the-payroll-are-paying-more\">employers</a> alone; even individuals have to bear a steep price because of inadequate care. Unchecked mental health issues can lead to chronic physical health issues like heart disease, which require lifelong care and expenses. For those who already have an existing physical health condition, untreated mental health issues make things exponentially worse. According to a study, people with mental health comorbidities consume 60% more resources and have a 50% higher mortality rate.</p><section class=\"sources\"><h2>Sources</h2><h3>Primary data sources</h3><ul><li><strong>NIMHANS Bengaluru (2015–16).</strong> <a href=\"https://indianmhs.nimhans.ac.in\" target=\"_blank\" rel=\"noopener noreferrer\">National Mental Health Survey of India<span class=\"sr-only\"> (opens in a new tab)</span></a>, commissioned by the Ministry of Health &amp; Family Welfare.</li><li><strong>National Crime Records Bureau (2021–2024).</strong> <a href=\"https://ncrb.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\">Accidental Deaths &amp; Suicides in India (ADSI)<span class=\"sr-only\"> (opens in a new tab)</span></a>. Ministry of Home Affairs.</li><li><strong>Ministry of Health &amp; Family Welfare / PIB (2022–2025).</strong> <a href=\"https://telemanas.mohfw.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\">Tele-MANAS programme data and press releases<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Ministry of Health &amp; Family Welfare (FY2022–23 to FY2025–26).</strong> <a href=\"https://indiabudget.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\">Union Budget documents<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Rehabilitation Council of India.</strong> <a href=\"https://rehabcouncil.nic.in\" target=\"_blank\" rel=\"noopener noreferrer\">Central Rehabilitation Register<span class=\"sr-only\"> (opens in a new tab)</span></a>, clinical psychologist and social worker counts.</li><li><strong>CBSE, UGC and the Supreme Court (2026).</strong> CBSE affiliation bye-law circulars (Jan 2026) and UGC/Supreme Court mental-health staffing guidelines.</li></ul><h3>Supporting sources</h3><ul><li><strong>WHO.</strong> Mental Health Atlas.</li><li><strong>Indian Journal of Psychiatry.</strong> ‘Women and Mental Health in India’ and workforce studies.</li><li><strong>Deloitte India (2022).</strong> ‘Mental Health and Well-being in the Workplace’ survey.</li><li><strong>Ministry of Finance (2025).</strong> Economic Survey of India 2024–25.</li><li><strong>UNICEF (2021).</strong> Adolescent mental health survey data, State of the World’s Children.</li><li><strong>Parliamentary Standing Committee on Health &amp; Family Welfare (2023).</strong> Report.</li><li><strong>Indian Psychiatric Society (2024).</strong> Adolescent stress and anxiety study.</li><li><strong>DataM Intelligence (2026).</strong> India Mental Health Market report.</li><li><strong>Luxembourg Institute of Socio-Economic Research (LISER).</strong> <a href=\"https://wol.iza.org/articles/economics-of-mental-health/long\" target=\"_blank\" rel=\"noopener noreferrer\">The economics of mental health<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li></ul><p><strong>A note on the data.</strong> India has no annual, standardised mental-health data. Figures here are drawn from the most recent official release for each indicator and therefore span different reference years (NMHS: 2015–16; NCRB and Tele-MANAS: 2021–2025; budgets: FY2022–26; school/campus mandates: 2026). The 2022 student-suicide figure is derived proportionally from a published percentage share. This is an independent synthesis of public data and does not represent the official position of any institution named above.</p></section>",
+    "art": "gap",
+    "tags": [
+      "India Open Data",
+      "Treatment Gap",
+      "District Healthcare",
+      "Infrastructure"
+    ],
+    "labels": [
+      "4 Mins",
+      "Data Report",
+      "Open Data"
+    ],
+    "source": null
   },
   {
     "id": "resource-five-minutes-stress",
-    "slug": "five-minutes-stress",
+    "slug": "five-minutes-that-can-change-how-you-handle-stress",
     "title": "Five Minutes That Can Change How You Handle Stress",
     "category": "Stress",
     "date": "2026-10-03",
@@ -116,13 +324,11 @@
       "4 Mins",
       "Video",
       "NHS Every Mind Matters"
-    ],
-    "programme": "stress-buster",
-    "assessment": "feeling-worried-and-stressed"
+    ]
   },
   {
     "id": "resource-breathing-five-minutes",
-    "slug": "breathing-five-minutes",
+    "slug": "a-five-minute-guided-breathing-exercise-for-anxious-moments",
     "title": "A Five-Minute Guided Breathing Exercise for Anxious Moments",
     "category": "Mindfulness",
     "date": "2026-10-03",
@@ -153,13 +359,11 @@
       "5 Mins",
       "Audio",
       "UCLA MARC"
-    ],
-    "programme": "stress-buster",
-    "assessment": "feeling-overwhelmed-and-anxious"
+    ]
   },
   {
     "id": "resource-stress-performance",
-    "slug": "stress-performance",
+    "slug": "stress-performance-and-why-the-usual-advice-misses",
     "title": "Stress, Performance, and Why the Usual Advice Misses",
     "category": "Work-Life",
     "date": "2026-10-03",
@@ -189,13 +393,11 @@
       "106 Mins",
       "Podcast",
       "Columbia Research"
-    ],
-    "programme": "unburn",
-    "assessment": "feeling-drained-and-burned-out"
+    ]
   },
   {
     "id": "resource-stress-takes-over",
-    "slug": "stress-takes-over",
+    "slug": "what-happens-when-stress-takes-over",
     "title": "What Happens When Stress Takes Over?",
     "category": "Stress",
     "date": "2026-10-03",
@@ -226,13 +428,11 @@
       "10 Mins",
       "Video",
       "NIMH"
-    ],
-    "programme": "stress-buster",
-    "assessment": "feeling-worried-and-stressed"
+    ]
   },
   {
     "id": "resource-great-practices",
-    "slug": "great-practices",
+    "slug": "practical-ways-to-manage-stress-and-anxiety",
     "title": "Practical Ways to Manage Stress and Anxiety",
     "category": "Stress",
     "date": "2026-10-03",
@@ -263,13 +463,11 @@
       "1 Min",
       "Quick Video",
       "NIMH"
-    ],
-    "programme": "stress-buster",
-    "assessment": "feeling-overwhelmed-and-anxious"
+    ]
   },
   {
     "id": "resource-can-we-talk",
-    "slug": "can-we-talk",
+    "slug": "how-to-cope-with-anxiety-a-relaxation-technique",
     "title": "How to Cope With Anxiety: A Relaxation Technique",
     "category": "Stress",
     "date": "2026-10-03",
@@ -300,20 +498,18 @@
       "3 Mins",
       "Video",
       "NHS Every Mind Matters"
-    ],
-    "programme": "stress-buster",
-    "assessment": "feeling-overwhelmed-and-anxious"
+    ]
   },
   {
     "id": "resource-not-always-visible",
-    "slug": "not-always-visible",
+    "slug": "being-kind-to-yourself",
     "title": "Being Kind to Yourself",
     "category": "Stress",
     "date": "2026-10-03",
     "minutes": 8,
     "medium": "audio",
     "src": "/resources/being-kind-to-yourself.mp3",
-    "poster": "",
+    "poster": null,
     "featured": false,
     "author": "Vedanshu",
     "description": "You can’t always tell how someone is doing by looking at them.",
@@ -337,19 +533,18 @@
       "4 Mins",
       "Audio",
       "Guided Practice"
-    ],
-    "programme": "unburn"
+    ]
   },
   {
     "id": "resource-india-numbers",
-    "slug": "india-numbers",
+    "slug": "indias-mental-health-crisis-the-numbers-we-can-no",
     "title": "India’s Mental Health Crisis: The Numbers We Can No Longer Ignore",
     "category": "General",
     "date": "2026-10-03",
     "minutes": 6,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": true,
     "author": "Kartik",
     "description": "Most who need care never get it.",
@@ -366,100 +561,19 @@
       "6 Mins",
       "Research Article",
       "India Data"
-    ]
-  },
-  {
-    "id": "resource-payroll-hidden-cost",
-    "slug": "payroll-hidden-cost",
-    "title": "The People Who Run the Payroll Are Paying More Than They Realise",
-    "category": "Work-Life",
-    "date": "2026-10-12",
-    "minutes": 5,
-    "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
-    "author": "Kartik",
-    "description": "The most expensive employee problem may be the one that never appears on an invoice.",
-    "html": "<p>Missed deadlines, resignations, vacant positions, recruitment fees and long periods of sick leave are all visible and generally brought up in budget discussions. Beyond those, however, are signs that are seldom noticed but leave a mark.</p><p>An extended leave doesn’t sprout spontaneously. Things begin to go awry well before an employee goes on a mental health break or resigns because of mental health issues. Someone usually checks out well before they even realise it or take steps to rectify it.</p><p>The best long-running estimate of what poor mental health costs employers comes from Deloitte, which has repeated the exercise for UK employers since 2017. The 2024 edition puts it at £51 billion a year, down from £55 billion in 2021 but up from £45 billion in 2019. Presenteeism, meaning people at work but not performing at full ability, is the largest part, at roughly £24 billion. A new line in the latest report: working parents’ worries about their children’s mental health cost employers about £8 billion a year in lost productivity, absence and turnover.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Annual cost of poor mental health to UK employers (Deloitte)</figcaption><ol><li style=\"--v:0.818\"><span class=\"bar-label\">2019</span><span class=\"bar-value\">£45bn</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\"><span class=\"bar-label\">2021</span><span class=\"bar-value\">£55bn</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.927\" class=\"is-key\"><span class=\"bar-label\">2024</span><span class=\"bar-value\">£51bn</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\">Deloitte revised its method between editions. Its 2017 edition estimated £33–42bn; it is left out of the chart because it used an earlier method.</p></figure><h2>Presence is cheaper to miss than absence</h2><p>Most managers watch sick days. The research says to watch what happens on days people do come in. Layard’s review finds that between a third and half of all days off work are attributable to mental illness, and in at least 80% of cases it is an underlying condition rather than a bad workplace atmosphere. Presenteeism, studied mostly through self-reported effort, reduces output by at least as much as absenteeism does. Deloitte’s £24 billion for presenteeism supports the same conclusion.</p><p>The wider picture is no better. WHO and ILO estimate 12 billion working days a year are lost globally to depression and anxiety, costing nearly US$1 trillion. That is lost output, not employer cost, so it should not be added to Deloitte’s number. Deloitte’s survey also found 63% of respondents with at least one characteristic of <a href=\"/resources/what-is-the-burnout-assessment-tool-an-easy-guide\">burnout</a>, up from 51% in 2021.</p><table class=\"data-table\"><thead><tr><th>Item</th><th>Figure</th><th>Source, scope</th></tr></thead><tbody><tr><td>Total cost to UK employers</td><td data-label=\"Figure\">£51bn a year</td><td data-label=\"Source, scope\">Deloitte 2024</td></tr><tr><td>Of which presenteeism</td><td data-label=\"Figure\">~£24bn</td><td data-label=\"Source, scope\">Deloitte 2024</td></tr><tr><td>Parents worried about children’s mental health</td><td data-label=\"Figure\">£8bn</td><td data-label=\"Source, scope\">Deloitte 2024</td></tr><tr><td>Staff with a burnout symptom</td><td data-label=\"Figure\">63% (51% in 2021)</td><td data-label=\"Source, scope\">Deloitte survey</td></tr><tr><td>Days off attributable to mental illness</td><td data-label=\"Figure\">One-third to one-half</td><td data-label=\"Source, scope\">Layard, IZA</td></tr><tr><td>Global days lost, depression and anxiety</td><td data-label=\"Figure\">12 billion a year</td><td data-label=\"Source, scope\">WHO/ILO</td></tr></tbody></table><h2>Does the investment pay for itself?</h2><p>The evidence is encouraging, but employers should resist the temptation to promise a guaranteed return.</p><p>A 2020 review in The Lancet Psychiatry examined 56 studies of economic evaluations of workplace mental health and substance-use interventions. It found moderate-strength evidence that cognitive behavioural therapy was cost-saving, and in some circumstances cost-effective, for depression.</p><p>A separate 2023 systematic review examined 138 workplace prevention interventions across health and safety topics. Of the interventions with reported return-on-investment calculations, 78 had positive results, 12 negative results, 13 neutral results and 35 undetermined results.</p><p>That review was not exclusively about mental healthcare. Its findings support the business case for evaluating preventive workplace health programmes, but they should not be presented as proof that 56.5% of mental health programmes generate a positive return.</p><p>The distinction matters. Different interventions have different costs, different outcomes and different levels of supporting evidence. A programme that improves health may still be worthwhile even if its direct financial savings do not exceed its cost.</p><p>Some examples of what prevention looks like.</p><table class=\"data-table\"><thead><tr><th>Cost</th><th>What to measure</th><th>Preventive response</th></tr></thead><tbody><tr><td>Absence</td><td data-label=\"What to measure\">Days absent, duration and recurrence</td><td data-label=\"Preventive response\">Early support and appropriate leave</td></tr><tr><td>Reduced performance</td><td data-label=\"What to measure\">Aggregated self-reported work functioning; relevant operational indicators</td><td data-label=\"Preventive response\">Workload review, manager support and access to care</td></tr><tr><td>Staff turnover</td><td data-label=\"What to measure\">Voluntary exits, vacancy duration and replacement costs</td><td data-label=\"Preventive response\">Better work design, supportive management and retention practices</td></tr><tr><td>Team disruption</td><td data-label=\"What to measure\">Overtime, workload redistribution and missed milestones</td><td data-label=\"Preventive response\">Staffing resilience and realistic deadlines</td></tr><tr><td>Treatment access</td><td data-label=\"What to measure\">Waiting times, utilisation and barriers to care</td><td data-label=\"Preventive response\">Confidential, timely and affordable support</td></tr></tbody></table><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Deloitte UK (2024).</strong> <a href=\"https://deloitte.com/uk/en/about/press-room/poor-mental-health-costs-uk-employers-51-billion-a-year-for-employees\" target=\"_blank\" rel=\"noopener noreferrer\">Poor mental health costs UK employers £51 billion a year<span class=\"sr-only\"> (opens in a new tab)</span></a>. Press release.</li><li><strong>Deloitte UK (2020).</strong> <a href=\"https://deloitte.com/uk/en/about/story/impact/it-pays-to-support-mental-health-at-work.html\" target=\"_blank\" rel=\"noopener noreferrer\">Mental health and employers: Refreshing the case for investment<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Layard R.</strong> <a href=\"https://wol.iza.org/articles/economics-of-mental-health/long\" target=\"_blank\" rel=\"noopener noreferrer\">The economics of mental health<span class=\"sr-only\"> (opens in a new tab)</span></a>. IZA World of Labor.</li><li><strong>WHO/ILO (2022).</strong> <a href=\"https://who.int/europe/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work\" target=\"_blank\" rel=\"noopener noreferrer\">Joint release<span class=\"sr-only\"> (opens in a new tab)</span></a>. 28 Sept 2022.</li><li><strong>de Oliveira et al. (2020).</strong> Economic analyses of mental health and substance use interventions in the workplace: A systematic literature review and narrative synthesis. The Lancet Psychiatry, 7(10), 893–910.</li><li><strong>European Journal of Public Health (2023).</strong> Return on investment of workplace-based prevention interventions: A systematic review.</li></ul></section>",
-    "art": "iceberg",
-    "tags": [
-      "Workplace Mental Health",
-      "Corporate ROI",
-      "Absenteeism",
-      "Presenteeism",
-      "Human Resources"
     ],
-    "labels": [
-      "5 Mins",
-      "Analysis",
-      "Workplace"
-    ]
-  },
-  {
-    "id": "resource-country-development",
-    "slug": "country-development",
-    "title": "A Country’s Development Depends on the Health of Its People",
-    "category": "General",
-    "date": "2026-10-12",
-    "minutes": 7,
-    "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
-    "author": "Kartik",
-    "description": "A country’s mental health is an economic asset. We should start treating it like one.",
-    "html": "<p>Words like GDP growth, industrial output, exports, employment and infrastructure are everyday words. You’ll see them in the news and on social media every day. Oftentimes, these come up in our mealtime conversations. Mental health, on the other hand, barely features in the same conversations, unless a crisis makes it impossible to ignore.</p><p><em>This at times proves to be a pretty costly omission.</em></p><p>If a struggling person can’t access appropriate support, the consequences can be far-reaching. They do not end with their symptoms. These have the ability to affect a great deal of other things, like whether that person completes their education, enters the workforce, keeps a job, earns a stable income or supports their family. Across a population, this individual health problem becomes a development challenge.</p><p>The economic case for mental healthcare is not that every person must be productive to deserve support. It is that avoidable suffering also creates avoidable barriers to participation, opportunity and economic security.</p><h2>The price of leaving mental health underfunded</h2><p>The McKinsey Health Institute’s 2025 analysis, developed with the Clinton Health Access Initiative, estimates that mental health conditions account for approximately 290 million disability-adjusted life years* (DALYs) globally. Despite this staggering amount, mental health receives only about 2% of domestic government healthcare spending worldwide. This figure, according to most estimates, is highly inadequate. The report estimates an annual global mental health investment gap of US$200 billion to US$350 billion, depending on the scale of intervention coverage pursued.</p><p>What about India, one may ask? India spends just about half of the global average. A mere 1%. We have had a few successful interventions like <a href=\"/resources/mental-health-in-india\">Tele-MANAS</a>, a mental health helpline which has handled around 3 million calls, and even there the budget has been cut while demand is growing.</p><p>These gaps indicate a mismatch between the scale of the problem and the resources directed towards tackling it. What must be kept in mind is that not all countries have the same funding gap. In addition to this, what also needs to be noted is that spending alone does not guarantee better outcomes.</p><p>Along with the funding itself, we also need to evaluate whether the funding is reaching the right places and measures. Measures such as prevention, early intervention, treatment and recovery support.</p><h2>The economic consequences are far-reaching and wide</h2><p>According to the WHO, mental health costs a country an average of 4% of its GDP. Mental health affects an economy in more than one way, often through multiple connected channels.</p><figure><a href=\"/resources/economic-impact-of-mental-health.webp\"><img src=\"/resources/economic-impact-of-mental-health.webp\" width=\"1224\" height=\"1285\" loading=\"lazy\" alt=\"The economic impact of mental health, through five channels. 1, Workforce participation: people with mental health conditions may struggle to enter or stay in work, and others keep working but find it harder to concentrate, make decisions or sustain their usual performance. 2, Education and future earnings: difficulties in childhood and adolescence can interfere with attendance, learning and attainment, and when left unaddressed can follow a person into adulthood and limit opportunities. 3, Public finances: governments bear the cost of healthcare and sometimes income support, may collect less tax when people cannot work or earn less, and see more use of physical healthcare when mental and physical conditions occur together. 4, Caregivers and families: parents, partners and other family members may reduce their hours, turn down opportunities or leave work to support someone who is unwell, costs often missing from health spending figures. 5, Chronicity and comorbidities: existing conditions can become chronic and make other physical or mental conditions worse, such as diabetes, heart disease and substance use disorders, needing more intensive and prolonged care. The result: an economic burden spread across employers (lost productivity and higher costs), households (reduced income and caregiving costs), healthcare systems (greater demand and higher costs) and the public purse (higher spending and lower tax revenue).\"></a></figure><h2>The return on investment is worth taking seriously</h2><p>According to the McKinsey Health Institute, cost-effective mental health interventions could generate up to US$4.4 trillion in additional global economic value by 2050. They also estimate that each US$1 invested in scaling these interventions could produce US$5–US$6 in economic returns, measured through GDP growth. The World Health Organization reached similar conclusions. Its 2016 global investment case for scaling up treatment for depression and anxiety estimated a US$147 billion investment requirement over 2016–2030. The study projected US$399 billion in productivity gains from treating depression and anxiety, alongside substantial health benefits.</p><p>While they estimate different returns, both highlight the importance of providing effective care. They emphasise the need to change how governments across the world see mental healthcare. Instead of treating it like a recurring cost which needs to be absorbed, it needs to be treated as an investment in the country’s growth.</p><h2>Prevention flips the economics</h2><p>McKinsey’s model finds that scaling proven interventions to 90% coverage could avert 150 million DALYs in 2050, add 1.1 years of healthy life per person and return $5 to $6 of GDP per dollar invested. Its authors note that treatment dominates their result (over 82% of the impact) mainly because treatment has more published trials.</p><p>The prevention evidence that does exist is mostly from the UK. A Department of Health and LSE review found that each £1 spent on parenting programmes to prevent conduct disorder saves about £8 over the child’s lifetime. It also found that each £1 spent on early intervention for first-episode psychosis saves about £18. A later Public Health England tool estimated £1.58 returned per £1 on a whole-school anti-bullying programme over four years. Those are modelled returns, not guarantees, and they vary a lot by programme. Even so, none of them is a loss.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Estimated return per 1 unit invested</figcaption><ol><li style=\"--v:0.088\"><span class=\"bar-label\">Anti-bullying, UK (4 yrs)</span><span class=\"bar-value\">£1.58</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.222\"><span class=\"bar-label\">WHO, treatment</span><span class=\"bar-value\">$4</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.306\"><span class=\"bar-label\">McKinsey, treatment</span><span class=\"bar-value\">$5–6</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.444\"><span class=\"bar-label\">Parenting programmes (lifetime)</span><span class=\"bar-value\">£8</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\"><span class=\"bar-label\">Early psychosis care</span><span class=\"bar-value\">£18</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\">Different studies, currencies and time frames; not directly comparable. The McKinsey bar is drawn at the midpoint of $5–6.</p></figure><h2>Measure what improves, not just what gets spent</h2><p>Mental health budgets should be assessed against outcomes that matter. Shorter delays before treatment, fewer avoidable interruptions to education and work, better recovery, reduced financial hardship and more equitable access to care.</p><p>The strongest economic argument for mental healthcare is not that a person becomes more valuable when they return to work. It is that preventable illness should not deprive people of the opportunity to learn, earn, participate and live well.</p><p>A country cannot develop to its full potential while leaving a substantial part of its population without the support needed to participate in society. Mental health deserves a place in development policy not as an afterthought to economic growth, but as one of the conditions that makes lasting growth possible.</p><p>The policy choice is not between economic development and mental healthcare. It is whether development plans account for the health of the people expected to sustain them.</p><p><strong>*Disability-adjusted life year (DALY).</strong> A disability-adjusted life year is a measure of overall disease burden, representing a year lost due to ill-health, disability, or early death.</p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>McKinsey Health Institute (2025).</strong> <a href=\"https://mckinsey.com/mhi/our-insights/investing-in-the-future-how-better-mental-health-benefits-everyone\" target=\"_blank\" rel=\"noopener noreferrer\">Investing in the future: How better mental health benefits everyone<span class=\"sr-only\"> (opens in a new tab)</span></a>. April 2025.</li><li><strong>Layard R.</strong> <a href=\"https://wol.iza.org/articles/economics-of-mental-health/long\" target=\"_blank\" rel=\"noopener noreferrer\">The economics of mental health<span class=\"sr-only\"> (opens in a new tab)</span></a>. IZA World of Labor.</li><li><strong>WHO (2025).</strong> <a href=\"https://who.int/publications/i/item/9789240113817\" target=\"_blank\" rel=\"noopener noreferrer\">World mental health today: latest data<span class=\"sr-only\"> (opens in a new tab)</span></a>, and press release. 2 Sept 2025.</li><li><strong>WHO/ILO (2022).</strong> <a href=\"https://who.int/europe/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work\" target=\"_blank\" rel=\"noopener noreferrer\">Joint release<span class=\"sr-only\"> (opens in a new tab)</span></a>. 28 Sept 2022.</li><li><strong>Chisholm et al. (2016).</strong> Lancet Psychiatry, via the <a href=\"https://weforum.org/stories/economic-growth/treating-depression-is-good-for-the-global-economy/\" target=\"_blank\" rel=\"noopener noreferrer\">World Economic Forum summary<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Knapp, McDaid, Parsonage (eds.) (2011).</strong> Mental health promotion and mental illness prevention: the economic case. DH/LSE (<a href=\"https://kcl.ac.uk/archive/news/ioppn/records/2011/apr2011/promotion,preventionandearlyintervention\" target=\"_blank\" rel=\"noopener noreferrer\">summary<span class=\"sr-only\"> (opens in a new tab)</span></a>).</li><li><strong>Public Health England/LSE.</strong> <a href=\"https://lse.ac.uk/news/latest-news-from-lse/new-tool-identifies-eight-ways-for-local-areas-to-prevent-mental-ill-health\" target=\"_blank\" rel=\"noopener noreferrer\">Return on investment tool<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li></ul></section>",
-    "art": "growth",
-    "tags": [
-      "Public Health",
-      "Economic Development",
-      "Social Well-being",
-      "Healthcare Systems"
-    ],
-    "labels": [
-      "5 Mins",
-      "Analysis",
-      "Public Policy"
-    ]
-  },
-  {
-    "id": "resource-india-open-data",
-    "slug": "india-open-data",
-    "title": "Mental Health in India",
-    "category": "General",
-    "date": "2026-10-07",
-    "minutes": 6,
-    "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": true,
-    "author": "Kartik",
-    "description": "An analysis from open government and institutional data.",
-    "html": "<p><em>This article presents an overview of mental health in India based on publicly available data from national surveys, government budgets, and crime records. It examines prevalence, access to care, demographic disparities, and the <a href=\"/resources/a-countrys-development-depends-on-the-health-of-its\">economic burden</a> of mental illness.</em></p><h2>The scale of the challenge</h2><ul><li>The National Mental Health Survey (NMHS 2015–16), conducted by NIMHANS, remains India’s only nationally representative mental health survey. It found 10.6% of adults had a diagnosable mental disorder at the time of the survey, and 13.7% had experienced one in their lifetime.</li><li>The same survey estimated that nearly 150 million Indians require active mental health care, while fewer than 30 million were receiving it. A treatment gap exceeding 80%, rising to over 90% for some disorders.</li><li>The rural–urban divide is quite stark, with prevalence being roughly twice as high in urban areas (13.5%) as in rural areas (6.9%).</li><li>No updated nationally representative survey has been published since 2015–16. More recent figures rely on programme data (Tele-MANAS), NCRB suicide statistics, and smaller regional studies. A staggering data gap in itself.</li></ul><figure><a href=\"/resources/india-at-a-glance.webp\"><img src=\"/resources/india-at-a-glance.webp\" width=\"625\" height=\"454\" loading=\"lazy\" alt=\"India at a glance. 10.6% of adults have a diagnosable mental disorder (NMHS 2015–16). 150 million people need care, and fewer than 30 million receive it. 0.75 psychiatrists per 1,00,000 people, against a global average of 4.7 (WHO, Indian Journal of Psychiatry). 12.2 suicides per 1,00,000 people in 2024, near a 56-year high (NCRB). Tele-MANAS, the national tele-mental health helpline, had handled about 29.8 lakh (2.98 million) calls by November 2025, with call volume growing eight-fold between December 2022 and May 2024; it runs 53 cells across 36 states and union territories in 20 languages, and its budget for FY2024–25 was cut by a third.\"></a></figure><p><strong>There are mental health disparities among demographic cohorts.</strong> By gender, women report depression and anxiety symptoms at 2–3x the male rate, while men carry far higher rates of substance use disorders. By age, adolescent prevalence (7.3% in 2015–16) is rising faster than any other cohort, and suicide is now the leading cause of death for Indians aged 18–30. By geography, the four states of Maharashtra, Madhya Pradesh, Uttar Pradesh and Tamil Nadu account for over a third of all student suicides.</p><h2>Access is the binding constraint</h2><p>We are training fewer psychiatrists and psychologists than we need. We have ~9,000 practising psychiatrists for a population of 1.4 billion people. We need around 36,000 to hit WHO’s minimum benchmark of 3 per 1,00,000 (the global average is 4.7). This is only compounded by India’s inadequate funding of mental healthcare.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Union mental health budget, ₹ crore</figcaption><ol><li style=\"--v:0.788\"><span class=\"bar-label\">FY22–23</span><span class=\"bar-value\">791</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.915\"><span class=\"bar-label\">FY23–24</span><span class=\"bar-value\">919</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\" class=\"is-key\"><span class=\"bar-label\">FY25–26</span><span class=\"bar-value\">1,004</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol></figure><p>Spending has held at roughly 1% of the total health budget for three straight years, with over 90% concentrated in two centrally funded institutes. The global average for spending on mental healthcare is 2% of the total health budget. Most experts agree 2% is an extremely low amount.</p><h2>Psychiatrists aren’t the only shortage</h2><p><em>India’s talk-therapy workforce, i.e. psychologists and counsellors, is proportionally even thinner.</em></p><p>According to the RCI (Rehabilitation Council of India), India has <strong>4,309</strong> registered clinical psychologists for all of India, plus 801 rehabilitation social workers. Most talk therapy is provided by clinical psychologists and general counsellors. Since there is no single mandatory licensing body for general counsellors, quality and availability vary widely by region.</p><p>Recently <strong>two new rules have been passed which will test this gap.</strong> In 2026 CBSE amended its affiliation bye-laws making it mandatory for every school to have a Counselling &amp; Wellness Teacher, at a ratio of one per 500 students in classes 9–12. Prior to 2026, only schools with more than 300 students had to follow this rule.</p><p>Taking note of the campus suicides, the Supreme Court has made the UGC mandate one trained counsellor per 100 students in universities and colleges.</p><p>Both these guidelines highlight and acknowledge that <strong>India does not currently have enough trained counsellors to fill these mandated roles,</strong> particularly outside large cities.</p><h2>Youth mental health is worsening fastest</h2><p><em>Student suicides have climbed for three straight years, reaching a decade high in 2024.</em></p><figure class=\"chart\"><figcaption class=\"chart-title\">Student suicides in India, by year</figcaption><ol><li style=\"--v:0.903\"><span class=\"bar-label\">2021</span><span class=\"bar-value\">13,089</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.900\"><span class=\"bar-label\">2022</span><span class=\"bar-value\">13,044</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.959\"><span class=\"bar-label\">2023</span><span class=\"bar-value\">13,892</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\" class=\"is-key\"><span class=\"bar-label\">2024</span><span class=\"bar-value\">14,488</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\"><strong>14,488 student suicides in 2024.</strong> Up 65% since 2013, even as the national total edged down slightly. ‘Failure in examinations’ is the leading recorded cause among children under 18.</p></figure><figure class=\"chart\"><figcaption class=\"chart-title\">Student suicides by gender, 2024</figcaption><ol><li style=\"--v:0.530\"><span class=\"bar-label\">Male</span><span class=\"bar-value\">53%</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:0.470\"><span class=\"bar-label\">Female</span><span class=\"bar-value\">47%</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\"><strong>A 53:47 split.</strong> Far narrower than the national suicide gender ratio of roughly 74:26. Academic pressure appears to affect girls and boys far more equally than other suicide drivers.</p><p class=\"chart-note\"><strong>Over a third</strong> of all Indian suicides occur among 18–30-year-olds. Suicide is now the single leading cause of death in that age group.</p><p class=\"chart-note\">Source: National Crime Records Bureau, Accidental Deaths &amp; Suicides in India (ADSI) 2021–2024.</p></figure><p>1 in 7 adolescents in India aged 10–19 faces a mental health condition. Most of them either get inadequate care or rarely get any care at all. This is an entire generation of young adults who will grow up with untreated mental health issues.</p><h2>All of this comes at an extremely steep cost</h2><p><em>Poor mental health is expensive for everyone.</em></p><figure><a href=\"/resources/india-cost-of-poor-mental-health.webp\"><img src=\"/resources/india-cost-of-poor-mental-health.webp\" width=\"871\" height=\"265\" loading=\"lazy\" alt=\"The cost of poor mental health in India. 14 billion dollars a year lost by employers (Deloitte). About 15 days lost per month by a worker with poor mental health, against 2 to 3 days otherwise (Economic Survey 2024–25). 7,000 rupees of productivity lost per worker per day (based on WHO estimates). Over 1 trillion dollars lost across a decade (WHO). India carries about 15% of the world’s mental health burden.\"></a></figure><p>The costs aren’t limited to productivity and <a href=\"/resources/the-people-who-run-the-payroll-are-paying-more\">employers</a> alone; even individuals have to bear a steep price because of inadequate care. Unchecked mental health issues can lead to chronic physical health issues like heart disease, which require lifelong care and expenses. For those who already have an existing physical health condition, untreated mental health issues make things exponentially worse. According to a study, people with mental health comorbidities consume 60% more resources and have a 50% higher mortality rate.</p><section class=\"sources\"><h2>Sources</h2><h3>Primary data sources</h3><ul><li><strong>NIMHANS Bengaluru (2015–16).</strong> <a href=\"https://indianmhs.nimhans.ac.in\" target=\"_blank\" rel=\"noopener noreferrer\">National Mental Health Survey of India<span class=\"sr-only\"> (opens in a new tab)</span></a>, commissioned by the Ministry of Health &amp; Family Welfare.</li><li><strong>National Crime Records Bureau (2021–2024).</strong> <a href=\"https://ncrb.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\">Accidental Deaths &amp; Suicides in India (ADSI)<span class=\"sr-only\"> (opens in a new tab)</span></a>. Ministry of Home Affairs.</li><li><strong>Ministry of Health &amp; Family Welfare / PIB (2022–2025).</strong> <a href=\"https://telemanas.mohfw.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\">Tele-MANAS programme data and press releases<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Ministry of Health &amp; Family Welfare (FY2022–23 to FY2025–26).</strong> <a href=\"https://indiabudget.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\">Union Budget documents<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Rehabilitation Council of India.</strong> <a href=\"https://rehabcouncil.nic.in\" target=\"_blank\" rel=\"noopener noreferrer\">Central Rehabilitation Register<span class=\"sr-only\"> (opens in a new tab)</span></a>, clinical psychologist and social worker counts.</li><li><strong>CBSE, UGC and the Supreme Court (2026).</strong> CBSE affiliation bye-law circulars (Jan 2026) and UGC/Supreme Court mental-health staffing guidelines.</li></ul><h3>Supporting sources</h3><ul><li><strong>WHO.</strong> Mental Health Atlas.</li><li><strong>Indian Journal of Psychiatry.</strong> ‘Women and Mental Health in India’ and workforce studies.</li><li><strong>Deloitte India (2022).</strong> ‘Mental Health and Well-being in the Workplace’ survey.</li><li><strong>Ministry of Finance (2025).</strong> Economic Survey of India 2024–25.</li><li><strong>UNICEF (2021).</strong> Adolescent mental health survey data, State of the World’s Children.</li><li><strong>Parliamentary Standing Committee on Health &amp; Family Welfare (2023).</strong> Report.</li><li><strong>Indian Psychiatric Society (2024).</strong> Adolescent stress and anxiety study.</li><li><strong>DataM Intelligence (2026).</strong> India Mental Health Market report.</li><li><strong>Luxembourg Institute of Socio-Economic Research (LISER).</strong> <a href=\"https://wol.iza.org/articles/economics-of-mental-health/long\" target=\"_blank\" rel=\"noopener noreferrer\">The economics of mental health<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li></ul><p><strong>A note on the data.</strong> India has no annual, standardised mental-health data. Figures here are drawn from the most recent official release for each indicator and therefore span different reference years (NMHS: 2015–16; NCRB and Tele-MANAS: 2021–2025; budgets: FY2022–26; school/campus mandates: 2026). The 2022 student-suicide figure is derived proportionally from a published percentage share. This is an independent synthesis of public data and does not represent the official position of any institution named above.</p></section>",
-    "art": "gap",
-    "tags": [
-      "India Open Data",
-      "Treatment Gap",
-      "District Healthcare",
-      "Infrastructure"
-    ],
-    "labels": [
-      "4 Mins",
-      "Data Report",
-      "Open Data"
-    ]
+    "source": null
   },
   {
     "id": "resource-who-5",
-    "slug": "who-5",
+    "slug": "what-is-the-who-5-well-being-index-a",
     "title": "What Is the WHO-5 Well-Being Index? A Simple Guide to Measuring Mental Wellness",
     "category": "Wellness",
     "date": "2026-09-23",
     "minutes": 5,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": true,
     "author": "Kartik",
     "description": "The WHO-5 is a 5-question well-being check scored 0-100. It measures how you have actually felt over the past two weeks, not what is wrong with you.",
@@ -478,19 +592,18 @@
       "Clinical Guide",
       "WHO-5"
     ],
-    "programme": "stress-buster",
-    "assessmentRole": "explains"
+    "source": null
   },
   {
     "id": "resource-ngse",
-    "slug": "ngse",
+    "slug": "what-is-the-new-general-self-efficacy-scale-a",
     "title": "What Is the New General Self-Efficacy (NGSE) Scale? A Simple Guide to Measuring Self-Belief",
     "category": "Confidence",
     "date": "2026-09-23",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "The NGSE is an 8-question scale that measures how much you believe you can handle what you set out to do. It is a mindset measure, not a clinical test.",
@@ -509,18 +622,18 @@
       "Clinical Guide",
       "Psychometrics"
     ],
-    "assessmentRole": "explains"
+    "source": null
   },
   {
     "id": "resource-brs",
-    "slug": "brs",
+    "slug": "what-is-the-brief-resilience-scale-a-simple-guide",
     "title": "What Is the Brief Resilience Scale (BRS)? A Simple Guide to the Resilience Test",
     "category": "Resilience",
     "date": "2026-09-23",
     "minutes": 5,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "The BRS is a 6-question scale that measures one thing only: how quickly you bounce back after stress. It is scored as an average, not a total.",
@@ -539,18 +652,18 @@
       "Clinical Guide",
       "Psychometrics"
     ],
-    "assessmentRole": "explains"
+    "source": null
   },
   {
     "id": "resource-gad-2",
-    "slug": "gad-2",
+    "slug": "what-is-generalized-anxiety-disorder-2-a-simple-guide",
     "title": "What Is Generalized Anxiety Disorder (GAD)-2? A Simple Guide to the Ultra-Brief Anxiety Screener",
     "category": "Anxiety",
     "date": "2026-09-23",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "The GAD-2 is the first two questions of the GAD-7, used as a 30-second check. A score of 3 or more is a signal to look closer, nothing more.",
@@ -570,18 +683,18 @@
       "Clinical Guide",
       "Ultra-Brief Screener"
     ],
-    "programme": "stress-buster"
+    "source": null
   },
   {
     "id": "resource-phq-2",
-    "slug": "phq-2",
+    "slug": "what-is-the-patient-health-questionnaire-2-a-simple",
     "title": "What Is the Patient Health Questionnaire (PHQ)-2? A Simple Guide to the Ultra-Brief Depression Screener",
     "category": "Depression",
     "date": "2026-09-23",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "The PHQ-2 asks two questions about mood and interest. It is a triage step, not a diagnosis, and a positive screen points you to the full PHQ-9.",
@@ -600,22 +713,26 @@
       "3 Mins",
       "Clinical Guide",
       "Ultra-Brief Screener"
-    ]
+    ],
+    "source": null
   },
   {
-    "id": "resource-de31d473-fda7-47e4-82d6-a549b02eec44",
-    "slug": "de31d473-fda7-47e4-82d6-a549b02eec44",
+    "slug": "what-is-the-perceived-stress-scale-understand-the-stress",
     "title": "What Is the Perceived Stress Scale (PSS-10)? Understand the Stress Screening Test",
     "category": "Stress",
     "date": "2026-09-10",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": true,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Master your stress with the Perceived Stress Scale (PSS). Learn how this 10-item assessment improves self-awareness, boosts productivity, and enhances well-being.",
+    "html": "<p>Like us in case you too would like a TL;DR version, we've got your back: The PSS-10 is a quick, 10-question tool (scored 0–40) that measures how unpredictable, uncontrollable, and overloaded you've felt your life to be over the past month. Widely circulated bands describe 0–13 as low, 14–26 as moderate, and 27–40 as high stress. It screens for perceived stress but does not diagnose anything. Physical stress symptoms can overlap with medical conditions. BTW, all of the information here is written by a human.</p><h2>What is the PSS-10?</h2><p>In 1983, psychologist Sheldon Cohen, along with Tom Kamarck and Robin Mermelstein, published the Perceived Stress Scale to measure how stressful a person's life felt to them. The PSS is designed around the belief that two people can perceive the exact same circumstances entirely differently. It's since become one of the most widely used psychological instruments for measuring stress, in both research and clinical settings.</p><h3>Things to know about the PSS-10</h3><ul><li><strong>Number of questions:</strong> 10</li><li><strong>Duration:</strong> 2–5 minutes</li><li><strong>Timeframe:</strong> 1 month</li><li><strong>Maximum Score:</strong> 40 Scale: 0 to 4</li></ul><h2>What does the PSS-10 actually measure?</h2><p>The PSS-10's questions are designed to look at how you've felt over the past month, including:</p><ul><li>Feeling upset by something unexpected</li><li>Feeling unable to control important things in your life</li><li>Feeling nervous or \"stressed\"</li><li>Feeling confident about handling personal problems</li><li>Feeling things are going your way</li><li>Feeling on top of things</li><li>Being able to control irritations</li><li>Feeling on top of things vs. feeling things are piling up</li></ul><p>How is the PSS-10 scored?</p><p>Each item is rated on how often it applied to you over the past month:</p><ul><li><strong>Never:</strong> 0 points</li><li><strong>Almost Never:</strong> 1 point</li><li><strong>Sometimes:</strong> 2 points</li><li><strong>Fairly Often:</strong> 3 points</li><li><strong>Very Often:</strong> 4 points</li></ul><p>Questions 4, 5, 7 and 8 are scored in reverse. For these questions the range is 4, 3, 2, 1 and 0. All scores are added up and with the maximum possible score being 40.</p><h2>What does my PSS-10 score really mean?</h2><p>As with most scales there's no official clinical cutoff. A set of bands has become widely circulated online and in some clinical materials, even though they aren't formally endorsed by the scale's developer:</p><ul><li><strong>Low:</strong> 0 to 13</li><li><strong>Moderate:</strong> 14 to 26</li><li><strong>High:</strong> 27 to 40</li></ul><h2>Some things to keep in mind about the PSS-10</h2><p>The PSS-10 is a screening tool, it DOES NOT DIAGNOSE.</p><p>Perceived stress is shaped by whatever's happening in your life at the moment. What that means is your score today is significant till the next 4-6 weeks, post which conditions might have changed.</p><p>Some symptoms linked to chronic stress overlap with other issues, so please speak to a doctor in case the symptoms persist or are unmanageable. Symptoms like persistent fatigue, sleep disruption, muscle tension, headaches, and stomach upset could also be caused by issues such as:</p><ul><li>Thyroid disorders like hypothyroidism or hyperthyroidism</li><li>An anxiety disorder or depression</li><li>Chronic pain conditions like fibromyalgia</li><li>Gastrointestinal issues like IBS</li><li>Sleep disorders like <a href=\"/resources/what-is-the-sleep-condition-indicator-wake-up-to\">insomnia</a> or sleep apnea</li></ul><h3>Just so you know</h3><p>This blog post was written by a human. You might have felt some similarities with AI generated content like structure and optimized headings but they are also standard human practices for humans while writing such articles.</p>",
+    "art": "stress",
+    "source": null,
+    "assessment": "feeling-worried-and-stressed",
+    "featured": false,
+    "id": "de31d473-fda7-47e4-82d6-a549b02eec44",
     "tags": [
       "PSS-10",
       "Perceived Stress Scale",
@@ -627,25 +744,25 @@
       "5 Mins",
       "Clinical Guide",
       "Gold Standard"
-    ],
-    "programme": "stress-buster",
-    "assessment": "feeling-worried-and-stressed",
-    "assessmentRole": "explains"
+    ]
   },
   {
-    "id": "resource-98d536d4-938b-4fbf-bc2c-f37e6d0b9409",
-    "slug": "98d536d4-938b-4fbf-bc2c-f37e6d0b9409",
+    "slug": "what-is-the-burnout-assessment-tool-an-easy-guide",
     "title": "What Is the Burnout Assessment Tool (BAT-23)? An Easy Guide to the 23-Question Burnout Test",
     "category": "Burnout",
     "date": "2026-09-10",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "The BAT-23 is a free, 23-question screening tool that measures burnout.",
+    "html": "<p>Don't want to read all that, don't worry, we got a <strong>TL;DR</strong> version for you: The BAT-23 is a 23-question screening tool that measures burnout across four core symptoms which are, exhaustion, mental distance, cognitive impairment, and emotional impairment on a 5-point frequency scale. It screens for burnout but does not diagnose it. Physical and cognitive symptoms can overlap with medical conditions. Also, written by humans.</p><h2>What is the BAT-23?</h2><p>Burnout has traditionally been measured with the Maslach Burnout Inventory (MBI), a 22-item tool built in 1981 around workplace cynicism. In 2019, researchers Wilmar Schaufeli, Hans De Witte, and Steffie Desart at KU Leuven in Belgium set out to build something broader and freely available. They reviewed more than 300 items across dozens of existing burnout questionnaires and interviewed working professionals to figure out what burnout actually feels like day to day. The result was the Burnout Assessment Tool (BAT-23) which treats cognitive problems (trouble focusing, forgetfulness) and emotional problems (irritability, losing emotional control) as core symptoms of burnout in their own right, not just side effects.</p><h3>Things to know about the BAT-23</h3><ul><li><strong>Number of questions:</strong> 23</li><li><strong>Duration:</strong> About 5 minutes</li><li><strong>Timeframe:</strong> General/recent experience</li><li><strong>Scale:</strong> 1 to 5 per item</li><li><strong>Dimensions:</strong> 4 core symptom clusters</li></ul><h2>What does the BAT-23 actually measure?</h2><p>The BAT-23 groups its 23 items into four core symptoms of burnout:</p><ul><li><strong>Exhaustion:</strong> feeling physically and mentally drained, struggling to recover</li><li>Mental distance; cynicism, detachment, or aversion toward your work</li><li><strong>Cognitive impairment:</strong> trouble concentrating, remembering things, or thinking clearly</li><li><strong>Emotional impairment:</strong> feeling unable to control emotional reactions, irritability, tearfulness</li></ul><h2>How is the BAT-23 scored?</h2><p>Each item is rated on how often it applies to you:</p><ul><li><strong>Never:</strong> 1 point</li><li><strong>Rarely:</strong> 2 points</li><li><strong>Sometimes:</strong> 3 points</li><li><strong>Often:</strong> 4 points</li><li><strong>Always:</strong> 5 points</li></ul><p>Item scores are averaged within each of the four dimensions, and the four dimension scores are then combined into an overall burnout score.</p><h2>What does my BAT-23 score really mean?</h2><p>The researchers behind the BAT-23 deliberately built it to support clinical cutoffs, something older burnout scales were criticized for lacking. Using data from thousands of employees across multiple European countries, they came up with three bands.</p><ul><li><strong>Low:</strong> no significant signs of burnout</li><li><strong>Moderate:</strong> at risk of burnout, worth paying attention to</li><li><strong>Red:</strong> scores consistent with severe burnout, professional support recommended</li></ul><h2>Some things to keep in mind about the BAT-23</h2><p>The BAT-23 is a screening tool, it DOES NOT DIAGNOSE.</p><p>Burnout is not currently classified as a standalone medical diagnosis, though the WHO recognizes it as an occupational phenomenon.</p><p>Some symptoms of burnout overlap with other issues, so please speak to a doctor in case the symptoms persist or are unmanageable. Symptoms like persistent exhaustion, trouble concentrating, irritability, and emotional flooding could also be caused by issues such as:</p><ul><li>Depression or an anxiety disorder</li><li>Thyroid disorders like hypothyroidism</li><li>Sleep disorders like sleep apnea or <a href=\"/resources/what-is-the-sleep-condition-indicator-wake-up-to\">insomnia</a></li><li>Iron-deficiency anemia</li><li>ADHD (for concentration and memory symptoms specifically)</li></ul><h3>Just so you know</h3><p>This blog post was written by a human. You may notice some patterns which you would come across in AI generated content like structure and optimized headings but they are also standard human practices for humans while writing such articles.</p>",
+    "art": "burnout",
+    "source": null,
+    "assessment": "feeling-drained-and-burned-out",
+    "featured": false,
+    "id": "98d536d4-938b-4fbf-bc2c-f37e6d0b9409",
     "tags": [
       "BAT-23",
       "Burnout Assessment Tool",
@@ -657,25 +774,25 @@
       "6 Mins",
       "Clinical Guide",
       "Workplace Assessment"
-    ],
-    "programme": "unburn",
-    "assessment": "feeling-drained-and-burned-out",
-    "assessmentRole": "explains"
+    ]
   },
   {
-    "id": "resource-1b783468-f860-433b-8009-7e7943321ac1",
-    "slug": "1b783468-f860-433b-8009-7e7943321ac1",
+    "slug": "what-is-the-workplace-stress-scale-explained",
     "title": "What Is the Workplace Stress Scale? Explained",
     "category": "Work-Life",
     "date": "2026-09-10",
     "minutes": 5,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Stress of the job can take a heavy toll, this questionnaire helps you understand how.",
+    "html": "<p>For the times you just want a <strong>TL;DR</strong> version for you: The Workplace Stress Scale is a quick, 8-question self-assessment tool (scored 8–40) created by The Marlin Company and the American Institute of Stress. It measures how much stress you experience on the job and your risk of work-related <a href=\"/resources/what-is-the-burnout-assessment-tool-an-easy-guide\">burnout</a>. Scores of 21 or higher suggest moderate to severe workplace stress that may require lifestyle changes or workplace adjustments. It measures job strain, not a clinical psychiatric condition. Also, written by humans.</p><h2>What is the Workplace Stress Scale?</h2><p>Workplace stress is one of the leading contributors to employee burnout, lower productivity, and reduced physical health. To help individuals and organizations spot stress early, The Marlin Company collaborated with The American Institute of Stress (AIS) to develop The Workplace Stress Scale.</p><p>Unlike clinical anxiety or depression tools, this questionnaire focuses specifically on environmental and organizational factors such as workload, control, job security, and workplace support and gives a quick snapshot of how your job is impacting your overall well-being.</p><h3>Things to know about the Workplace Stress Scale</h3><ul><li><strong>Number of questions:</strong> 8</li><li><strong>Duration:</strong> 1–2 minutes</li><li><strong>Timeframe:</strong> General (how you typically feel about your current job)</li><li><strong>Maximum Score:</strong> 40</li><li><strong>Minimum Score:</strong> 8</li><li><strong>Scale:</strong> 1 to 5 (Likert Scale)</li></ul><h2>What does the Workplace Stress Scale actually measure?</h2><p>The scale's questions assess key dimensions of work life, including:</p><ul><li><strong>Workload &amp; Demands:</strong> Feeling overwhelmed by tasks, deadlines, or unrealistic expectations.</li><li><strong>Control &amp; Autonomy:</strong> Having little say over how you perform your work or manage your time.</li><li><strong>Job Security &amp; Stability:</strong> Worrying about layoffs, restructuring, or future employment.</li><li><strong>Workplace Relationships:</strong> Feeling unsupported by management or experiencing friction with colleagues.</li><li><strong>Work-Life Balance:</strong> Difficulty disconnecting from work during personal time.</li></ul><h2>How is the Workplace Stress Scale scored?</h2><p>For each of the 8 statements, you rate how frequently you feel a certain way on a 5-point scale:</p><ul><li>1 Point: Never</li><li>2 Points: Rarely</li><li>3 Points: Sometimes</li><li>4 Points: Often</li><li>5 Points: Very Often</li></ul><p>Your total score is calculated by adding up all 8 item scores, resulting in a final score between 8 and 40.</p><h2>What does my score really mean?</h2><p>Since workplace stress is an occupational hazard rather than a medical illness, your score helps categorize your current stress risk level:</p><table><thead><tr><td><p>Score</p></td><td><p>Stress Level</p></td><td><p>What It Means &amp; Suggested Next Steps</p></td></tr></thead><tbody><tr><td><p>8–15</p></td><td><p>Low / Relatively Calm</p></td><td><p>You experience low workplace stress. Your job environment is likely manageable, and your coping strategies are working well.</p></td></tr><tr><td><p>16–20</p></td><td><p>Fairly Low</p></td><td><p>You encounter occasional work stressors, but they are generally under control. Practice routine self-care to maintain balance.</p></td></tr><tr><td><p>21–25</p></td><td><p>Moderate</p></td><td><p>Work stress is starting to accumulate. You may feel frequent fatigue or frustration. Next steps: Re-evaluate your boundaries, delegate tasks where possible, and build recovery time into your week.</p></td></tr><tr><td><p>26–30</p></td><td><p>Severe</p></td><td><p>You are experiencing high workplace stress and are at a significant risk for burnout. Next steps: Speak with your manager, HR, or a career mentor to address workload concerns, or seek guidance from a professional.</p></td></tr><tr><td><p>31–40</p></td><td><p>Potentially Dangerous</p></td><td><p>Extremely high workplace stress. This level of strain often bleeds into physical health and personal life. Immediate intervention is recommended. Consider taking time off, consulting a healthcare provider, or seeking professional support.</p></td></tr></tbody></table><h2>Some things to keep in mind about the Workplace Stress Scale</h2><ul><li>It is an occupational assessment; IT DOES NOT DIAGNOSE MENTAL HEALTH DISORDERS.</li><li>High work stress can contribute to anxiety or depression, but the scale itself simply measures job strain.</li><li>Workplace stress manifests physically. Chronic job stress often triggers physical symptoms like tension headaches, gastrointestinal trouble, elevated blood pressure, fatigue, or <a href=\"/resources/what-is-the-sleep-condition-indicator-wake-up-to\">insomnia</a>.</li><li>Stress is a two-way street. While individual coping strategies (mindfulness, exercise, time management) help, structural issues like poor management, understaffing, or toxic culture require workplace-level solutions.</li><li>Physical health conditions can lower your stress tolerance. Underlying issues like thyroid imbalances, vitamin deficiencies, or chronic pain can make standard workloads feel significantly more overwhelming.</li></ul><h3>Just so you know</h3><p>This blog post was written by a human. You may notice some patterns that you would come across in AI-generated content (like structured tables and optimized headings), but these are standard human practices for humans while writing such articles.</p>",
+    "art": "work",
+    "source": null,
+    "assessment": "struggling-to-balance-life",
+    "featured": false,
+    "id": "1b783468-f860-433b-8009-7e7943321ac1",
     "tags": [
       "Workplace Stress",
       "Job Strain",
@@ -686,21 +803,18 @@
       "5 Mins",
       "Clinical Guide",
       "Workplace Health"
-    ],
-    "programme": "unburn",
-    "assessment": "struggling-to-balance-life",
-    "assessmentRole": "explains"
+    ]
   },
   {
     "id": "resource-1766237270444",
-    "slug": "1766237270444",
+    "slug": "what-is-generalized-anxiety-disorder-7-a-simple-guide",
     "title": "What Is Generalized Anxiety Disorder (GAD)-7? A Simple Guide to the Anxiety Screening Test",
     "category": "Anxiety",
     "date": "2026-09-10",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": false,
     "author": "Kartik",
     "description": "The GAD-7 is a validated 7-item screening tool designed",
@@ -719,23 +833,25 @@
       "Clinical Guide",
       "Gold Standard"
     ],
-    "programme": "stress-buster",
-    "assessmentRole": "explains"
+    "source": null
   },
   {
-    "id": "resource-a9697070-1dff-4bcc-a67d-2fbb26cc6e25",
-    "slug": "a9697070-1dff-4bcc-a67d-2fbb26cc6e25",
+    "slug": "what-is-patient-health-questionnaire-9-a-quick-depression",
     "title": "What Is Patient Health Questionnaire (PHQ)-9? A Quick Depression Screening Test",
     "category": "Depression",
     "date": "2026-09-10",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Unlock the benefits of the PHQ-9 for healthcare, the workplace, and personal growth. Reduce absenteeism, improve productivity, and streamline mental health care.",
+    "html": "<p><strong>TL;DR </strong>because we get it, sometimes we also just want to take a glance and get the gist of something<strong>:</strong> The PHQ-9 is a 9-question screening tool (scored 0–27) used to measure depression severity based on symptoms over the past two weeks. Scores of 10 or higher suggest significant depression that warrants professional evaluation. It screens for symptoms but does not diagnose. Physical depression symptoms can overlap with medical conditions. By the way this is written by humans.</p><h2>What is PHQ-9?</h2><p>Major depressive disorder is a common mental health condition affecting millions of adults worldwide each year. In 1999, researchers Kurt Kroenke, Robert L. Spitzer, and Janet B.W. Williams developed the PHQ-9 (as part of the broader Patient Health Questionnaire) to assist clinicians in rapidly assessing the presence and severity of depressive symptoms and tracking treatment progress over time.</p><h3>Things to know about PHQ-9</h3><ul><li><strong>Number of questions:</strong> 9</li><li><strong>Duration:</strong> 1-3 minutes</li><li><strong>Timeframe:</strong> Past 2 weeks</li><li><strong>Maximum Score:</strong> 27</li><li><strong>Scale:</strong> 0 to 3</li></ul><h2>What does PHQ-9 actually measure?</h2><p>PHQ-9’s questions align with the diagnostic criteria for major depression and look at factors like:</p><ul><li>Little interest or pleasure in doing things</li><li>Feeling down, depressed, or hopeless</li><li>Trouble falling or staying asleep, or sleeping too much</li><li>Feeling tired or having little energy</li><li>Poor appetite or overeating</li><li>Feeling bad about yourself or that you are a failure</li><li>Trouble concentrating on things</li><li>Moving or speaking slowly, or being unusually fidgety/restless</li><li>Thoughts that you would be better off dead or of hurting yourself</li></ul><h2>How is PHQ-9 scored?</h2><p>Depending on your response to each question, the items are marked on a scale of 0–3:</p><ul><li><strong>Not at all:</strong> 0 points</li><li><strong>Several days:</strong> 1 point</li><li><strong>More than half the days:</strong> 2 points</li><li><strong>Nearly every day:</strong> 3 points</li></ul><p>Once the responses have been recorded, all points are added up to get a score which ranges from 0 to 27.</p><h2>What does my PHQ-9 score really mean?</h2><p>There is no official score which diagnoses one with depression, however a score of 10 or above is generally accepted by practitioners to recommend further evaluation.</p><table><thead><tr><td><p>Score</p></td><td><p>Severity</p></td><td><p>Next Steps</p></td></tr></thead><tbody><tr><td><p>0–4</p></td><td><p>Minimal</p></td><td><p>Little to no depression symptoms. No clinical intervention required.</p></td></tr><tr><td><p>5–9</p></td><td><p>Mild</p></td><td><p>Mild depressive symptoms. Practice self-care and self-monitor. Retake PHQ-9 in 2 weeks.</p></td></tr><tr><td><p>10–14</p></td><td><p>Moderate</p></td><td><p>Noticeable symptoms affecting daily life. Further evaluation by a professional is recommended.</p></td></tr><tr><td><p>15–19</p></td><td><p>Moderately Severe</p></td><td><p>Significant depressive symptoms. Professional evaluation and active treatment strategy suggested.</p></td></tr><tr><td><p>20–27</p></td><td><p>Severe</p></td><td><p>High level of impairment. Immediate clinical intervention and active treatment needed.</p></td></tr></tbody></table><h2>Some things to keep in mind about PHQ-9</h2><ul><li>The PHQ-9 is a screening tool—it <strong>DOES NOT DIAGNOSE</strong>.</li><li>Question 9 specifically asks about suicidal thoughts or self-harm. Any positive score on Question 9 requires immediate clinical attention or emergency support regardless of the overall score.</li><li>Symptoms of depression frequently overlap with physical medical conditions. Persistent physical complaints should be evaluated by a physician.</li></ul><p>Physical symptoms such as chronic fatigue, changes in sleep or weight, brain fog, and psychomotor changes can stem from underlying medical issues like:</p><ul><li>Thyroid dysfunction like hypothyroidism</li><li>Vitamin deficiencies of Vitamin D, and B12</li><li>Anemia</li><li>Chronic Fatigue Syndrome (CFS) or Fibromyalgia</li><li>Autoimmune conditions like Lupus, Multiple Sclerosis</li></ul><h3>Just so you know</h3><p>This blog post was written by a human. You may notice standard structural patterns and clear headings, but these are standard practice for accessible, well-organized health informational content.</p>",
+    "art": "mood",
+    "source": null,
+    "assessment": "feeling-depressed-and-hopeless",
+    "featured": false,
+    "id": "a9697070-1dff-4bcc-a67d-2fbb26cc6e25",
     "tags": [
       "PHQ-9",
       "Depression Screener",
@@ -747,24 +863,25 @@
       "5 Mins",
       "Clinical Guide",
       "Gold Standard"
-    ],
-    "assessment": "feeling-depressed-and-hopeless",
-    "assessmentRole": "explains"
+    ]
   },
   {
-    "id": "resource-c775a1e1-a938-4aac-8519-e5ad9f8dda1f",
-    "slug": "c775a1e1-a938-4aac-8519-e5ad9f8dda1f",
+    "slug": "what-is-the-sleep-condition-indicator-wake-up-to",
     "title": "What Is the Sleep Condition Indicator (SCI)? Wake Up to Better Sleep",
     "category": "Sleep",
     "date": "2026-09-10",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Take control of your rest! Discover the Sleep Condition Indicator (SCI), a simple assessment to help you understand your sleep patterns and unlock better quality sleep.",
+    "html": "<p>Don’t want to read all that, don’t worry, we got a <strong>TL;DR</strong> version for you: The SCI is an 8-item screening tool (scored 0–32) designed to evaluate insomnia severity and sleep quality based on DSM-5 criteria over the past month. Lower scores indicate worse sleep, with a score of 16 or below suggesting potential clinically significant insomnia. It screens for symptoms but does not diagnose. Physical sleep issues can overlap with underlying medical or psychiatric conditions. As it is with all our blogs, this too is written by humans.</p><h2>What is the SCI?</h2><p>Insomnia and poor sleep quality affect a huge portion of the adult population, impacting overall health, focus, and mood. Developed in 2014 by researchers Colin A. Espie and colleagues, the Sleep Condition Indicator (SCI) was created as a reliable, standard screening instrument based directly on the Diagnostic and Statistical Manual of Mental Disorders (DSM-5) criteria for insomnia disorder. Today, it is widely used by researchers, doctors, and clinicians to screen for insomnia, measure sleep impairment, and track treatment progress over time.</p><h3>Things to know about the SCI</h3><ul><li><strong>Number of questions:</strong> 8</li><li><strong>Duration:</strong> 2–3 minutes</li><li><strong>Timeframe:</strong> Past 1 month</li><li><strong>Maximum Score:</strong> 32</li><li><strong>Scale:</strong> 0 to 4 per item</li></ul><h2>What does the SCI actually measure?</h2><p>The SCI's questions are designed to look at these factors like:</p><ul><li>Nighttime symptoms (time taken to fall asleep, nighttime awakenings)</li><li>Overall sleep satisfaction and quality</li><li>Daytime functioning and energy levels</li><li>Impact of sleep issues on mood, focus, or productivity</li><li>Duration of sleep problems (how many months it has been an issue)</li><li>Number of nights per week sleep is affected</li></ul><h2>How is the SCI scored?</h2><p>Depending on what you respond to each question, the responses are marked on a 0–4 scale (with specific descriptions tailored to each question). The maximum total score for the SCI is 32.</p><p>Unlike many mental health tools where a higher score means higher severity, <strong>the SCI is scored such that lower numbers indicate poorer sleep quality and higher risk for insomnia.</strong></p><h2>What does my SCI score really mean?</h2><p>Clinicians generally set the cutoff benchmark at 16 or lower to flag potential insomnia. If you score 16 or below, it suggests that your sleep troubles are likely impacting your daily life and warrant further evaluation by a specialist.</p><p>Depending on the score, your sleep condition could fall into one of these bands:</p><table><thead><tr><td><p>Score</p></td><td><p>Severity</p></td><td><p>Next Steps</p></td></tr></thead><tbody><tr><td><p>0–16</p></td><td><p>Probable Insomnia / Severe Impairment</p></td><td><p>Significant sleep difficulties; further evaluation by a sleep specialist or doctor is recommended.</p></td></tr><tr><td><p>17–24</p></td><td><p>Moderate Sleep Disturbance</p></td><td><p>Noticeable sleep disruption or daytime impact; focus on sleep hygiene and monitor over the next few weeks.</p></td></tr><tr><td><p>25–32</p></td><td><p>Minimal / Good Sleep</p></td><td><p>Normal sleep patterns with no significant clinical impairment required.</p></td></tr></tbody></table><h2>Some things to keep in mind about the SCI</h2><p>The SCI is a screening tool; it DOES NOT DIAGNOSE.</p><p>Poor sleep can be caused or compounded by other medical or psychiatric conditions. Please speak to a doctor if sleep problems persist.</p><p>Symptoms like chronic daytime exhaustion, loud snoring, gasping for air at night, restless legs, or severe night sweats could be because of issues such as:</p><ul><li>Sleep disorders like Obstructive Sleep Apnea (OSA) or Restless Legs Syndrome (RLS)</li><li>Thyroid dysfunction (e.g., hyperthyroidism)</li><li>Chronic pain conditions</li><li>Circadian rhythm disorders or shift work disorder</li><li>Mood disorders such as depression or generalized anxiety</li></ul><h3>Just so you know</h3><p>This blog post was written by a human. Similarities with AI-generated content like structure and optimized headings are because those are standard human practices while writing such articles.</p>",
+    "art": "sleep",
+    "source": null,
+    "assessment": "struggling-with-quality-sleep",
+    "featured": false,
+    "id": "c775a1e1-a938-4aac-8519-e5ad9f8dda1f",
     "tags": [
       "SCI",
       "Sleep Condition Indicator",
@@ -776,25 +893,24 @@
       "5 Mins",
       "Clinical Guide",
       "Validated Instrument"
-    ],
-    "programme": "sleep-tight",
-    "assessment": "struggling-with-quality-sleep",
-    "assessmentRole": "explains"
+    ]
   },
   {
-    "id": "resource-a5bef353-f6e5-4a22-9ae7-2d4e4a7ebd41",
-    "slug": "a5bef353-f6e5-4a22-9ae7-2d4e4a7ebd41",
+    "slug": "the-late-night-tax-how-bad-sleep-impacts-your",
     "title": "The Late Night Tax: How Bad Sleep Impacts Your Long-Term Health",
     "category": "Sleep",
     "date": "2026-04-01",
     "minutes": 1,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Sleep debt is more expensive than you think, but it can be prevented.",
+    "html": "<p><a href=\"/resources/what-is-the-sleep-condition-indicator-wake-up-to\">Bad sleep</a> imposes a heavy toll not only on your health but also burns a deep hole in your pocket.</p>",
+    "art": "night",
+    "source": null,
+    "featured": false,
+    "id": "a5bef353-f6e5-4a22-9ae7-2d4e4a7ebd41",
     "tags": [
       "Sleep Hygiene",
       "Circadian Rhythm",
@@ -806,20 +922,18 @@
       "5 Mins",
       "Clinical Guide",
       "Sleep Health"
-    ],
-    "programme": "sleep-tight",
-    "assessment": "struggling-with-quality-sleep"
+    ]
   },
   {
     "id": "resource-1766236115968",
-    "slug": "1766236115968",
+    "slug": "the-power-of-measurement-based-care",
     "title": "The Power of Measurement-Based Care",
     "category": "General",
     "date": "2026-03-19",
     "minutes": 3,
     "medium": "article",
-    "src": "",
-    "poster": "",
+    "src": null,
+    "poster": null,
     "featured": true,
     "author": "Kartik",
     "description": "A Game-Changer for Better Outcomes.",
@@ -835,22 +949,25 @@
       "5 Mins",
       "Clinical Article",
       "Best Practices"
-    ]
+    ],
+    "source": null
   },
   {
-    "id": "resource-11457137-5bba-4f45-9d0d-51d7e2a4c9c6",
-    "slug": "11457137-5bba-4f45-9d0d-51d7e2a4c9c6",
+    "slug": "physical-health-is-measured-why-should-mental-health-be",
     "title": "Physical Health Is Measured. Why Should Mental Health Be Any Different?",
     "category": "General",
     "date": "2026-03-11",
     "minutes": 5,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": true,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Why do we monitor our bodies but ignore our minds? Explore the ROI of \"Digital Zen\" and how to start measuring your mental health for a high-vibe life.",
+    "html": "<p>For the past few years I have been getting regular health check ups. Someone with diabetes will check their sugar frequently, watch their weight and take steps in case the parameters don’t look good. People struggling with blood pressure will monitor it. When it comes to our physical health, we're accustomed to regular <a href=\"/resources/prioritizing-mental-wellness-the-importance-of-routine-mental-health\">check-ups</a>, screenings, and tests to monitor our well-being. We vital signs to catch any potential issues before they become major problems.</p><p>What about our mental health? Why don't we prioritize measuring and monitoring our mental well-being with the same rigor as our physical health?</p><h2>The logic of enlightenment: why we measure</h2><p>Quantifying the mind isn't about labels; it’s about light. Bringing data into the conversation is the ultimate tool for a balanced life. Here’s why we do it:</p><ol><li><strong>The Early Warning System:</strong> Just like a weather report helps you prepare for a storm, monitoring your mental vitals lets you spot the clouds before they break. By identifying shifts early, we can pivot with precision, staying ahead of the curve and keeping our inner peace intact.</li><li><strong>A Blueprint for Your Unique Self:</strong> There is no \"one size fits all\" in Zen. By measuring our mental landscape, we create a custom roadmap tailored to our specific needs. This data-backed approach ensures that every step we take is the most effective one for our personal journey.</li><li><strong>Normalizing the Invisible:</strong> When we treat the mind with the same analytical respect we give the body, the shadows of stigma start to fade. <a href=\"/resources/the-power-of-measurement-based-care\">Measuring mental health</a> sends a clear, powerful signal: your internal world isn't a secret to be kept—it’s a vital part of your health to be mastered.</li></ol><h2>The dividends of Digital Zen</h2><p>Measuring the mind isn't just about data—it’s about the \"ROI\" of inner peace. Here is how the math adds up to a better life:</p><ol><li><strong>Precision Well-being:</strong> Just as a heart rate monitor guides an athlete, regular mental metrics lead to better outcomes. When we track the \"vitals\" of our mood, symptoms lose their mystery and the quality of our daily life climbs.</li><li><strong>Empowered Ownership:</strong> Data turns you from a passenger into the pilot. When you can actually see your mental patterns, you’re more likely to take the wheel, stay engaged, and make lifestyle shifts that actually stick.</li><li><strong>A Smoother Path to Care:</strong> Measurement cuts through the \"noise.\" By turning subjective feelings into clear insights, we streamline the journey to wellness, removing the guesswork and letting everyone focus on what matters: high-impact healing.</li><li><strong>The Ultimate Wealth—Wellness:</strong> The math of mindfulness is undeniable. According to the WHO, every $1 invested in mental health yields a $4 return in health and productivity. By catching \"glitches\" early through data, we bypass the high cost of burnout and trade it for a sustainable, high-vibe life.</li></ol><h2>Mapping your inner miles: how to begin</h2><p>Ready to upgrade your internal dashboard? Integrating mental vitals into your routine is simpler than you think. Here is how to start the \"data-informed\" journey:</p><ol><li><strong>The Gold Standard Tools:</strong> Just as we use a scale or a blood pressure cuff, we can use verified \"Internal Thermometers\" like the <a href=\"/resources/what-is-patient-health-questionnaire-9-a-quick-depression\">PHQ-9</a> or <a href=\"/resources/what-is-generalized-anxiety-disorder-7-a-simple-guide\">GAD-7</a>. These aren't just tests; they are standardized snapshots that turn complex feelings into actionable insights.</li><li><strong>The Digital Zen Toolbox:</strong> Leverage the power of the tech in your pocket. From mood-tracking apps to biofeedback platforms, digital tools allow you to log your \"state of mind\" in real-time, creating a high-definition map of your well-being that you can share with your care team.</li><li><strong>The Ritual of the Check-In:</strong> Data is most powerful when it’s consistent. By scheduling regular \"System Reviews\" with a professional, you ensure your roadmap is always up to date. These check-ins allow you to tweak your settings and adjust your path before you ever wander off track.</li></ol><p>Measuring mental health is essential for maintaining good mental well-being, identifying early warning signs of mental health conditions, and developing personalized treatment plans. By prioritizing mental health measurements, we can reduce stigma, improve patient outcomes, and enhance the overall quality of care.</p><p>Let's treat mental health with the same importance as physical health. It's time to make mental health measurements a priority.</p>",
+    "art": "checkup",
+    "source": null,
+    "featured": false,
+    "id": "11457137-5bba-4f45-9d0d-51d7e2a4c9c6",
     "tags": [
       "Mental Health Parity",
       "Biopsychosocial Model",
@@ -864,19 +981,21 @@
     ]
   },
   {
-    "id": "resource-4a4ac2b7-17be-4e9e-9d8e-7d244af5aa73",
-    "slug": "4a4ac2b7-17be-4e9e-9d8e-7d244af5aa73",
+    "slug": "prioritizing-mental-wellness-the-importance-of-routine-mental-health",
     "title": "Prioritizing Mental Wellness: The Importance of Routine Mental Health Check-Ups",
     "category": "General",
     "date": "2026-03-11",
     "minutes": 4,
     "medium": "article",
-    "src": "",
-    "poster": "",
-    "featured": false,
+    "src": null,
+    "poster": null,
     "author": "Kartik",
-    "description": "",
-    "html": "",
+    "description": "Stop waiting for a crisis to prioritize your mind. Learn how routine mental health check-ups help you manage stress, build resilience, and show up as your best self.",
+    "html": "<p>Mental health is just as essential as physical health, yet many of us neglect to prioritize it. Routine mental health check-ups are crucial for maintaining good mental wellness, preventing mental health issues, and promoting overall well-being. In this post, we'll explore the importance of routine mental health check-ups and why they should be a non-negotiable part of our self-care routine.</p><h2>Why checking in with your mental health is the ultimate flex</h2><p>Think of routine mental health check-ups as the \"preventative maintenance\" for your life, rather than just a crisis response. By catching the small stuff before it spirals into a chronic condition, you’re essentially fortifying your future self. These check-ins do more than just flag potential issues; they serve as a dedicated space to sharpen your self-awareness and build a toolkit of strategies that keep you <a href=\"/resources/what-is-the-brief-resilience-scale-a-simple-guide\">resilient</a>. Beyond the personal benefits, prioritizing these check-ins helps strip away the outdated stigma that mental health is something to hide, making it as normal as going to the dentist or the gym. Because your mind and body are on the same team, keeping your head in a good space directly fuels your physical energy, ensuring you're showing up as the best version of yourself in every room you walk into.</p><p>Benefits for Specific Groups.</p><ol><li><strong>Young Adults:</strong> Routine mental health check-ups can help young adults navigate the challenges of transitioning to independence, managing academic pressures, and developing healthy relationships.</li><li><strong>Working Professionals:</strong> Regular check-ups can provide working professionals with strategies for managing work-related stress, improving work-life balance, and maintaining productivity.</li><li><strong>Parents and Caregivers:</strong> Mental health check-ups can offer parents and caregivers guidance on managing the emotional demands of caregiving, prioritizing self-care, and maintaining their own mental wellness.</li></ol><h2>Making your mind a priority: a guide to consistent care</h2><p>The first step to prioritizing your mental health is treating it with the same logistical respect you give your physical body. Start by finding a professional you actually click with—someone whose style aligns with your personality—and then lock in those sessions as non-negotiable appointments on your calendar. It’s not just about showing up, though; the real progress happens when you’re willing to be open and honest about what’s actually going on under the hood. When you pair these professional check-ins with daily self-care habits like getting outside, moving your body, or practicing mindfulness, you create a sustainable ecosystem for your brain to thrive in.</p><p>Investing in these routine check-ups is a proactive move that pays dividends across your entire life. By catching small stressors before they escalate, you’re not just preventing <a href=\"/resources/what-is-the-burnout-assessment-tool-an-easy-guide\">burnout</a>; you’re actively sharpening your self-awareness and boosting your physical energy. This consistency helps normalize the conversation around mental health, proving that seeking support is a sign of strength rather than a last resort. Ultimately, treating your mental well-being as a high priority ensures that you stay resilient, self-aware, and ready to handle whatever life throws your way, leading to a much healthier and more balanced version of yourself.</p>",
+    "art": "routine",
+    "source": null,
+    "featured": false,
+    "id": "4a4ac2b7-17be-4e9e-9d8e-7d244af5aa73",
     "tags": [
       "Routine Check-Ups",
       "Early Intervention",
@@ -887,62 +1006,6 @@
       "5 Mins",
       "Clinical Article",
       "Preventive Care"
-    ]
-  },
-  {
-    "id": "resource-personal-cost",
-    "slug": "personal-cost",
-    "title": "Mental Health Has a Personal Cost and It Is High",
-    "category": "General",
-    "date": "2026-10-17",
-    "minutes": 4,
-    "medium": "article",
-    "src": "",
-    "poster": "/resources/covers/mental-health-has-a-personal-cost-and-it-is.webp",
-    "featured": false,
-    "author": "Kartik",
-    "description": "How untreated problems can shape a lifetime of earnings and opportunity.",
-    "html": "<h2>The Indian household and budgets</h2><p>A 2023 study in the Journal of Health Management analysed 6,679 households reporting a member with mental illness in India’s Persons with Disabilities survey. On average these households spent ₹2,115 a month on health care. This comes to around 18.1% of monthly consumption. Affluent households spent more in rupees (₹3,754), but the share was highest among the poorest. These households spent about a quarter of their monthly spending on health care. Roughly one in five of these households, 20–21% depending on the report, fell below the poverty line because of the spending. The rate was higher in rural (22.5%) than urban (17%) households.</p><figure class=\"chart\"><figcaption class=\"chart-title\">Monthly health spending, Indian households with a mentally ill member</figcaption><ol><li style=\"--v:0.563\"><span class=\"bar-label\">Average household</span><span class=\"bar-value\">₹2,115</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li><li style=\"--v:1.000\"><span class=\"bar-label\">Affluent household</span><span class=\"bar-value\">₹3,754</span><span class=\"bar\" aria-hidden=\"true\"><i></i></span></li></ol><p class=\"chart-note\">Share of consumption: 18.1% on average; about 25% for the poorest. Source: J. Health Management, 2023.</p></figure><h2>Poor mental health takes a physical toll</h2><p>Those who have mental health problems end up using around 60% more physical health care than equally ill people without them. The mortality rate for those with mental health comorbidities is typically around 50% higher than that for someone with the same initial conditions (Layard). McKinsey notes that people with depression are up to four times more likely to have, and die from, cardiac problems. WHO’s 2025 data say people with severe mental conditions have shorter life expectancy than the general population.</p><h2>The earnings also take a heavy hit</h2><p>Ronald Kessler’s team at Harvard used US survey data from 2001–03 and estimated adults with serious mental illness earned on average $16,306 a year less than comparable adults without it. Of the national total of $193.2 billion in <a href=\"/resources/a-countrys-development-depends-on-the-health-of-its\">lost earnings</a>, 75% came from people with mental illness who were working but earning less, and 25% from higher rates of having no earnings at all. The study excluded people with the most severe conditions, so the authors call it conservative. Evidently, untreated mental health burns a deep hole in the pocket… However, the cost isn’t always monetary.</p><table class=\"data-table\"><thead><tr><th>Cost</th><th>How it can affect a household</th></tr></thead><tbody><tr><td>Education and career</td><td data-label=\"How it can affect a household\">Delayed qualifications or missed opportunities</td></tr><tr><td>Family caregiving</td><td data-label=\"How it can affect a household\">Reduced hours or unpaid time spent providing care</td></tr><tr><td>Financial insecurity</td><td data-label=\"How it can affect a household\">Savings depletion, missed bills or borrowing</td></tr></tbody></table><h2>Early care matters</h2><p>The strongest financial argument for early care is that treatment works while untreated illness tends to worsen. The Indian study’s authors link the high cost of care in low- and middle-income countries partly to people not getting care in time, which leads to chronic illness. Evidence-based psychological therapy produces recovery in about half of people with depression or anxiety and halves the chance of relapse, according to Layard. A meta-analysis of 91 studies, mostly from the US, found psychological treatment cut annual physical health care costs by 20% on average. These savings accrue to the health system, but the person gains too, through <a href=\"/resources/the-people-who-run-the-payroll-are-paying-more\">fewer sick days</a> and the chance to stay employed.</p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Chisholm, D., et al. (2016).</strong> Scaling-up treatment of depression and anxiety: a global return on investment analysis. The Lancet Psychiatry, 3(5), 415–424.</li><li><strong>Kessler, R. C., et al. (2008).</strong> The individual-level and societal-level effects of mental disorders on earnings in the United States. American Journal of Psychiatry, 165(6), 703–711. <a href=\"https://www.nimh.nih.gov/news/science-news/2008/mental-disorders-cost-society-billions-in-unearned-income\" target=\"_blank\" rel=\"noopener noreferrer\">NIMH release<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Insel, T. R. (2008).</strong> <a href=\"https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2008.08030366\" target=\"_blank\" rel=\"noopener noreferrer\">Assessing the economic costs of serious mental illness<span class=\"sr-only\"> (opens in a new tab)</span></a>. American Journal of Psychiatry, 165(6), 663–665.</li><li><strong>Layard, R. (2017).</strong> The economics of mental health. IZA World of Labor, Article 321.</li><li><strong>McKinsey Health Institute &amp; Clinton Health Access Initiative (2025).</strong> Investing in the future: how better mental health benefits everyone.</li><li><strong>Journal of Health Management (2023).</strong> Catastrophic health expenditure and poverty impact due to mental illness in India. Reported by <a href=\"https://www.downtoearth.org.in/news/health/expenditure-on-treatment-of-mental-illness-pushes-20-indian-households-into-poverty-finds-new-study-88606\" target=\"_blank\" rel=\"noopener noreferrer\">Down To Earth<span class=\"sr-only\"> (opens in a new tab)</span></a> and <a href=\"https://www.business-standard.com/economy/news/mental-illness-treatment-pushes-20-indian-households-into-poverty-study-123062500335_1.html\" target=\"_blank\" rel=\"noopener noreferrer\">Business Standard<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>World Health Organization (2022).</strong> WHO guidelines on mental health at work.</li><li><strong>World Health Organization (2025).</strong> World mental health today.</li></ul></section>",
-    "art": "earnings",
-    "tags": [
-      "Personal Experience",
-      "Stigma Reduction",
-      "Work-Life Quality",
-      "Mental Health Support"
-    ],
-    "labels": [
-      "5 Mins",
-      "Essay",
-      "Personal Insights"
-    ]
-  },
-  {
-    "id": "resource-mood-tracking",
-    "slug": "mood-tracking",
-    "title": "The Pros and Pros of Tracking Your Mood",
-    "category": "Wellness",
-    "date": "2026-10-17",
-    "minutes": 7,
-    "medium": "article",
-    "src": "",
-    "poster": "/resources/covers/the-pros-and-pros-of-tracking-your-mood.webp",
-    "featured": false,
-    "author": "Kartik",
-    "description": "Tracking your mood reveals what actually drives your joy, helps protect your mental baseline, and keeps you thriving long-term.",
-    "html": "<figure><a href=\"/resources/mood-tracker.webp\"><img src=\"/resources/mood-tracker.webp\" width=\"783\" height=\"478\" loading=\"lazy\" alt=\"Daily check-ins: your mood tracker. Track how you feel, one day at a time, from Awful, Bad and Meh to Good and Great, with a 15-day streak and a 14-day average of 3.8 out of 5. The iKAN journal shows a month of check-ins on a calendar, a 14-day mood line, and today’s check-in asking how you are feeling.\"></a></figure><p>Imagine someone on a weight-loss journey: no matter how they approach it, they will be tracking their weight regularly. I do it every morning, and so do my friends and family. This is what gives you an idea of the progress you’ve made and whether or not your efforts are bearing fruit. Mood trackers work on the same principle. In fact, they go one step further. Instead of tracking parameters for a specific goal, mood tracking works across every stage of life. Even when things are going great, tracking your mood reveals what actually drives your joy, helps protect your mental baseline, and keeps you thriving long-term.</p><p><em>We at iKAN are strong proponents of the fact that <a href=\"/resources/physical-health-is-measured-why-should-mental-health-be\">physical health is measured</a>, so why should mental health be any different?</em></p><h2>Your mood isn’t mere noise. It actually says something</h2><p>Victoria’s Better Health Channel describes a mood as part of your emotional rhythm. It is a little less intense than an emotion, and usually set off by something. It also notes that a negative mood can be a useful signal that a problem needs tackling. Moods shape how you think and behave, so tracking them is how you start reading that signal instead of just being pushed around by it.</p><h2>It’ll uncover your triggers</h2><p>Better Health lists plenty of everyday causes of low mood, like stress, poor sleep, tiredness, overwork, hunger, difficult interactions, the news, the weather, hormonal changes, too little exercise, or simply needing a break. In the moment, it is almost impossible to tell which one is at work.</p><p>When you log your mood alongside things like sleep, stress or pain, the patterns reveal themselves. Maybe your Mondays are reliably flat. Maybe your mood dips the day after <a href=\"/resources/the-late-night-tax-how-bad-sleep-impacts-your\">a short night</a>. The Black Dog Institute recommends deciding what else to record next to your mood (sleep is its example), because once you can see what moves it, you can put strategies in place to manage it.</p><h2>Noticing actually helps you feel better</h2><p>Better Health’s position is straightforward: understanding your moods helps you manage them and feel better faster. Being more aware lets you make better lifestyle choices, avoid known triggers and make more informed health decisions.</p><p>The research points the same way, with some honest caveats:</p><ul><li>A research paper reviewing earlier work reports randomised trials in which mobile mood self-monitoring increased emotional self-awareness, which in turn reduced depressive and anxious symptoms in people with clinical depression.</li><li>In the MeMO study, 47 young people with mental health problems used a mood-monitoring app twice a day for three weeks. Their momentary negative mood and impulsivity both dropped significantly.</li><li>A study of 301 adults with elevated depression symptoms found that people who used self-tracking features, at any level of intensity, improved significantly over eight weeks.</li><li>In an Australian trial of the BlueWatch app, the mood-chart feature, which summarised participants’ moods over time, was among the most used and best-liked parts of the app.</li><li>A 2024 study revealed that tracking emotions leads to a persistent improvement in positive emotions.</li></ul><p><em>Keep in mind, a tracker is a tool which builds awareness, not a treatment on its own.</em></p><h2>It makes appointments more useful</h2><p>Psychiatrist Jim Phelps points out that visits are often rushed, and a simple graph can say more than you can recall on the spot. It is also the clearest way to find out whether something is working when you start a new medication, therapy or exercise routine. The Black Dog Institute adds that mood monitoring can show when you need extra support, and it offers a chart for people with bipolar disorder that lets them plot mood swings against medications and triggers.</p><h2>It helps you catch changes early</h2><p>Better Health advises watching for changes in mood, especially very high swings or very low dips, which may mean you need help evening out. It also says that if low moods last more than two weeks, you feel sad or miserable most of the time, or you have lost interest in most of your usual activities, you should talk to your GP or therapist.</p><p>That is hard to judge from memory. A dated record makes it obvious: was it a bad few days, or has it really been a fortnight?</p><h2>It takes almost no time</h2><p>Trackers are quick, and easier once they become part of your daily routine. A tap on an emoji, a quick rating for sleep and stress, and a one-line note is plenty.</p><h2>When tracking isn’t enough, or isn’t helping</h2><p>A mood tracker is not a diagnosis. If your moods make it hard to work, socialise or function day to day, you should see a GP, therapist or other health professional. Frequent bad moods do not automatically mean you have a mood disorder, but they deserve attention when they disrupt your life.</p><p>It is also fine if daily tracking doesn’t suit you. Phelps admits that many people will not track regularly, and that a daily reminder of a health problem can feel heavy. He suggests tracking at the times it helps most, such as during a treatment change. If logging makes you more anxious, or you find yourself using the data to criticise yourself, scale back to a weekly check-in and talk it over with a therapist or doctor.</p><h2>The bottom line</h2><p>A mood tracker will not fix a bad day. What it gives you is a clearer picture: your triggers, your patterns, your early warning signs and the evidence to back up a conversation with a professional. Start small, stay curious and be kind to yourself about the numbers.</p><p><em>This article is general information, not medical advice. If you are struggling, please speak to a doctor or mental health professional.</em></p><section class=\"sources\"><h2>Sources</h2><ul><li><strong>Better Health Channel, Victoria.</strong> <a href=\"https://www.betterhealth.vic.gov.au/health/healthyliving/monitoring-your-mood\" target=\"_blank\" rel=\"noopener noreferrer\">Monitoring your mood<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Black Dog Institute.</strong> <a href=\"https://www.blackdoginstitute.org.au/wp-content/uploads/2020/06/Working-Towards-Wellbeing-Mood-Monitoring.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Working Towards Wellbeing: Mood Monitoring<span class=\"sr-only\"> (opens in a new tab)</span></a> and <a href=\"https://blackdoginstitute.org.au/wp-content/uploads/2022/06/Mood-chart-for-bipolar-disorder.pdf?sfvrsn=6\" target=\"_blank\" rel=\"noopener noreferrer\">Mood chart for bipolar disorder<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Dubad M, Elahi F, Marwaha S (2021).</strong> <a href=\"https://www.frontiersin.org/articles/10.3389/fpsyt.2021.687270/full\" target=\"_blank\" rel=\"noopener noreferrer\">The clinical impacts of mobile mood-monitoring in young people with mental health problems: the MeMO study<span class=\"sr-only\"> (opens in a new tab)</span></a>. Frontiers in Psychiatry.</li><li><strong>Zhang R, et al. (2019).</strong> Clinically meaningful use of mental health apps and its effects on depression. Journal of Medical Internet Research, summarised by the <a href=\"https://www.c4tbh.org/?p=8278\" target=\"_blank\" rel=\"noopener noreferrer\">Center for Technology and Behavioral Health<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Australian Rotary Health.</strong> <a href=\"https://australianrotaryhealth.org.au/?p=2819\" target=\"_blank\" rel=\"noopener noreferrer\">An effective treatment for depression on the go<span class=\"sr-only\"> (opens in a new tab)</span></a> (BlueWatch study, Deakin University).</li><li><strong>Review of app-based mood monitoring studies.</strong> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8365890/table/Tab1\" target=\"_blank\" rel=\"noopener noreferrer\">Review table<span class=\"sr-only\"> (opens in a new tab)</span></a> on PubMed Central, and the randomised-trial summary in <a href=\"https://arxiv.org/pdf/2306.00723\" target=\"_blank\" rel=\"noopener noreferrer\">Inferring Mood-While-Eating with Smartphone Sensing<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Phelps J, MD.</strong> <a href=\"https://psycheducation.org/mood-tracking/\" target=\"_blank\" rel=\"noopener noreferrer\">Mood tracking<span class=\"sr-only\"> (opens in a new tab)</span></a>. PsychEducation.org.</li><li><strong>Bansal Neuro.</strong> <a href=\"https://www.bansalneuro.com/mood-trackers-self-monitoring-tools\" target=\"_blank\" rel=\"noopener noreferrer\">Mood trackers and self-monitoring tools<span class=\"sr-only\"> (opens in a new tab)</span></a>.</li><li><strong>Boghrati R, et al. (2024).</strong> <a href=\"https://asu.elsevierpure.com/en/publications/emotion-tracking-vs-reporting-increases-the-persistence-of-positi/\" target=\"_blank\" rel=\"noopener noreferrer\">Emotion tracking (vs. reporting) increases the persistence of positive (vs. negative) emotions<span class=\"sr-only\"> (opens in a new tab)</span></a>. Arizona State University.</li></ul></section>",
-    "journal": true,
-    "art": "tracker",
-    "tags": [
-      "Mood Tracking",
-      "Behavioral Activation",
-      "Affective Awareness",
-      "Journaling",
-      "Pattern Recognition"
-    ],
-    "labels": [
-      "5 Mins",
-      "Practical Guide",
-      "Habit Building"
     ]
   }
 ]
