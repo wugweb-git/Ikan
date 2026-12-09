@@ -18,8 +18,8 @@ All notable changes to the iKAN Health platform are documented in this file.
   republishes all posts. Mirrored here in `assets/resources.json`, `assets/resources/` and `covers/`.
 
 ### Found, not changed
-- Of the 28 older resource posts only one (stress-performance-and-why-the-usual-advice-misses) has a featured image; the others show no
-  cover on the site. Inline images in 5 older posts use `/resources/<file>.webp`, which 404s on ikanhealth.in
+- Of the 33 older posts only one (stress-performance-and-why-the-usual-advice-misses) has a featured image; the others show no
+  cover on the site. Inline images in 4 older posts (5 images) use `/resources/<file>.webp`, which 404s on ikanhealth.in
   (the files live under `wp-content/themes/demo/assets/resources/`).
 - `wp litespeed-purge all` fails ("Could not notify the web server"), also inside `deploy-prod.sh`, where it
   is only a warning; per-post purge and `do_action('litespeed_purge_all')` work.
