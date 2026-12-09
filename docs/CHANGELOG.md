@@ -4,6 +4,30 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-09] — Five new resources (Kartik), media library, sync notes
+
+### Added
+- Five articles, live as WordPress posts #409, #416, #418, #420, #422 under `/resources/<slug>/`:
+  What Does Burnout Cost a Startup? (Work-Life, 8 min); How to Build Resilience Against Burnout: 8 Practical
+  Steps (Burnout, 5); How Employers Can Prevent Employee Burnout: 8 Proven Steps (Work-Life, 5); Sleep and
+  Burnout: Breaking the Cycle of Poor Sleep and Exhaustion (Sleep, 4); Not All Stress Is Bad. Good Stress vs.
+  Bad Stress (Stress, 5). Same text, slugs and metadata as ikan2 (`src/lib/content/articles.json`).
+- Their covers are the posts' featured images and their comics/flowchart are inline, all as media-library
+  attachments (wp-content/uploads), so they show in `single.php`, og:image and the media library. Imported
+  with a targeted one-off script over SSH (`wp eval-file`), not `ingest_resources.php`, which upserts and
+  republishes all posts. Mirrored here in `assets/resources.json`, `assets/resources/` and `covers/`.
+
+### Found, not changed
+- Of the 28 older resource posts only one (stress-performance-and-why-the-usual-advice-misses) has a featured image; the others show no
+  cover on the site. Inline images in 5 older posts use `/resources/<file>.webp`, which 404s on ikanhealth.in
+  (the files live under `wp-content/themes/demo/assets/resources/`).
+- `wp litespeed-purge all` fails ("Could not notify the web server"), also inside `deploy-prod.sh`, where it
+  is only a warning; per-post purge and `do_action('litespeed_purge_all')` work.
+- CLAUDE.md maps `feeling-worried-and-stressed` → GAD-7 and `feeling-overwhelmed-and-anxious` → PSS-10; ikan2
+  (`src/lib/assessment/instruments.ts`) has them the other way round. FluentCRM tags follow this doc.
+
+---
+
 ## [2026-11-24] — React app line: Effort A removals, brand mark, mobile onboarding, a11y (session close-out)
 
 Work done in the React/PWA app under `src/` (PRs #13–#21 on the earlier Vercel line; all of it is in `wordpress` history). Recorded here so the next session does not redo it.
