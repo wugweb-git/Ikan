@@ -25,6 +25,9 @@ All notable changes to the iKAN Health platform are documented in this file.
 - About: team photos pointed at `assets/team/` (the old `assets/img/team/` path 404'd, so stock photos showed).
 - `assets/pages.json` (fallback): spelled iKAN, with the About step and audience photos.
 
+- **Page registry**: app entries now show the app route, a link to its route file in the ikan2 repo, and the
+  website page they mirror. Mirrored pages show that page's focus keyphrase and Rank Math score.
+
 ### Removed
 - Legacy meta `page-about-us`, `page-faq`, `page-contact` (an older import in a different shape; in the backup).
 

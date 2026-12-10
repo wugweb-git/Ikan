@@ -43,6 +43,9 @@ class Ikan_Page_Registry {
 		'registry_indexable'   => 'Indexable',
 		'registry_in_sitemap'  => 'In sitemap',
 		'registry_source'      => 'Edit at',
+		'registry_path'        => 'App route',
+		'registry_repo'        => 'Route file (ikan2 repo)',
+		'registry_mirrors'     => 'Same content as',
 		'registry_synced'      => 'Last read',
 	);
 
@@ -177,6 +180,11 @@ class Ikan_Page_Registry {
 			$pick  = function ( $re ) use ( $h ) {
 				return preg_match( $re, $h, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : '';
 			};
+			/* The website page this app page mirrors. Its keyphrase and score stand for both, since
+			 * the app copy hands its canonical to it. About, FAQ, Contact and the legal pages also
+			 * take their content from it (includes/class-ikan-content.php). */
+			$twin    = ! empty( $page['website'] ) ? get_page_by_path( trim( (string) $page['website'], '/' ) ) : null;
+			$content = $twin && ( str_starts_with( $path, '/legal/' ) || in_array( $path, array( '/about', '/faq', '/contact' ), true ) );
 			$canon = $pick( '~<link rel="canonical" href="([^"]*)"~' ) ?: $url;
 			$index = false === stripos( $pick( '~<meta name="robots" content="([^"]*)"~' ), 'noindex' ) && untrailingslashit( $canon ) === untrailingslashit( $url );
 			$rows[] = array(
@@ -184,12 +192,15 @@ class Ikan_Page_Registry {
 				'registry_site'        => 'app',
 				'registry_title'       => $pick( '~<title>([^<]*)</title>~' ),
 				'registry_description' => $pick( '~<meta name="description" content="([^"]*)"~' ),
-				'registry_keyphrase'   => '',
-				'registry_seo_score'   => '',
+				'registry_keyphrase'   => $twin ? (string) get_post_meta( $twin->ID, 'rank_math_focus_keyword', true ) : '',
+				'registry_seo_score'   => $twin ? (string) get_post_meta( $twin->ID, 'rank_math_seo_score', true ) : '',
 				'registry_canonical'   => $canon,
 				'registry_indexable'   => $index ? 'yes' : 'no',
 				'registry_in_sitemap'  => ( ! empty( $page['sitemap'] ) && $index ) ? 'yes' : 'no',
-				'registry_source'      => 'ikan2 repo (route ' . $path . '; list in scripts/gen-sitemap.ts)',
+				'registry_source'      => $content ? 'WordPress page #' . $twin->ID . ' (content and SEO); layout in the ikan2 route file' : 'ikan2 repo, route file below',
+				'registry_path'        => $path,
+				'registry_repo'        => esc_url_raw( (string) ( $page['repo'] ?? '' ) ),
+				'registry_mirrors'     => $twin ? get_permalink( $twin ) : '',
 			);
 		}
 		return $rows;
