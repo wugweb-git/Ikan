@@ -38,6 +38,12 @@ class Ikan_Media_Schema {
 		if ( '' === $url || ! class_exists( 'RankWeb_Video' ) || ! function_exists( 'rankweb_video_fetch' ) || ! defined( 'RANKWEB_VIDEO_META' ) ) {
 			return 0;
 		}
+		// A video the page links to rather than plays is not the page's video: no VideoObject, and out of
+		// the video sitemap. See class-ikan-media-player.php.
+		if ( class_exists( 'Ikan_Media_Player' ) && 'link' === Ikan_Media_Player::mode( $post_id ) ) {
+			delete_post_meta( $post_id, RANKWEB_VIDEO_META );
+			return 0;
+		}
 		$have = get_post_meta( $post_id, RANKWEB_VIDEO_META, true );
 		$have = is_array( $have ) ? $have : array();
 		$ids  = wp_list_pluck( $have, 'id' );

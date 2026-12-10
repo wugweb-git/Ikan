@@ -120,6 +120,10 @@ foreach ( $resources as $r ) {
         update_post_meta( $post_id, 'art', $r['art'] );
     }
 
+    if ( $medium === 'video' || $medium === 'audio' ) {
+        // The app's `embeddable: false` (the owner turned embedding off) becomes a link on this site.
+        update_post_meta( $post_id, 'media_display', ( $r['embeddable'] ?? true ) === false ? 'link' : 'embed' );
+    }
     if ( $medium === 'video' ) {
         update_post_meta( $post_id, 'video_url', $src );
     } elseif ( $medium === 'audio' ) {

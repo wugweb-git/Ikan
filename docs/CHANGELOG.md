@@ -4,6 +4,14 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## 2026-12-10: Video and audio Resources show their media, embedded or linked
+
+- Video and audio Resources keep their media in `video_url` / `audio_url`, which no template printed, so the four video posts and the audio posts showed text only, and three of them sent a VideoObject for a video the page did not show.
+- New `includes/class-ikan-media-player.php` puts the media above the text: YouTube through youtube-nocookie, Spotify's embed, or `<audio>`/`<video>` for a file.
+- New post meta `media_display` (`embed` default, or `link`). `link` shows the thumbnail and a "Watch on YouTube" link that opens a new tab, for a video whose owner has turned embedding off. The app's `embeddable: false` arrives as `link` (ingest_resources.php and the parity sync); a WordPress-only post sets it in the editor's "Video or audio" box.
+- A linked video carries no VideoObject and leaves the video sitemap (`Ikan_Media_Schema::sync_video` clears RankWeb's store; the graph filter drops any that remain).
+- "How to Cope With Anxiety" (#90, NHS video with embedding off) is the first `link`.
+
 ## [2026-12-09] — SEO audit (wugweb-seo page check on all 68 sitemap URLs)
 
 ### Fixed
