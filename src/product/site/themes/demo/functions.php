@@ -89,6 +89,7 @@ require_once get_template_directory() . '/includes/class-ikan-seo-analytics.php'
 // FAQPage structured data from each article's own FAQ section
 require_once get_template_directory() . '/includes/class-ikan-faq-schema.php';
 require_once get_template_directory() . '/includes/class-ikan-media-player.php';
+require_once get_template_directory() . '/includes/class-ikan-page-registry.php';
 require_once get_template_directory() . '/includes/class-ikan-media-schema.php';
 
 // Enqueue Block Editor Assets (Fonts & Design System for Gutenberg)

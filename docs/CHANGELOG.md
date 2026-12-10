@@ -4,6 +4,27 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-11] — Page registry, app sitemap on this site, descriptions, CLAUDE.md assessment mapping
+
+### Added
+- **Page registry** (`includes/class-ikan-page-registry.php`, WP Admin → Page registry): one `ikan_page` entry per
+  public page on ikanhealth.in and app.ikanhealth.in, with SCF fields for address, site, SEO title, description and
+  its length, focus keyphrase, Rank Math score, canonical, indexable, in sitemap and where to edit it. Read only:
+  website values come from Rank Math, app values from the app's `/registry.json` (ikan2 `scripts/gen-sitemap.ts`)
+  and each app page's own head. Refreshed daily, on each post or page save, and by `wp ikan-registry sync`.
+- **app-sitemap.xml**: a Rank Math sitemap provider serves the app pages that are in the sitemap and are their own
+  canonical, and lists it in sitemap_index.xml. app.ikanhealth.in/robots.txt names it, which lets it list that host.
+
+### Changed
+- 20 meta descriptions under 140 characters rewritten to 140–160 from each page's own text (Resources hub, six
+  articles, legal pages, About, Contact, Join, therapist application, workplace privacy, onboarding, Equip detail,
+  HTML sitemap). Typed, so RankWeb leaves them; earlier values in ikan-backups/desc2-before-20261211.json.
+
+### Fixed
+- **CLAUDE.md had PSS-10 and GAD-7 swapped.** `feeling-worried-and-stressed` is PSS-10 and
+  `feeling-overwhelmed-and-anxious` is GAD-7 with an embedded PHQ-2, as in ikan2 `src/lib/assessment/instruments.ts`,
+  Notion "iKan — Assessment Instruments (live spec)" and this site's own code. Documentation only.
+
 ## 2026-12-10: Video and audio Resources show their media, embedded or linked
 
 - Video and audio Resources keep their media in `video_url` / `audio_url`, which no template printed, so the four video posts and the audio posts showed text only, and three of them sent a VideoObject for a video the page did not show.

@@ -62,8 +62,9 @@ purges LiteSpeed & CDN caches, and verifies live HTTP 200 smoke tests across all
 3. **Canonical Assessment Mapping & Tagging (`class-ikan-interim-sync.php`)**:
    - Internal concern slugs are mapped to validated clinical instruments:
      - `feeling-depressed-and-hopeless` ➔ `PHQ-9` (Depression & Low Mood)
-     - `feeling-worried-and-stressed` ➔ `GAD-7` (Anxiety & Worry)
-     - `feeling-overwhelmed-and-anxious` ➔ `PSS-10` (Perceived Stress)
+     - `feeling-worried-and-stressed` ➔ `PSS-10` (Perceived Stress)
+     - `feeling-overwhelmed-and-anxious` ➔ `GAD-7` with an embedded `PHQ-2` (Anxiety)
+     - Source: ikan2 `src/lib/assessment/instruments.ts` and Notion "iKan — Assessment Instruments (live spec)". This site only reads assessments; it never defines them.
      - `feeling-drained-and-burned-out` ➔ `BAT-23` (Burnout Assessment Tool)
      - `struggling-with-quality-sleep` ➔ `SCI` (Sleep Condition Indicator)
      - `struggling-to-balance-life` ➔ `WHO-5` (Work-Life Well-being)
