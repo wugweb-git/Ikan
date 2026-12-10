@@ -11,7 +11,8 @@
  *                        render from it too, so the two sites cannot say different things.
  *                        Falls back to assets/pages.json.
  *   Legal pages          the page itself: title, excerpt (the subtitle) and content.
- *   Articles             the post: title, excerpt (the standfirst), `author` meta, content, featured image.
+ *   Articles             the post: title, excerpt (the standfirst), `author` meta, content, featured image,
+ *                        and its video or audio (`medium`, `video_url`/`audio_url`, `media_display`).
  *
  * Endpoints (public, cached 5 minutes):
  *   GET /wp-json/ikan/v1/app-content                      everything, for the app's backup copy
@@ -110,6 +111,9 @@ class Ikan_Content {
 			'html'        => self::plain_html( $post->post_content ),
 			'cover'       => $thumb ? (string) wp_get_attachment_image_url( $thumb, 'full' ) : '',
 			'cover_alt'   => $thumb ? (string) get_post_meta( $thumb, '_wp_attachment_image_alt', true ) : '',
+			'medium'      => (string) get_post_meta( $post->ID, 'medium', true ),
+			'media_url'   => (string) get_post_meta( $post->ID, 'video' === get_post_meta( $post->ID, 'medium', true ) ? 'video_url' : 'audio_url', true ),
+			'media_display' => class_exists( 'Ikan_Media_Player' ) ? Ikan_Media_Player::mode( $post->ID ) : 'embed',
 			'url'         => get_permalink( $post ),
 			'modified'    => get_post_modified_time( 'c', true, $post ),
 		);
