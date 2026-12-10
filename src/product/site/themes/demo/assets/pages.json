@@ -2,7 +2,7 @@
   "about": {
     "hero": {
       "title": "To us, mental health matters.",
-      "subtitle": "At iKan, we believe mental health is for everyone."
+      "subtitle": "At iKAN, we believe mental health is for everyone."
     },
     "story": {
       "label": "Our Story",
@@ -10,10 +10,10 @@
       "headingHighlightColor": "var(--ikan-brand-teal)",
       "paragraphs": [
         "At some point everyone has struggled. Decades old friends Sachin, Vedanshu and Kartik have also faced their share of struggles, each one of us embarking on a personal journey to understand what we were going through. All of us witnessed first hand the barriers and gaps in mental healthcare in India and realised that the system is broken.",
-        "Conversations with people who had struggled and therapists who had learned mental healthcare is inaccessible, costly, episodic, fragmented and needs to be fixed. We realised mental healthcare needs to stop being treated as a blackbox. The only way forward is by bringing people and technology together while being open and transparent. So we created <iKan>."
+        "Conversations with people who had struggled and therapists who had learned mental healthcare is inaccessible, costly, episodic, fragmented and needs to be fixed. We realised mental healthcare needs to stop being treated as a blackbox. The only way forward is by bringing people and technology together while being open and transparent. So we created <iKAN>."
       ],
       "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-      "imageAlt": "Founders collaborating on iKan"
+      "imageAlt": "Founders collaborating on iKAN"
     },
     "mission": {
       "label": "Mission",
@@ -29,7 +29,7 @@
       {
         "iconName": "heart",
         "title": "People Centric",
-        "description": "At iKan we keep you at the heart of everything, our sole focus is to empower you and make mental health care accessible for all.",
+        "description": "At iKAN we keep you at the heart of everything, our sole focus is to empower you and make mental health care accessible for all.",
         "color": "var(--ikan-brand-teal)"
       },
       {
@@ -51,44 +51,44 @@
         "color": "var(--ikan-brand-slate)"
       }
     ],
-    "valuesHeading": "Why you'll love iKan",
+    "valuesHeading": "Why you'll love iKAN",
     "teamHeading": "Our Team",
-    "teamDescription": "The people behind iKan, driven by personal experience and a shared belief that mental health care should be better.",
+    "teamDescription": "The people behind iKAN, driven by personal experience and a shared belief that mental health care should be better.",
     "founders": [
       {
         "name": "Kartik Chandra",
         "role": "Co-Founder and CEO",
-        "bio": "Kartik has a decade long experience in general and health insurance and health tech across various functions. He brings his experience and learnings from his personal journey to positioning iKan for growth and long term success.",
-        "image": "/team/kartik.jpg"
+        "bio": "Kartik has a decade long experience in general and health insurance and health tech across various functions. He brings his experience and learnings from his personal journey to positioning iKAN for growth and long term success.",
+        "image": "https://ikanhealth.in/wp-content/themes/demo/assets/team/kartik.jpg"
       },
       {
         "name": "Vedanshu Srivastava",
         "role": "Co-Founder and Product Head",
-        "bio": "Vedanshu has a decade long experience in general and health insurance and health tech across various functions. He brings his experience and learnings from his personal journey to positioning iKan for growth and long term success.",
-        "image": "/team/vedanshu.jpg"
+        "bio": "Vedanshu has a decade long experience in general and health insurance and health tech across various functions. He brings his experience and learnings from his personal journey to positioning iKAN for growth and long term success.",
+        "image": "https://ikanhealth.in/wp-content/themes/demo/assets/team/vedanshu.jpg"
       },
       {
         "name": "Sachin Vaishampayan",
         "role": "Co-Founder and CTO",
-        "bio": "Sachin has worked in research and education for over a decade, leading and managing internationally funded projects across diverse landscapes. He has extensive experience in content creation and designing engaging learning modules, which he blends with his personal interest in developing mental health aids for growth and innovation at iKan.",
-        "image": "/team/sachin.jpg"
+        "bio": "Sachin has worked in research and education for over a decade, leading and managing internationally funded projects across diverse landscapes. He has extensive experience in content creation and designing engaging learning modules, which he blends with his personal interest in developing mental health aids for growth and innovation at iKAN.",
+        "image": "https://ikanhealth.in/wp-content/themes/demo/assets/team/sachin.jpg"
       }
     ],
     "team": [
       {
         "name": "Vaibhav Shukla",
         "role": "System Architect",
-        "image": "/team/vaibhav.jpg"
+        "image": "https://ikanhealth.in/wp-content/themes/demo/assets/team/vaibhav.jpg"
       },
       {
         "name": "Amitabh Bhatnagar",
         "role": "Dev Engineer",
-        "image": "/team/amitabh.jpg"
+        "image": "https://ikanhealth.in/wp-content/themes/demo/assets/team/amitabh.jpg"
       },
       {
         "name": "Divyanshu Pundir",
         "role": "UX Designer",
-        "image": "/team/divyanshu.jpg"
+        "image": "https://ikanhealth.in/wp-content/themes/demo/assets/team/divyanshu.jpg"
       }
     ],
     "howItWorks": {
@@ -97,17 +97,23 @@
         {
           "title": "Take an Assessment",
           "tagline": "Understand where you are.",
-          "description": "Answer a few simple, clinically backed questions. Our assessments help you understand your emotional well-being — privately, at your own pace."
+          "description": "Answer a few simple, clinically backed questions. Our assessments help you understand your emotional well-being — privately, at your own pace.",
+          "image": "https://images.unsplash.com/photo-1650046825506-8901c4b837b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=640",
+          "imageAlt": "Mental health assessment on tablet"
         },
         {
           "title": "Connect with a Professional",
           "tagline": "Find the right support for you.",
-          "description": "Browse therapists, psychiatrists, and counselors. Pick your preferred language, session mode, and availability — we handle the rest."
+          "description": "Browse therapists, psychiatrists, and counselors. Pick your preferred language, session mode, and availability — we handle the rest.",
+          "image": "https://images.unsplash.com/photo-1758273241078-8eec353836be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=640",
+          "imageAlt": "Therapy counseling session"
         },
         {
           "title": "Build Daily Habits",
           "tagline": "Make wellness your ritual.",
-          "description": "Join an Equip program with self-paced modules. Track your mood, practice mindfulness, and build lasting habits — one day at a time."
+          "description": "Join an Equip program with self-paced modules. Track your mood, practice mindfulness, and build lasting habits — one day at a time.",
+          "image": "https://images.unsplash.com/photo-1758272422634-e8ed8e252a14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=640",
+          "imageAlt": "Mindfulness and daily wellness"
         }
       ]
     },
@@ -117,24 +123,30 @@
         {
           "title": "For Individuals",
           "tagline": "Your mental wellness, your pace.",
-          "description": "Access self-guided programs, mood journaling, and professional consultations — all in a private, stigma-free space designed around your comfort."
+          "description": "Access self-guided programs, mood journaling, and professional consultations — all in a private, stigma-free space designed around your comfort.",
+          "image": "https://images.unsplash.com/photo-1726377240070-19b747fc9f19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=640",
+          "imageAlt": "Person journaling for self care"
         },
         {
           "title": "For Organizations",
           "tagline": "Invest in your people.",
-          "description": "Bring mental wellness into the workplace. Equip your teams with assessments, curated programs, and professional support that scales with your organization."
+          "description": "Bring mental wellness into the workplace. Equip your teams with assessments, curated programs, and professional support that scales with your organization.",
+          "image": "https://images.unsplash.com/photo-1758691737182-d42aefd6dee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=640",
+          "imageAlt": "Workplace wellness team meeting"
         },
         {
           "title": "For Healthcare Providers",
           "tagline": "Extend care beyond the clinic.",
-          "description": "Use clinically validated assessments, track patient progress, and recommend structured programs — all on a platform built with privacy at its core."
+          "description": "Use clinically validated assessments, track patient progress, and recommend structured programs — all on a platform built with privacy at its core.",
+          "image": "https://images.unsplash.com/photo-1758691463610-3c2ecf5fb3fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=640",
+          "imageAlt": "Healthcare professional smiling"
         }
       ]
     }
   },
   "faq": {
     "heroTitle": "FAQs & Help Center",
-    "heroSubtitle": "Find answers to common questions about iKan, your account, programs, and more.",
+    "heroSubtitle": "Find answers to common questions about iKAN, your account, programs, and more.",
     "searchPlaceholder": "Search for answers...",
     "noResultsText": "No results found. Try a different search term.",
     "ctaTitle": "Still have questions?",
@@ -144,19 +156,19 @@
     "categories": [
       {
         "id": "about",
-        "title": "About iKan",
+        "title": "About iKAN",
         "items": [
           {
-            "question": "What is iKan and how does it support mental health?",
-            "answer": "iKan is a mental health progressive web app (PWA) that provides access to professional consultants, self-guided programs, mood journaling, and clinically validated assessments — all in one place. Our goal is to make mental wellness accessible, private, and stigma-free."
+            "question": "What is iKAN and how does it support mental health?",
+            "answer": "iKAN is a mental health progressive web app (PWA) that provides access to professional consultants, self-guided programs, mood journaling, and clinically validated assessments — all in one place. Our goal is to make mental wellness accessible, private, and stigma-free."
           },
           {
-            "question": "Is iKan a replacement for therapy?",
-            "answer": "No. iKan is a complement to professional care, not a replacement. Our Equip programs, mood tracking, and resources are designed to support your wellbeing between sessions or as a first step."
+            "question": "Is iKAN a replacement for therapy?",
+            "answer": "No. iKAN is a complement to professional care, not a replacement. Our Equip programs, mood tracking, and resources are designed to support your wellbeing between sessions or as a first step."
           },
           {
-            "question": "How is iKan different from other mental health apps?",
-            "answer": "iKan combines self-paced CBT-based programs, professional consultations, mood journaling, and a resource library into a single platform. We follow \"Calm Tech\" design principles."
+            "question": "How is iKAN different from other mental health apps?",
+            "answer": "iKAN combines self-paced CBT-based programs, professional consultations, mood journaling, and a resource library into a single platform. We follow \"Calm Tech\" design principles."
           }
         ]
       },
@@ -169,11 +181,11 @@
             "answer": "Tap \"Get Started\" on the homepage, enter your name, email, and a secure password. Your account will be confirmed automatically."
           },
           {
-            "question": "Is iKan free to use?",
+            "question": "Is iKAN free to use?",
             "answer": "Browsing resources, assessments, and our library is free. Individual Equip programs and professional consultations are paid services."
           },
           {
-            "question": "Can I use iKan without signing in?",
+            "question": "Can I use iKAN without signing in?",
             "answer": "Yes. Public pages like Resources, Assessments, Equip listings, and informational content are accessible without an account."
           }
         ]
@@ -250,7 +262,7 @@
           },
           {
             "question": "How are consultants verified?",
-            "answer": "All consultants on iKan are licensed professionals. We verify their credentials and experience before they join."
+            "answer": "All consultants on iKAN are licensed professionals. We verify their credentials and experience before they join."
           }
         ]
       }

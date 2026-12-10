@@ -4,6 +4,30 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-11] — WordPress is the source for About, FAQ, Contact, legal pages and articles
+
+### Added
+- **Shared content** (`includes/class-ikan-content.php`). About, FAQ and Contact keep their content as JSON in the
+  page's `ikan_page_data` meta, edited in the "Page content (shared with the app)" box (SCF) on each page. The
+  theme templates render from it, and app.ikanhealth.in reads the same data, so the two sites say the same thing.
+- **REST for the app**: `GET /wp-json/ikan/v1/app-content` (everything, for the app's backup copy) and
+  `/app-content/{page|legal|article}/{slug}`. Cached 5 minutes.
+
+### Changed
+- `about-us.php`, `contact-us.php` and `faq.php` render from the shared data instead of typed-in text.
+  `/ikan/v1/page/{about|faq|contact}` returns the same data.
+- `legal.php`: the subtitle is the page's excerpt when set.
+- **Legal pages, one final version each** (Terms of Use, Privacy Policy, Cancellation Policy, Return Policy):
+  merged from the website and app versions. Website text kept; added from the app: scope of services, the
+  Tele-MANAS and befrienders.org helplines, the Google Analytics and Health Connect paragraphs, the
+  privacy@ikanhealth.in address, account cancellation. Removed claims the page could not back (TLS 1.3, AES-256,
+  "regular audits"). Backup: `ikan-backups/content-before-20261210-195154.json`.
+- About: team photos pointed at `assets/team/` (the old `assets/img/team/` path 404'd, so stock photos showed).
+- `assets/pages.json` (fallback): spelled iKAN, with the About step and audience photos.
+
+### Removed
+- Legacy meta `page-about-us`, `page-faq`, `page-contact` (an older import in a different shape; in the backup).
+
 ## [2026-12-11] — Page registry, app sitemap on this site, descriptions, CLAUDE.md assessment mapping
 
 ### Added

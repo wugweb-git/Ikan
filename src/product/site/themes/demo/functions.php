@@ -90,6 +90,7 @@ require_once get_template_directory() . '/includes/class-ikan-seo-analytics.php'
 require_once get_template_directory() . '/includes/class-ikan-faq-schema.php';
 require_once get_template_directory() . '/includes/class-ikan-media-player.php';
 require_once get_template_directory() . '/includes/class-ikan-page-registry.php';
+require_once get_template_directory() . '/includes/class-ikan-content.php';
 require_once get_template_directory() . '/includes/class-ikan-media-schema.php';
 
 // Enqueue Block Editor Assets (Fonts & Design System for Gutenberg)
@@ -1874,6 +1875,11 @@ add_action( 'rest_api_init', function() {
     'methods'             => 'GET',
     'callback'            => function( WP_REST_Request $request ) {
       $slug = sanitize_title( $request->get_param( 'slug' ) );
+      // About, FAQ and Contact: the shared page data (see includes/class-ikan-content.php).
+      $shared = [ 'about' => 'about', 'about-us' => 'about', 'faq' => 'faq', 'contact' => 'contact', 'contact-us' => 'contact' ];
+      if ( isset( $shared[ $slug ] ) ) {
+        return rest_ensure_response( [ 'source' => 'wordpress', 'slug' => $slug, 'data' => Ikan_Content::page_data( $shared[ $slug ] ) ] );
+      }
       $meta_key_map = [
         'about'      => [ 'page-about-us', 'page-about' ],
         'about-us'   => [ 'page-about-us', 'page-about' ],
