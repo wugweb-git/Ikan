@@ -91,6 +91,7 @@ require_once get_template_directory() . '/includes/class-ikan-faq-schema.php';
 require_once get_template_directory() . '/includes/class-ikan-media-player.php';
 require_once get_template_directory() . '/includes/class-ikan-page-registry.php';
 require_once get_template_directory() . '/includes/class-ikan-content.php';
+require_once get_template_directory() . '/includes/class-ikan-account-deletion.php';
 require_once get_template_directory() . '/includes/class-ikan-media-schema.php';
 
 // Enqueue Block Editor Assets (Fonts & Design System for Gutenberg)

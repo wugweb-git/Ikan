@@ -4,6 +4,21 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-11] — Deleting an app account now deletes it on the website too
+
+### Added
+- **Account deletion** (`includes/class-ikan-account-deletion.php`). `POST /wp-json/ikan/v1/account/delete`,
+  called by the app's `ikan2-delete-account` function before it clears Supabase. The caller sends the person's own
+  Supabase access token; the endpoint checks it with Supabase and deletes only that account's data: rows in
+  `wp_ikan_assessment_results`, `wp_ikan_journals`, `wp_ikan_program_progress` and `wp_ikan_wellness_scores`
+  (by Supabase user id or email), Fluent Forms entries submitted with that email, the FluentCRM contact, and the
+  linked WordPress user if it is a plain subscriber. A staff account linked to an app account is only unlinked.
+- Each deletion is logged in the `ikan_account_deletions` option with a hash of the account id and the counts, no
+  personal data.
+- `wp ikan-account delete <supabase_user_id> --email=<email>` for deletion requests that arrive by email.
+
+---
+
 ## [2026-12-11] — WordPress is the source for About, FAQ, Contact, legal pages and articles
 
 ### Added
