@@ -4,6 +4,24 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-11] — /ingest only accepts each person's own data
+
+### Security
+- **`POST /wp-json/ikan/v1/ingest` was open to anyone.** Its permission check ended in `return true`, and the
+  public Supabase anon key counted as a secret. Anyone could write assessment results, journals and profiles,
+  and because `resolve_wp_user()` links by email, attach them to (and rename) any existing WordPress user,
+  administrators included.
+- Now: WordPress editors and admins, and servers holding `IKAN_INGEST_KEY` or the Supabase service key, may post
+  anything. The public forms (`contact`, `newsletter`, `auth_forgot_password`) need no sign-in but are limited to
+  10 of each per 10 minutes per IP. Everything else needs the person's Supabase access token, checked with Supabase
+  (cached 5 minutes); the request is then rewritten to that account's id and email only, and `resolve_wp_user()`
+  ignores any other id or email in it.
+- `auth_forgot_password` no longer creates CRM contacts for unknown addresses; it is noted only for people the
+  site already knows.
+- `POST /wp-json/ikan/v1/sync/trigger` (unused) is limited to administrators; it let anyone start a full sync.
+
+---
+
 ## [2026-12-11] — Deleting an app account now deletes it on the website too
 
 ### Added

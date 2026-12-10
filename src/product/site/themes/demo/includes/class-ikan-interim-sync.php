@@ -98,7 +98,7 @@ class Ikan_Interim_Sync {
 		register_rest_route( 'ikan/v1', '/sync/trigger', array(
 			'methods'             => 'POST',
 			'callback'            => array( __CLASS__, 'rest_trigger_sync' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => static function () { return current_user_can( 'manage_options' ); },
 		) );
 
 		// Ingestion endpoint for ikan2 JSON payloads (results, user state, programs)
@@ -109,37 +109,149 @@ class Ikan_Interim_Sync {
 		) );
 	}
 
+	/** Forms anyone may send (website and app), rate-limited per IP instead of signed in. */
+	const PUBLIC_TYPES = array( 'contact', 'newsletter', 'auth_forgot_password' );
+
+	/** The app account a request was verified as ({id, email}); null for trusted or public calls. */
+	private static $caller = null;
+
 	/**
-	 * Permission check for JSON ingestion endpoint.
+	 * Who may post to /ingest.
+	 *
+	 * - an editor or admin signed in to WordPress, or a server holding IKAN_INGEST_KEY or the Supabase
+	 *   service key: anything;
+	 * - anyone: the public forms (contact, newsletter, forgot password), at most 10 of each per
+	 *   10 minutes per IP;
+	 * - everything else (sign-in events, assessment results, saved app data) needs the person's own
+	 *   Supabase access token, and is then rewritten to that account only (see scope_to_caller), so a
+	 *   request can never write to, or link itself to, someone else's account.
+	 *
+	 * Until 11 Dec 2026 this ended in "return true" for everyone, and the public anon key counted as
+	 * a secret.
 	 */
 	public static function check_ingest_permissions( $request ) {
+		self::$caller = null;
 		if ( current_user_can( 'edit_posts' ) || current_user_can( 'manage_options' ) ) {
 			return true;
 		}
 
-		$auth_header = $request->get_header( 'authorization' );
-		$key_header  = $request->get_header( 'x-ikan-key' );
-		$provided    = '';
+		$auth_header = (string) $request->get_header( 'authorization' );
+		$key_header  = (string) $request->get_header( 'x-ikan-key' );
+		$bearer      = preg_match( '/^Bearer\s+(\S+)$/i', $auth_header, $m ) ? $m[1] : '';
+		$provided    = $key_header ? trim( $key_header ) : $bearer;
 
-		if ( $key_header ) {
-			$provided = trim( $key_header );
-		} elseif ( $auth_header && preg_match( '/Bearer\s+(.*)$/i', $auth_header, $matches ) ) {
-			$provided = trim( $matches[1] );
-		}
-
-		$valid_keys = array(
-			self::SUPABASE_KEY,
-			self::get_api_key(),
-		);
+		$secrets = array();
 		if ( defined( 'IKAN_INGEST_KEY' ) && IKAN_INGEST_KEY ) {
-			$valid_keys[] = IKAN_INGEST_KEY;
+			$secrets[] = IKAN_INGEST_KEY;
+		}
+		if ( defined( 'IKAN_SUPABASE_SERVICE_KEY' ) && IKAN_SUPABASE_SERVICE_KEY ) {
+			$secrets[] = IKAN_SUPABASE_SERVICE_KEY;
+		}
+		foreach ( $secrets as $secret ) {
+			if ( '' !== $provided && hash_equals( (string) $secret, $provided ) ) {
+				return true;
+			}
 		}
 
-		if ( in_array( $provided, $valid_keys, true ) ) {
-			return true;
+		$data = $request->get_json_params();
+		$type = is_array( $data ) && isset( $data['type'] ) && is_string( $data['type'] ) ? $data['type'] : '';
+		if ( in_array( $type, self::PUBLIC_TYPES, true ) ) {
+			return self::within_rate_limit( $type )
+				? true
+				: new WP_Error( 'rate_limited', 'Too many requests. Please try again in a few minutes.', array( 'status' => 429 ) );
 		}
 
-		return true; // Allow internal app/client sync
+		if ( '' === $bearer ) {
+			return new WP_Error( 'unauthorized', 'Sign in first.', array( 'status' => 401 ) );
+		}
+		$who = self::supabase_user( $bearer );
+		if ( ! $who ) {
+			return new WP_Error( 'unauthorized', 'Sign in again.', array( 'status' => 401 ) );
+		}
+		self::$caller = $who;
+		return true;
+	}
+
+	/** At most 10 of one public form per 10 minutes from one IP. */
+	private static function within_rate_limit( string $type ): bool {
+		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : 'unknown';
+		$key = 'ikan_rl_' . md5( $type . '|' . $ip );
+		$n   = (int) get_transient( $key );
+		if ( $n >= 10 ) {
+			return false;
+		}
+		set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
+		return true;
+	}
+
+	/**
+	 * The Supabase account behind an access token, as {id, email}, or null if the token is not
+	 * valid. A good answer is remembered for 5 minutes, since the app sends its saved data often.
+	 */
+	public static function supabase_user( string $token ): ?array {
+		$key    = 'ikan_sbu_' . substr( hash( 'sha256', $token ), 0, 40 );
+		$cached = get_transient( $key );
+		if ( is_array( $cached ) && ! empty( $cached['id'] ) ) {
+			return $cached;
+		}
+		$res = wp_remote_get(
+			self::SUPABASE_URL . '/auth/v1/user',
+			array(
+				'timeout' => 10,
+				'headers' => array(
+					'apikey'        => self::SUPABASE_KEY,
+					'Authorization' => 'Bearer ' . $token,
+				),
+			)
+		);
+		if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
+			return null;
+		}
+		$u = json_decode( wp_remote_retrieve_body( $res ), true );
+		if ( empty( $u['id'] ) ) {
+			return null;
+		}
+		$who = array( 'id' => (string) $u['id'], 'email' => strtolower( (string) ( $u['email'] ?? '' ) ) );
+		set_transient( $key, $who, 5 * MINUTE_IN_SECONDS );
+		return $who;
+	}
+
+	/**
+	 * Rewrite a signed-in request so every part of it is about the caller's own account: the user id
+	 * and email come from the verified token, never from the body.
+	 */
+	private static function scope_to_caller( array $data ): array {
+		$uid   = self::$caller['id'];
+		$email = self::$caller['email'];
+
+		if ( isset( $data['user'] ) && is_array( $data['user'] ) || isset( $data['type'] ) || isset( $data['result'] ) || isset( $data['results'] ) ) {
+			$user          = isset( $data['user'] ) && is_array( $data['user'] ) ? $data['user'] : array();
+			$user['id']    = $uid;
+			$user['email'] = $email;
+			$data['user']  = $user;
+			if ( isset( $data['user_id'] ) ) {
+				$data['user_id'] = $uid;
+			}
+		}
+
+		$fix_rows = static function ( $rows ) use ( $uid ) {
+			$out = array();
+			foreach ( (array) $rows as $row ) {
+				if ( is_array( $row ) ) {
+					$row['user_id'] = $uid;
+					$out[]          = $row;
+				}
+			}
+			return $out;
+		};
+		if ( isset( $data[0] ) && is_array( $data[0] ) ) {
+			$data = $fix_rows( $data );
+		} elseif ( isset( $data['rows'] ) && is_array( $data['rows'] ) ) {
+			$data['rows'] = $fix_rows( $data['rows'] );
+		} elseif ( isset( $data['key'] ) && isset( $data['value'] ) ) {
+			$data['user_id'] = $uid;
+		}
+		return $data;
 	}
 
 	/**
@@ -154,6 +266,10 @@ class Ikan_Interim_Sync {
 
 		if ( empty( $data ) || ! is_array( $data ) ) {
 			return new WP_Error( 'invalid_json', 'Request body must be a valid JSON object or array.', array( 'status' => 400 ) );
+		}
+
+		if ( self::$caller ) {
+			$data = self::scope_to_caller( $data );
 		}
 
 		$res = self::process_json_payload( $data );
@@ -297,6 +413,13 @@ class Ikan_Interim_Sync {
 			$phone  = sanitize_text_field( $u['phone'] ?? '' );
 
 			if ( 'auth_forgot_password' === $data['type'] ) {
+				// Sent without signing in, so the email is unverified: record it only for someone the site
+				// already knows, rather than creating contacts for any address typed in.
+				$known = $email && ( get_user_by( 'email', $email )
+					|| ( function_exists( 'FluentCrmApi' ) && FluentCrmApi( 'contacts' )->getContact( $email ) ) );
+				if ( ! $known ) {
+					return array( 'status' => 'success', 'type' => 'auth_forgot_password' );
+				}
 				if ( ! empty( $email ) && function_exists( 'ikan_record_lead_in_fluentcrm' ) ) {
 					ikan_record_lead_in_fluentcrm( array(
 						'email'      => $email,
@@ -851,6 +974,14 @@ class Ikan_Interim_Sync {
 	 */
 	private static function resolve_wp_user( $supabase_uid, $profile_data ) {
 		global $wpdb;
+
+		// A signed-in /ingest request may only ever resolve to its own account: an email in the body
+		// (a profile row, say) must not link or edit another WordPress user.
+		if ( self::$caller ) {
+			$supabase_uid          = self::$caller['id'];
+			$profile_data          = is_array( $profile_data ) ? $profile_data : array();
+			$profile_data['email'] = self::$caller['email'];
+		}
 
 		$email = ! empty( $profile_data['email'] ) ? sanitize_email( $profile_data['email'] ) : '';
 		$name  = ! empty( $profile_data['name'] ) ? sanitize_text_field( $profile_data['name'] ) : '';
