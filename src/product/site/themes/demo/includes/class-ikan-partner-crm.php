@@ -2,10 +2,15 @@
 /**
  * Partner (therapist) applications in FluentCRM.
  *
+ * WordPress keeps every partner application; Supabase is only the buffer the form writes to first.
+ *
  * Where a partner application ends up:
  *   - Supabase `ikan2_partner_applications` (+ the KV review copy) — written first by the form, via
  *     the make-server function; approval happens there and publishes the directory listing.
- *   - WordPress, by POST /wp-json/ikan/v1/partner-application, right after:
+ *   - WordPress, by POST /wp-json/ikan/v1/partner-application right after, and by an hourly pull of
+ *     that Supabase table (needs IKAN_SUPABASE_SERVICE_KEY in wp-config.php), which also brings
+ *     approvals and rejections across:
+ *       · table wp_ikan_partner_applications: every application, whole (answers JSON), with status;
  *       · Fluent Forms, form 4: the whole application as JSON, one entry per submission;
  *       · FluentCRM: one contact per applicant, with
  *           list  "Partner Applicants"
@@ -34,16 +39,183 @@ class Ikan_Partner_CRM {
 	const LIST_SLUG  = 'partner-applicants';
 	const LIST_TITLE = 'Partner Applicants';
 	const FORM_ID    = 4;
+	const TABLE      = 'ikan_partner_applications';
+	const DB_VERSION = '1';
+	const CRON       = 'ikan_pull_partner_applications';
+
+	public static function init() {
+		add_action( 'init', array( __CLASS__, 'maybe_create_table' ) );
+		add_action( self::CRON, array( __CLASS__, 'pull' ) );
+		if ( ! wp_next_scheduled( self::CRON ) ) {
+			wp_schedule_event( time() + 300, 'hourly', self::CRON );
+		}
+	}
+
+	public static function maybe_create_table() {
+		if ( get_option( 'ikan_partner_applications_db' ) === self::DB_VERSION ) {
+			return;
+		}
+		global $wpdb;
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		dbDelta(
+			"CREATE TABLE {$wpdb->prefix}" . self::TABLE . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			application_id varchar(64) NOT NULL,
+			created_at datetime NOT NULL,
+			name varchar(191) NOT NULL DEFAULT '',
+			email varchar(191) NOT NULL DEFAULT '',
+			phone varchar(64) NOT NULL DEFAULT '',
+			category varchar(64) NOT NULL DEFAULT '',
+			credentials varchar(255) NOT NULL DEFAULT '',
+			location varchar(191) NOT NULL DEFAULT '',
+			pincode varchar(16) NOT NULL DEFAULT '',
+			years_experience int(11) DEFAULT NULL,
+			languages text,
+			status varchar(32) NOT NULL DEFAULT 'pending_review',
+			rejection_reason text,
+			reviewed_at datetime DEFAULT NULL,
+			answers longtext,
+			source varchar(32) NOT NULL DEFAULT '',
+			synced_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY application_id (application_id),
+			KEY email (email),
+			KEY status (status)
+			) {$wpdb->get_charset_collate()};"
+		);
+		update_option( 'ikan_partner_applications_db', self::DB_VERSION );
+	}
+
+	/** Insert or update one application in WordPress's own table. Returns true if it was new. */
+	public static function store( array $row ): bool {
+		global $wpdb;
+		self::maybe_create_table();
+		$table = $wpdb->prefix . self::TABLE;
+		$id    = (string) ( $row['application_id'] ?? '' );
+		if ( '' === $id ) {
+			$id = 'wp-' . md5( strtolower( (string) ( $row['email'] ?? '' ) ) . '|' . current_time( 'mysql' ) );
+		}
+		$langs = $row['languages'] ?? array();
+		$data  = array(
+			'application_id'   => $id,
+			'created_at'       => self::mysql_time( $row['created_at'] ?? '' ),
+			'name'             => sanitize_text_field( (string) ( $row['name'] ?? '' ) ),
+			'email'            => strtolower( sanitize_email( (string) ( $row['email'] ?? '' ) ) ),
+			'phone'            => sanitize_text_field( (string) ( $row['phone'] ?? '' ) ),
+			'category'         => sanitize_text_field( (string) ( $row['category'] ?? '' ) ),
+			'credentials'      => sanitize_text_field( (string) ( $row['credentials'] ?? '' ) ),
+			'location'         => sanitize_text_field( (string) ( $row['location'] ?? '' ) ),
+			'pincode'          => sanitize_text_field( (string) ( $row['pincode'] ?? '' ) ),
+			'years_experience' => is_numeric( $row['years_experience'] ?? null ) ? (int) $row['years_experience'] : null,
+			'languages'        => wp_json_encode( is_array( $langs ) ? array_values( $langs ) : array() ),
+			'status'           => sanitize_key( (string) ( $row['status'] ?? 'pending_review' ) ),
+			'rejection_reason' => isset( $row['rejection_reason'] ) ? sanitize_textarea_field( (string) $row['rejection_reason'] ) : null,
+			'reviewed_at'      => ! empty( $row['reviewed_at'] ) ? self::mysql_time( $row['reviewed_at'] ) : null,
+			'answers'          => wp_json_encode( $row['answers'] ?? array() ),
+			'source'           => sanitize_key( (string) ( $row['source'] ?? '' ) ),
+			'synced_at'        => current_time( 'mysql' ),
+		);
+		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE application_id = %s", $id ) );
+		if ( $exists ) {
+			$wpdb->update( $table, $data, array( 'id' => $exists ) );
+			return false;
+		}
+		$wpdb->insert( $table, $data );
+		return true;
+	}
+
+	private static function mysql_time( $t ): string {
+		$ts = $t ? strtotime( (string) $t ) : false;
+		return $ts ? get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $ts ) ) : current_time( 'mysql' );
+	}
+
+	/**
+	 * Bring Supabase's applications into WordPress: the table, and the FluentCRM contact for any
+	 * application that is new here or whose status changed. Rows as Supabase returns them.
+	 */
+	public static function import( array $rows ): array {
+		global $wpdb;
+		$table = $wpdb->prefix . self::TABLE;
+		self::maybe_create_table();
+		$out = array( 'new' => 0, 'updated' => 0, 'crm' => 0 );
+		foreach ( $rows as $r ) {
+			if ( ! is_array( $r ) || empty( $r['application_id'] ) ) {
+				continue;
+			}
+			$before = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE application_id = %s", $r['application_id'] ) );
+			$new    = self::store( $r );
+			$new ? $out['new']++ : $out['updated']++;
+			if ( $new || $before !== $r['status'] ) {
+				$answers = is_array( $r['answers'] ?? null ) ? $r['answers'] : array();
+				$answers['application_id'] = $r['application_id'];
+				if ( empty( $answers['contact']['email'] ) ) {
+					$answers['contact'] = array( 'email' => $r['email'] ?? '', 'phone' => $r['phone'] ?? '' );
+				}
+				if ( empty( $answers['profile']['name'] ) && ! empty( $r['name'] ) ) {
+					$answers['profile']['name'] = $r['name'];
+				}
+				if ( ! is_wp_error( self::save( $answers, 'supabase', (string) $r['status'], false ) ) ) {
+					$out['crm']++;
+				}
+			}
+		}
+		return $out;
+	}
+
+	/** Hourly: pull every application from Supabase. Needs IKAN_SUPABASE_SERVICE_KEY. */
+	public static function pull(): array {
+		if ( ! defined( 'IKAN_SUPABASE_SERVICE_KEY' ) || ! IKAN_SUPABASE_SERVICE_KEY ) {
+			return array( 'error' => 'IKAN_SUPABASE_SERVICE_KEY is not set in wp-config.php' );
+		}
+		$res = wp_remote_get(
+			Ikan_Interim_Sync::SUPABASE_URL . '/rest/v1/ikan2_partner_applications?select=*&order=created_at.asc',
+			array(
+				'timeout' => 20,
+				'headers' => array(
+					'apikey'        => IKAN_SUPABASE_SERVICE_KEY,
+					'Authorization' => 'Bearer ' . IKAN_SUPABASE_SERVICE_KEY,
+				),
+			)
+		);
+		if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
+			$msg = is_wp_error( $res ) ? $res->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code( $res );
+			error_log( 'iKAN partner pull: ' . $msg );
+			return array( 'error' => $msg );
+		}
+		$rows = json_decode( wp_remote_retrieve_body( $res ), true );
+		$out  = self::import( is_array( $rows ) ? $rows : array() );
+		update_option( 'ikan_partner_applications_pulled', array( 'at' => current_time( 'mysql' ) ) + $out, false );
+		return $out;
+	}
 
 	/** Save one application everywhere WordPress keeps it. Returns what was saved, or WP_Error. */
-	public static function save( array $data, string $source_url = '' ) {
+	public static function save( array $data, string $source_url = '', string $status = 'pending_review', bool $store = true ) {
 		$a = self::normalise( $data );
 		if ( ! is_email( $a['email'] ) ) {
 			return new WP_Error( 'invalid_email', 'Please provide a valid email address.', array( 'status' => 400 ) );
 		}
 
+		if ( $store ) {
+			self::store(
+				array(
+					'application_id'   => $a['application_id'],
+					'name'             => $a['name'],
+					'email'            => $a['email'],
+					'phone'            => $a['phone'],
+					'category'         => $a['category'],
+					'credentials'      => $a['credentials'],
+					'location'         => $a['location'],
+					'pincode'          => $a['pincode'],
+					'years_experience' => $a['years_experience'],
+					'languages'        => array_filter( array_map( 'trim', explode( ',', $a['languages'] ) ) ),
+					'status'           => 'pending_review',
+					'answers'          => $data,
+					'source'           => sanitize_key( (string) ( $data['source'] ?? 'website' ) ),
+				)
+			);
+		}
 		$entry_id = self::save_form_entry( $data, $source_url );
-		$contact  = self::save_contact( $a );
+		$contact  = self::save_contact( $a, $status );
 
 		return array(
 			'email'          => $a['email'],
@@ -119,7 +291,7 @@ class Ikan_Partner_CRM {
 	}
 
 	private static function save_form_entry( array $data, string $source_url ): ?int {
-		if ( ! function_exists( 'wpFluent' ) ) {
+		if ( 'supabase' === $source_url || ! function_exists( 'wpFluent' ) ) {
 			return null;
 		}
 		try {
@@ -139,7 +311,7 @@ class Ikan_Partner_CRM {
 		}
 	}
 
-	private static function save_contact( array $a ) {
+	private static function save_contact( array $a, string $review_status = 'pending_review' ) {
 		if ( ! function_exists( 'FluentCrmApi' ) || ! class_exists( '\FluentCrm\App\Models\Lists' ) ) {
 			return null;
 		}
@@ -163,8 +335,11 @@ class Ikan_Partner_CRM {
 
 			$custom = array_filter(
 				array(
-					// A resubmission never moves someone already approved back to "applied".
-					'partner_status'              => in_array( $status, array( 'approved', 'active', 'in-review' ), true ) ? $status : 'applied',
+					// Supabase's decision wins; otherwise a resubmission never moves someone already
+					// approved back to "applied".
+					'partner_status'              => in_array( $review_status, array( 'approved', 'rejected' ), true )
+						? $review_status
+						: ( in_array( $status, array( 'approved', 'active', 'in-review', 'rejected' ), true ) ? $status : 'applied' ),
 					'partner_application_id'      => $a['application_id'],
 					'partner_applied_at'          => current_time( 'Y-m-d' ),
 					'partner_title'               => $a['title'],
@@ -206,6 +381,9 @@ class Ikan_Partner_CRM {
 			}
 			$contact->attachLists( array( $list->id ) );
 			$contact->attachTags( array_filter( $tags ) );
+			if ( in_array( $review_status, array( 'approved', 'rejected' ), true ) ) {
+				$contact->attachTags( array_filter( array( self::tag( 'partner-' . $review_status, 'partner:' . $review_status ) ) ) );
+			}
 
 			if ( function_exists( 'ikan_fluentcrm_add_note' ) ) {
 				ikan_fluentcrm_add_note( $contact->id, 'Partner application' . ( $a['application_id'] ? ' ' . $a['application_id'] : '' ), self::note( $a ) );
@@ -273,4 +451,21 @@ class Ikan_Partner_CRM {
 		set_transient( $key, $n + 1, HOUR_IN_SECONDS );
 		return true;
 	}
+}
+
+Ikan_Partner_CRM::init();
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	/** wp ikan-partners pull | wp ikan-partners import <file.json> */
+	WP_CLI::add_command(
+		'ikan-partners',
+		function ( $args ) {
+			if ( 'import' === ( $args[0] ?? '' ) && ! empty( $args[1] ) ) {
+				$rows = json_decode( (string) file_get_contents( $args[1] ), true );
+				WP_CLI::success( wp_json_encode( Ikan_Partner_CRM::import( is_array( $rows ) ? $rows : array() ) ) );
+				return;
+			}
+			WP_CLI::success( wp_json_encode( Ikan_Partner_CRM::pull() ) );
+		}
+	);
 }

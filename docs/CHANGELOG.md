@@ -4,6 +4,18 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-11] — WordPress keeps every partner application
+
+### Added
+- Table `wp_ikan_partner_applications`: every partner application, whole (`answers` JSON), with its review status.
+  Supabase is only the buffer the form writes to first.
+- Hourly WP-Cron pull of Supabase `ikan2_partner_applications` (`Ikan_Partner_CRM::pull`, needs
+  `IKAN_SUPABASE_SERVICE_KEY` in wp-config.php): new applications and status changes (approved, rejected) are brought
+  into the table and the FluentCRM contact (Partner Status field and `partner:approved` / `partner:rejected` tags).
+- WP-CLI: `wp ikan-partners pull`, `wp ikan-partners import <file.json>`.
+
+---
+
 ## [2026-12-11] — Partner applications saved properly in FluentCRM
 
 ### Fixed
