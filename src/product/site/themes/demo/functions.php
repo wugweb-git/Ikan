@@ -92,6 +92,7 @@ require_once get_template_directory() . '/includes/class-ikan-media-player.php';
 require_once get_template_directory() . '/includes/class-ikan-page-registry.php';
 require_once get_template_directory() . '/includes/class-ikan-content.php';
 require_once get_template_directory() . '/includes/class-ikan-account-deletion.php';
+require_once get_template_directory() . '/includes/class-ikan-partner-crm.php';
 require_once get_template_directory() . '/includes/class-ikan-media-schema.php';
 
 // Enqueue Block Editor Assets (Fonts & Design System for Gutenberg)
@@ -1202,53 +1203,15 @@ add_action( 'wp_ajax_nopriv_ikan_submit_burnout_lead', 'ikan_handle_ajax_burnout
 
 // ── Partner Onboarding Application Submission Handler ──────────────
 function ikan_handle_ajax_partner_application() {
-  $name = sanitize_text_field( $_POST['full_name'] ?? '' );
-  $email = sanitize_email( $_POST['email'] ?? '' );
-  $phone = sanitize_text_field( $_POST['phone'] ?? '' );
-  $title = sanitize_text_field( $_POST['professional_title'] ?? '' );
-  $city = sanitize_text_field( $_POST['city'] ?? '' );
-  $license = sanitize_text_field( $_POST['license_number'] ?? '' );
-  $expertise = sanitize_textarea_field( $_POST['expertise'] ?? '' );
-
-  if ( empty( $email ) || ! is_email( $email ) ) {
-    wp_send_json_error( [ 'message' => 'Please enter a valid email address.' ] );
+  if ( ! Ikan_Partner_CRM::within_rate_limit() ) {
+    wp_send_json_error( [ 'message' => 'Too many applications from this connection. Please try again later.' ] );
     return;
   }
-
-  $payload = [
-    'full_name'             => $name,
-    'email'                 => $email,
-    'phone'                 => $phone,
-    'professional_title'    => $title,
-    'city'                  => $city,
-    'license_registration'  => $license,
-    'specialisations'       => $expertise,
-  ];
-
-  if ( function_exists( 'wpFluent' ) ) {
-    try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 4,
-        'response'   => json_encode( $payload ),
-        'source_url' => home_url( '/join/partner/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
-    } catch ( Throwable $e ) {}
+  $res = Ikan_Partner_CRM::save( wp_unslash( $_POST ), home_url( '/join/partner/' ) );
+  if ( is_wp_error( $res ) ) {
+    wp_send_json_error( [ 'message' => $res->get_error_message() ] );
+    return;
   }
-
-  ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'name'       => $name,
-    'list_slug'  => 'partner-applicants',
-    'list_title' => 'Partner & Therapist Applicants',
-    'tag_slug'   => 'therapist-partner',
-    'tag_title'  => 'Therapist Partner',
-    'note_title' => 'Partner Application: ' . ( $title ?: 'Therapist' ),
-    'note_desc'  => sprintf( "Phone: %s\nTitle: %s\nCity: %s\nLicense: %s\nExpertise: %s", $phone, $title, $city, $license, $expertise ),
-  ] );
-
   wp_send_json_success( [
     'message' => 'Thank you for applying to partner with iKAN. Our clinical team will verify your details and reply within 3–5 business days.',
   ] );
@@ -1816,59 +1779,21 @@ add_action( 'rest_api_init', function() {
       if ( empty( $data ) ) {
         $data = $request->get_params();
       }
-
-      $name = sanitize_text_field( $data['full_name'] ?? $data['name'] ?? '' );
-      $email = sanitize_email( $data['email'] ?? '' );
-      $phone = sanitize_text_field( $data['phone'] ?? '' );
-      $title = sanitize_text_field( $data['category'] ?? $data['professional_title'] ?? 'Therapist Partner' );
-      $city = sanitize_text_field( $data['location'] ?? $data['city'] ?? '' );
-      $license = sanitize_text_field( $data['registration_number'] ?? $data['license_number'] ?? '' );
-      $pincode = sanitize_text_field( $data['pincode'] ?? '' );
-      $exp = sanitize_text_field( $data['years_experience'] ?? '' );
-      $fee = sanitize_text_field( $data['session_fee'] ?? '' );
-
-      $modalities = isset( $data['languages'] ) && is_array( $data['languages'] )
-        ? implode( ', ', $data['languages'] )
-        : ( is_array( $data['modalities'] ?? null ) ? implode( ', ', $data['modalities'] ) : sanitize_textarea_field( $data['expertise'] ?? '' ) );
-
-      if ( empty( $email ) || ! is_email( $email ) ) {
-        return new WP_Error( 'invalid_email', 'Please provide a valid email address.', [ 'status' => 400 ] );
+      if ( ! is_array( $data ) || strlen( (string) wp_json_encode( $data ) ) > 200000 ) {
+        return new WP_Error( 'invalid_body', 'Expected an application.', [ 'status' => 400 ] );
       }
-
-      if ( function_exists( 'wpFluent' ) ) {
-        try {
-          wpFluent()->table( 'fluentform_submissions' )->insert([
-            'form_id'    => 4,
-            'response'   => json_encode( $data ),
-            'source_url' => home_url( '/join/partner/' ),
-            'status'     => 'unread',
-            'created_at' => current_time( 'mysql' ),
-            'updated_at' => current_time( 'mysql' ),
-          ]);
-        } catch ( Throwable $e ) {}
+      $res = Ikan_Partner_CRM::save( $data, home_url( '/join/partner/' ) );
+      if ( is_wp_error( $res ) ) {
+        return $res;
       }
-
-      ikan_record_lead_in_fluentcrm([
-        'email'      => $email,
-        'name'       => $name,
-        'phone'      => $phone,
-        'city'       => $city,
-        'postal_code'=> $pincode,
-        'list_slug'  => 'partner-applicants',
-        'list_title' => 'Partner & Therapist Applicants',
-        'tag_slug'   => 'therapist-partner',
-        'tag_title'  => 'Therapist Partner',
-        'note_title' => 'Partner Application: ' . ( $title ?: 'Therapist' ),
-        'note_desc'  => sprintf( "Phone: %s\nTitle: %s\nCity: %s\nPIN: %s\nExperience: %s years\nFee: %s\nLicense/Reg: %s\nExpertise: %s", $phone, $title, $city, $pincode, $exp, $fee, $license, $modalities ),
-      ]);
-
-      return rest_ensure_response([
-        'success' => true,
-        'message' => 'Partner application recorded in FluentCRM and Fluent Forms.',
-        'email'   => $email,
-      ]);
+      return rest_ensure_response( [ 'success' => true, 'message' => 'Partner application recorded.' ] );
     },
-    'permission_callback' => '__return_true',
+    // Public form; limited to 5 applications an hour per IP.
+    'permission_callback' => function() {
+      return Ikan_Partner_CRM::within_rate_limit()
+        ? true
+        : new WP_Error( 'rate_limited', 'Too many applications from this connection. Please try again later.', [ 'status' => 429 ] );
+    },
   ] );
 
   // 6. Dynamic Headless Page Content API for ikan2 (About, FAQ, Contact, etc.)

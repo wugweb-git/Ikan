@@ -4,6 +4,29 @@ All notable changes to the iKAN Health platform are documented in this file.
 
 ---
 
+## [2026-12-11] — Partner applications saved properly in FluentCRM
+
+### Fixed
+- **Partner applications reached FluentCRM half-empty.** The form sent `form.firstName`/`form.lastName`, which do not
+  exist, so every applicant was saved as "undefined undefined"; experience and fee were sent under the wrong names and
+  arrived empty; the "Partner & Therapist Applicants" list was never created (the lists API call failed silently), so
+  partners could not be told apart from app users; and everything else was a free-text note.
+
+### Changed
+- `includes/class-ikan-partner-crm.php` (new) saves each application, from the React form at `/join/partner/` (which now
+  sends the whole application and its Supabase `application_id`) and from the older PHP form:
+  - Fluent Forms, form 4: the whole application as JSON;
+  - FluentCRM: the contact (prefix, first and last name, phone, city, state, PIN, country), list **Partner Applicants**,
+    tags `partner:applied` and `partner:<category>`, custom fields in the new group **Partner Application** (status,
+    application id, applied on, title, category, qualification, registration body and number, years in practice,
+    languages, expertise, approaches, session modes, fee, location), and a note with the full application.
+- Partner Status (`applied`, `in-review`, `approved`, `rejected`, `active`) is set to `applied` on submission and is
+  never moved back by a resubmission.
+- `POST /wp-json/ikan/v1/partner-application` is limited to 5 applications an hour per IP and 200 KB.
+- `Ikan_FluentCRM_Fields` schema 1.1.0 adds the Partner Application fields.
+
+---
+
 ## [2026-12-11] — /ingest only accepts each person's own data
 
 ### Security

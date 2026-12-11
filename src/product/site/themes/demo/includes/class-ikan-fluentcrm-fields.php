@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.0.0';
+	const SCHEMA_VERSION = '1.1.0'; // 1.1.0: Partner Application fields
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -100,6 +100,23 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'utm_medium', 'label' => 'UTM Medium', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
 			array( 'slug' => 'utm_campaign', 'label' => 'UTM Campaign', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
 			array( 'slug' => 'referrer_url', 'label' => 'Referrer URL', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+
+			// 10. Partner Application (therapists applying at /join/partner; see class-ikan-partner-crm.php)
+			array( 'slug' => 'partner_status', 'label' => 'Partner Status', 'type' => 'select-one', 'options' => array( 'applied', 'in-review', 'approved', 'rejected', 'active' ), 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_application_id', 'label' => 'Partner Application ID', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_applied_at', 'label' => 'Partner Applied On', 'type' => 'date', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_title', 'label' => 'Professional Title', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_category', 'label' => 'Partner Category', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_qualification', 'label' => 'Highest Qualification', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_registration', 'label' => 'Registration Body', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_registration_number', 'label' => 'Registration Number', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_years_experience', 'label' => 'Years in Practice', 'type' => 'number', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_languages', 'label' => 'Languages', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_expertise', 'label' => 'Expertise', 'type' => 'textarea', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_approaches', 'label' => 'Therapeutic Approaches', 'type' => 'textarea', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_session_modes', 'label' => 'Session Modes', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_fee_individual', 'label' => 'Fee per Session (INR)', 'type' => 'number', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_location', 'label' => 'Practice Location', 'type' => 'text', 'group' => 'Partner Application' ),
 		);
 	}
 
