@@ -6,6 +6,10 @@
  */
 
 get_header();
+if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render_replaced_blocks() ) {
+  get_footer();
+  return;
+}
 
 // Load consultants from catalog JSON
 $consultants_file = get_template_directory() . '/assets/data/consultants.json';
@@ -256,4 +260,8 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<?php get_footer(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
+  ikan_maybe_render_appended_blocks();
+}
+get_footer(); ?>

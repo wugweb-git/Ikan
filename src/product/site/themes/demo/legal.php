@@ -14,7 +14,9 @@ get_header();
 $query_slug = get_query_var( 'ikan_legal_slug' ) ?: get_query_var( 'legal_slug' );
 if ( ! $query_slug ) {
   $post_name = get_post_field( 'post_name', get_the_ID() );
-  if ( strpos( $post_name, 'privacy' ) !== false ) {
+  if ( strpos( $post_name, 'workplace' ) !== false ) {
+    $query_slug = 'workplace-privacy';
+  } elseif ( strpos( $post_name, 'privacy' ) !== false ) {
     $query_slug = 'privacy-policy';
   } elseif ( strpos( $post_name, 'cancel' ) !== false ) {
     $query_slug = 'cancellation-policy';
@@ -64,6 +66,11 @@ $all_legal_pages = $policies + [
     'title'    => 'Delete your iKAN user data & content',
     'subtitle' => 'How to delete specific user data in iKAN (published by Wugweb, com.ikan.wugweb) without deleting your account.',
     'url'      => home_url( '/delete-data/' ),
+  ],
+  'workplace-privacy' => [
+    'title'    => 'Workplace Privacy',
+    'subtitle' => 'Your privacy at work — confidentiality, data isolation, and workplace mental health protections.',
+    'url'      => home_url( '/workplace-privacy/' ),
   ],
 ];
 
@@ -118,8 +125,12 @@ if ( empty( $content ) ) {
   }
 }
 
-// Strip hardcoded Tailwind classes that fight .prose-ikan
-$clean_html = preg_replace( '/\sclass="[^"]*"/', '', $content );
+// Render Gutenberg blocks cleanly when present; otherwise strip legacy Tailwind classes for .prose-ikan
+if ( has_blocks( $content ) ) {
+  $clean_html = apply_filters( 'the_content', $content );
+} else {
+  $clean_html = preg_replace( '/\sclass="[^"]*"/', '', $content );
+}
 ?>
 
 <div class="ikan2-theme info-page site-page-below-nav">

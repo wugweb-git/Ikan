@@ -6,6 +6,10 @@
  */
 
 get_header();
+if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render_replaced_blocks() ) {
+  get_footer();
+  return;
+}
 
 // Load assessments from catalog JSON
 $assessments_file = get_template_directory() . '/assets/data/assessments.json';
@@ -192,4 +196,8 @@ if ( file_exists( $assessments_file ) ) {
 
 </main>
 
-<?php get_footer(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
+  ikan_maybe_render_appended_blocks();
+}
+get_footer(); ?>

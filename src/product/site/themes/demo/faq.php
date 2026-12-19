@@ -8,6 +8,10 @@
  */
 
 get_header();
+if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render_replaced_blocks() ) {
+  get_footer();
+  return;
+}
 
 // Everything below comes from the page's "Page content (shared with the app)" box, which
 // app.ikanhealth.in/faq reads too (falls back to assets/pages.json).
@@ -174,4 +178,8 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<?php get_footer(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
+  ikan_maybe_render_appended_blocks();
+}
+get_footer(); ?>
