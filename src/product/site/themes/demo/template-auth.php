@@ -12,7 +12,7 @@ get_header(); ?>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       
       <!-- Left Column: Trust Pillars & Brand Messaging -->
-      <div class="lg:col-span-5 space-y-6">
+      <div class="order-2 lg:order-1 lg:col-span-5 space-y-6">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold uppercase tracking-wider border border-emerald-100">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           Mental Wellbeing Platform
@@ -61,7 +61,7 @@ get_header(); ?>
       </div>
 
       <!-- Right Column: Auth Card (Sign In / Sign Up & Onboard) -->
-      <div class="lg:col-span-7">
+      <div class="order-1 lg:order-2 lg:col-span-7">
         <div class="bg-white rounded-3xl border border-gray-200/80 shadow-xl shadow-gray-200/40 p-6 sm:p-10 relative overflow-hidden">
           
           <!-- Tab Navigation -->
