@@ -3,7 +3,7 @@
  * iKAN Footer Block — render.php
  *
  * Server-side render for the ikan/footer block.
- * Emits the authentic 5-column responsive footer matching iKAN 2 tokens.
+ * Matches the exact 4-column .site-footer__grid, crisis banner, and legal bar.
  *
  * @package iKAN_Health
  */
@@ -13,9 +13,8 @@ $year = ! empty( $attributes['year'] ) ? $attributes['year'] : gmdate( 'Y' );
 <footer class="ikan2-theme site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__grid">
-      <!-- Col 1: Brand & Social -->
       <div class="site-footer__brand">
-        <div class="relative site-footer__logo" style="height: 40px; width: auto; color: var(--background);">
+        <div class="relative site-footer__logo" data-name="LogoFull" style="height: 40px; width: auto; color: var(--background);">
           <svg class="block h-full w-auto" fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 50" role="img" aria-label="iKAN" style="color: currentcolor;">
             <g id="Logo">
               <g id="Vector">
@@ -30,71 +29,85 @@ $year = ! empty( $attributes['year'] ) ? $attributes['year'] : gmdate( 'Y' );
         </div>
         <p class="site-footer__blurb">iKAN is your trusted partner in mental health and wellness. We provide evidence-based tools, professional assessments, and expert support to help you on your journey to better mental health.</p>
         <ul class="site-footer__social" aria-label="Follow iKAN">
-          <li><a href="https://x.com/ikanhealth_in" target="_blank" rel="noopener noreferrer" aria-label="X"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zl-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
-          <li><a href="https://instagram.com/ikanhealth_in" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li>
-          <li><a href="https://linkedin.com/company/ikanhealth" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a></li>
-          <li><a href="https://facebook.com/ikanhealth" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
-          <li><a href="https://youtube.com/@ikanhealth" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="var(--background)"/></svg></a></li>
+          <li><a href="https://x.com/ikanhealth_in" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zl-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a></li>
+          <li><a href="https://www.instagram.com/ikanhealth_in/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a></li>
+          <li><a href="https://www.facebook.com/ikanhealth_in" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/ikan-mental-health/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a></li>
+          <li><a href="https://ikanhealth.beehiiv.com/" target="_blank" rel="noopener noreferrer" aria-label="Newsletter on beehiiv"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-newspaper"><path d="M15 18h-5"></path><path d="M18 14h-8"></path><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"></path><rect width="8" height="4" x="10" y="6" rx="1"></rect></svg></a></li>
         </ul>
       </div>
 
-      <!-- Col 2: Company -->
-      <div>
-        <p class="site-footer__heading">Company</p>
-        <ul class="site-footer__links">
-          <li><a href="<?php echo esc_url( home_url( '/about' ) ); ?>">About Us</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>">Contact Us</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/join/partner' ) ); ?>">Join as Partner</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/org' ) ); ?>">For Organisations</a></li>
-        </ul>
-      </div>
-
-      <!-- Col 3: Services -->
-      <div>
-        <p class="site-footer__heading">Services</p>
-        <ul class="site-footer__links">
-          <li><a href="<?php echo esc_url( home_url( '/services' ) ); ?>">All Services</a></li>
+      <nav class="site-footer__col" aria-label="Quick Links">
+        <h2 class="site-footer__label">Quick Links</h2>
+        <ul>
+          <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/about-us' ) ); ?>">About Us</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/services' ) ); ?>">Services</a></li>
           <li><a href="<?php echo esc_url( home_url( '/assessments' ) ); ?>">Assessments</a></li>
           <li><a href="<?php echo esc_url( home_url( '/equip-programs' ) ); ?>">Equip Programs</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>">Burnout Calculator</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/resources' ) ); ?>">Resources</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/org' ) ); ?>">For Organisations</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/join/partner' ) ); ?>">Join as Partner</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>">Burnout cost calculator</a></li>
         </ul>
-      </div>
+      </nav>
 
-      <!-- Col 4: Resources -->
-      <div>
-        <p class="site-footer__heading">Resources</p>
-        <ul class="site-footer__links">
-          <li><a href="<?php echo esc_url( home_url( '/resources' ) ); ?>">Resource Library</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/faq' ) ); ?>">FAQs</a></li>
-          <li><a href="tel:9152987821">Crisis Helpline</a></li>
+      <nav class="site-footer__col" aria-label="Support">
+        <h2 class="site-footer__label">Support</h2>
+        <ul>
+          <li><a href="<?php echo esc_url( home_url( '/faq' ) ); ?>">FAQ</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>">Contact Us</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>">Let's Talk</a></li>
         </ul>
-      </div>
+      </nav>
 
-      <!-- Col 5: Legal -->
-      <div>
-        <p class="site-footer__heading">Legal</p>
-        <ul class="site-footer__links">
-          <li><a href="<?php echo esc_url( home_url( '/terms-of-use' ) ); ?>">Terms of Use</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/privacy-policy' ) ); ?>">Privacy Policy</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/cancellation-policy' ) ); ?>">Cancellation Policy</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/return-policy' ) ); ?>">Return Policy</a></li>
+      <div class="site-footer__col">
+        <h2 class="site-footer__label">Contact us</h2>
+        <ul>
+          <li><a href="mailto:support@ikanhealth.in"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>support@ikanhealth.in</a></li>
+          <li><a href="tel:+918527545503"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>+91 85275 45503</a></li>
+          <li><a href="https://wa.me/919899843330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>+91 98998 43330</a></li>
         </ul>
       </div>
     </div>
 
-    <!-- Crisis Disclaimer -->
-    <div class="site-footer__crisis">
-      <p class="site-footer__crisis-title">If you are in immediate danger or need urgent help:</p>
-      <p class="site-footer__crisis-body">Please call your local emergency services (112 in India) or reach out to the iCALL helpline at <a href="tel:9152987821">9152987821</a>. iKAN is not designed for psychiatric emergency situations.</p>
-    </div>
+    <aside class="site-footer__crisis" aria-labelledby="footer-crisis">
+      <div>
+        <h2 class="site-footer__label" id="footer-crisis">In an emergency</h2>
+        <p>iKAN does not provide emergency support. If you or someone you know needs immediate help, please reach one of these lines.</p>
+      </div>
+      <ul>
+        <li><a href="tel:18005990019"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span><strong>1800-599-0019</strong><small>National Helpline</small></span></a></li>
+        <li><a href="tel:9152987821"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span><strong>9152987821</strong><small>iCALL Suicide Prevention</small></span></a></li>
+      </ul>
+    </aside>
 
-    <!-- Bottom Bar -->
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">© <?php echo esc_html( $year ); ?> iKAN Health Technologies Pvt. Ltd. All rights reserved.</p>
-      <div class="site-footer__legal-links">
-        <a href="<?php echo esc_url( home_url( '/privacy-policy' ) ); ?>">Privacy</a>
-        <a href="<?php echo esc_url( home_url( '/terms-of-use' ) ); ?>">Terms</a>
-        <a href="<?php echo esc_url( home_url( '/cancellation-policy' ) ); ?>">Cancellation</a>
+      <nav class="site-footer__legal" aria-label="Legal">
+        <a href="<?php echo esc_url( home_url( '/privacy-policy' ) ); ?>">Privacy Policy</a>
+        <a href="<?php echo esc_url( home_url( '/terms-of-use' ) ); ?>">Terms of Service</a>
+        <a href="<?php echo esc_url( home_url( '/return-policy' ) ); ?>">Return Policy</a>
+        <a href="<?php echo esc_url( home_url( '/cancellation-policy' ) ); ?>">Cancellation Policy</a>
+      </nav>
+      <div class="site-footer__meta">
+        <span>© <?php echo esc_html( $year ); ?> iKAN. All rights reserved.</span>
+        <a class="site-footer__by" href="https://wugweb.com/" target="_blank" rel="noopener noreferrer">
+          Designed by
+          <div class="relative shrink-0 size-[24px]" data-name="Wugweb Logo">
+            <svg aria-hidden="true" class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+              <g id="Wugweb Logo">
+                <rect fill="#101010" height="24" rx="6" width="24"></rect>
+                <g id="Vector">
+                  <path d="M10.8175 11.8474C10.8965 12.0098 10.9756 12.1721 11.054 12.3347C11.3003 12.8459 11.5464 13.3572 11.7926 13.8685C11.8864 14.0632 11.9804 14.2578 12.0742 14.4526C12.0778 14.4601 12.0797 14.4687 12.0823 14.4765C11.9566 14.7363 11.8309 14.996 11.7054 15.256C11.6003 15.4735 11.5048 15.6961 11.3885 15.9075C11.1966 16.2561 10.893 16.4487 10.4972 16.4911C10.0349 16.5405 9.59697 16.3138 9.37662 15.9056C9.27749 15.7218 9.19377 15.5297 9.1032 15.3415C8.88422 14.8868 8.66524 14.4321 8.44609 13.9774C8.2153 13.4984 7.98451 13.0194 7.75371 12.5403C7.4933 11.9998 7.23289 11.4592 6.97265 10.9187C6.74323 10.4423 6.51278 9.96622 6.28473 9.48896C6.207 9.32617 6.1166 9.16885 6.05873 8.99733C5.83992 8.34685 6.25493 7.64626 6.9319 7.52143C7.45153 7.42567 7.9542 7.6873 8.17969 8.16388C8.40723 8.64456 8.64076 9.12216 8.87155 9.60131C9.13487 10.1482 9.39802 10.6954 9.66135 11.2422C9.89882 11.7354 10.1366 12.2284 10.3743 12.7214C10.3765 12.7262 10.3799 12.7304 10.3864 12.741C10.5316 12.4401 10.6746 12.1437 10.8175 11.8474Z" fill="white"></path>
+                  <path d="M13.8 7.50074C14.4474 7.50091 14.9485 8.00861 14.9482 8.66405C14.9478 9.28786 14.4296 9.80086 13.7999 9.80052C13.1621 9.80018 12.6495 9.2829 12.6495 8.64285C12.6495 8.05923 13.1041 7.49561 13.8 7.50074Z" fill="white"></path>
+                  <path d="M10.8175 11.8474C10.7434 11.692 10.67 11.5363 10.5953 11.3811C10.3282 10.8257 10.0606 10.2704 9.79335 9.71519C9.69268 9.50623 9.58499 9.30018 9.49339 9.08728C9.20096 8.40721 9.62368 7.64062 10.3548 7.51596C10.8436 7.43268 11.3399 7.68114 11.5582 8.12643C11.8138 8.64798 12.0636 9.17227 12.3158 9.69536C12.5637 10.2096 12.8115 10.7238 13.0592 11.238C13.2871 11.7111 13.5148 12.1844 13.7425 12.6578C13.7547 12.6831 13.7675 12.7079 13.7841 12.741C13.7973 12.7147 13.8069 12.6966 13.8158 12.6779C13.9932 12.3115 14.1645 11.9421 14.3494 11.5794C14.5629 11.1612 15.0343 10.9259 15.5 10.9907C16.1117 11.0758 16.5411 11.6126 16.487 12.2262C16.4743 12.3695 16.4324 12.5047 16.3697 12.6343C16.0888 13.2147 15.8085 13.7954 15.5281 14.376C15.2947 14.8592 15.0593 15.3415 14.8287 15.8259C14.6607 16.1787 14.3873 16.3952 14.0067 16.4759C13.509 16.5814 12.9864 16.3334 12.7616 15.8789C12.5502 15.4516 12.3476 15.0198 12.1408 14.5902C12.1223 14.5519 12.1018 14.5143 12.0823 14.4765C12.0797 14.4687 12.0778 14.4601 12.0742 14.4526C11.9804 14.2578 11.8864 14.0632 11.7926 13.8685C11.5464 13.3572 11.3003 12.8459 11.054 12.3347C10.9756 12.1721 10.8965 12.0098 10.8175 11.8474Z" fill="#FFBE1A"></path>
+                  <path d="M18 8.64695C18 9.28598 17.4896 9.79984 16.8543 9.80069C16.2153 9.80155 15.7029 9.28581 15.701 8.64405C15.6994 8.09069 16.1234 7.50074 16.8628 7.50057C17.493 7.50057 18 8.01237 18 8.64695Z" fill="#FFBE1A"></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span>Wugweb</span>
+        </a>
       </div>
     </div>
   </div>

@@ -51,44 +51,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  // iKAN 2 Mobile Bottom Dock Nav More Drawer
-  var dockMoreBtn = document.getElementById("ikan-dock-more-btn");
-  var dockDrawer = document.getElementById("ikan-dock-more-drawer");
-  var dockCloseBtn = document.getElementById("ikan-dock-more-close");
-  if (dockMoreBtn && dockDrawer) {
-    function openDockDrawer() {
-      dockDrawer.style.display = "block";
-      dockDrawer.setAttribute("aria-hidden", "false");
-      dockMoreBtn.setAttribute("aria-expanded", "true");
-      document.body.style.overflow = "hidden";
-    }
-    function closeDockDrawer() {
-      dockDrawer.style.display = "none";
-      dockDrawer.setAttribute("aria-hidden", "true");
-      dockMoreBtn.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    }
-    dockMoreBtn.addEventListener("click", function(e) {
-      e.stopPropagation();
-      if (dockDrawer.style.display === "none" || !dockDrawer.style.display) {
-        openDockDrawer();
-      } else {
-        closeDockDrawer();
-      }
-    });
-    if (dockCloseBtn) {
-      dockCloseBtn.addEventListener("click", closeDockDrawer);
-    }
-    dockDrawer.addEventListener("click", function(e) {
-      if (e.target === dockDrawer) closeDockDrawer();
-    });
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape" && dockDrawer.style.display === "block") {
-        closeDockDrawer();
-      }
-    });
-  }
-
   // Accordion triggers (FAQs etc)
   document.querySelectorAll("[data-radix-collection-item], button[data-state]").forEach(function(btn) {
     btn.addEventListener("click", function() {

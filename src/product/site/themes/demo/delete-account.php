@@ -30,7 +30,7 @@ get_header(); ?>
       if ( ! empty( $wp_page_content ) ) :
       ?>
         <div class="prose-ikan info-prose mt-6">
-          <?php echo apply_filters( 'the_content', $wp_page_content ); ?>
+          <?php echo wp_kses_post( apply_filters( 'the_content', $wp_page_content ) ); ?>
         </div>
       <?php else : ?>
       <p class="info-subtitle text-base sm:text-lg leading-relaxed text-gray-600 mb-8">
