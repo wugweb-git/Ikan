@@ -9,6 +9,10 @@
  * @package iKAN_Health
  */
 
+if ( ! is_user_logged_in() ) {
+	return;
+}
+
 $path       = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 $is_home    = is_front_page() || empty( $path );
 $is_program = is_page( 'equip-programs' ) || str_starts_with( $path, 'equip' ) || str_starts_with( $path, 'program' );
