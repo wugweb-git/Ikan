@@ -327,8 +327,6 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<script type="module" crossorigin src="<?php echo esc_url( get_vite_entry_script() ); ?>"></script>
-
 <?php
 if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
   ikan_maybe_render_appended_blocks();
