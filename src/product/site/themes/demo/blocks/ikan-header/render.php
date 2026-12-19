@@ -88,17 +88,27 @@ if ( isset( $menu_locations['primary'] ) ) {
       </div>
     </div>
     <div class="mnav__menu" style="display: none;">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="mnav__link <?php echo is_front_page() ? 'active' : ''; ?>">Home</a>
-      <a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="mnav__link <?php echo ( is_page( 'about' ) || is_page( 'about-us' ) ) ? 'active' : ''; ?>">About Us</a>
-      <a href="<?php echo esc_url( home_url( '/services' ) ); ?>" class="mnav__link <?php echo is_page( 'services' ) ? 'active' : ''; ?>">Services</a>
-      <a href="<?php echo esc_url( home_url( '/assessments' ) ); ?>" class="mnav__link <?php echo ( is_page( 'assessments' ) || is_page( 'assessment' ) ) ? 'active' : ''; ?>">Assessments</a>
-      <a href="<?php echo esc_url( home_url( '/equip-programs' ) ); ?>" class="mnav__link <?php echo ( is_page( 'equip-programs' ) || is_page( 'equip' ) || is_page( 'program' ) ) ? 'active' : ''; ?>">Equip Programs</a>
-      <a href="<?php echo esc_url( home_url( '/resources' ) ); ?>" class="mnav__link <?php echo ( is_page( 'resources' ) || is_page( 'resource' ) || is_home() ) ? 'active' : ''; ?>">Resources</a>
-      <a href="<?php echo esc_url( home_url( '/org' ) ); ?>" class="mnav__link <?php echo is_page( 'org' ) ? 'active' : ''; ?>">For Organisations</a>
-      <a href="<?php echo esc_url( home_url( '/join/partner' ) ); ?>" class="mnav__link <?php echo ( is_page( 'partner' ) || is_page( 'professional-application' ) || is_page( 'join/partner' ) ) ? 'active' : ''; ?>">Join as Partner</a>
-      <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="mnav__link <?php echo is_page( 'burnout-cost-calculator' ) ? 'active' : ''; ?>">Burnout Calculator</a>
-      <a href="<?php echo esc_url( home_url( '/faq' ) ); ?>" class="mnav__link <?php echo is_page( 'faq' ) ? 'active' : ''; ?>">FAQ</a>
-      <a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>" class="mnav__link <?php echo ( is_page( 'contact' ) || is_page( 'contact-us' ) ) ? 'active' : ''; ?>">Contact Us</a>
+      <?php if ( ! empty( $primary_items ) ) : ?>
+        <?php foreach ( $primary_items as $item ) :
+          $active = ( rtrim( $item->url, '/' ) === rtrim( $current_url, '/' ) ) || ( is_front_page() && rtrim( $item->url, '/' ) === rtrim( home_url(), '/' ) );
+        ?>
+          <a href="<?php echo esc_url( $item->url ); ?>" class="mnav__link <?php echo $active ? 'active' : ''; ?>">
+            <?php echo esc_html( $item->title ); ?>
+          </a>
+        <?php endforeach; ?>
+      <?php else : ?>
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="mnav__link <?php echo is_front_page() ? 'active' : ''; ?>">Home</a>
+        <a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="mnav__link <?php echo ( is_page( 'about' ) || is_page( 'about-us' ) ) ? 'active' : ''; ?>">About Us</a>
+        <a href="<?php echo esc_url( home_url( '/services' ) ); ?>" class="mnav__link <?php echo is_page( 'services' ) ? 'active' : ''; ?>">Services</a>
+        <a href="<?php echo esc_url( home_url( '/assessments' ) ); ?>" class="mnav__link <?php echo ( is_page( 'assessments' ) || is_page( 'assessment' ) ) ? 'active' : ''; ?>">Assessments</a>
+        <a href="<?php echo esc_url( home_url( '/equip-programs' ) ); ?>" class="mnav__link <?php echo ( is_page( 'equip-programs' ) || is_page( 'equip' ) || is_page( 'program' ) ) ? 'active' : ''; ?>">Equip Programs</a>
+        <a href="<?php echo esc_url( home_url( '/resources' ) ); ?>" class="mnav__link <?php echo ( is_page( 'resources' ) || is_page( 'resource' ) || is_home() ) ? 'active' : ''; ?>">Resources</a>
+        <a href="<?php echo esc_url( home_url( '/org' ) ); ?>" class="mnav__link <?php echo is_page( 'org' ) ? 'active' : ''; ?>">For Organisations</a>
+        <a href="<?php echo esc_url( home_url( '/join/partner' ) ); ?>" class="mnav__link <?php echo ( is_page( 'partner' ) || is_page( 'professional-application' ) || is_page( 'join/partner' ) ) ? 'active' : ''; ?>">Join as Partner</a>
+        <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="mnav__link <?php echo is_page( 'burnout-cost-calculator' ) ? 'active' : ''; ?>">Burnout Calculator</a>
+        <a href="<?php echo esc_url( home_url( '/faq' ) ); ?>" class="mnav__link <?php echo is_page( 'faq' ) ? 'active' : ''; ?>">FAQ</a>
+        <a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>" class="mnav__link <?php echo ( is_page( 'contact' ) || is_page( 'contact-us' ) ) ? 'active' : ''; ?>">Contact Us</a>
+      <?php endif; ?>
     </div>
   </nav>
 </div>

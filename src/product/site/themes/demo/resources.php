@@ -40,18 +40,24 @@ if ( $query->have_posts() ) {
       $unique_categories[] = $cat_name;
     }
 
+    $thumb_url = get_the_post_thumbnail_url( $p_id, 'medium_large' );
+    if ( ! $thumb_url ) {
+      $thumb_url = $meta['poster'] ?? get_post_meta( $p_id, 'poster', true ) ?: get_post_meta( $p_id, 'cover_url', true );
+    }
+
     $item = [
-      'id'       => $p_id,
-      'title'    => get_the_title(),
-      'permalink'=> get_permalink(),
-      'category' => $cat_name,
-      'date'     => get_the_date( 'c' ),
-      'date_str' => get_the_date( 'j M Y' ),
-      'minutes'  => $minutes,
-      'medium'   => $medium,
-      'art'      => $art,
-      'featured' => ! empty( $featured ) && '0' !== $featured,
-      'excerpt'  => get_the_excerpt(),
+      'id'        => $p_id,
+      'title'     => get_the_title(),
+      'permalink' => get_permalink(),
+      'category'  => $cat_name,
+      'date'      => get_the_date( 'c' ),
+      'date_str'  => get_the_date( 'j M Y' ),
+      'minutes'   => $minutes,
+      'medium'    => $medium,
+      'art'       => $art,
+      'thumb_url' => $thumb_url ?: '',
+      'featured'  => ! empty( $featured ) && '0' !== $featured,
+      'excerpt'   => get_the_excerpt(),
     ];
 
     $resources_list[] = $item;
@@ -133,7 +139,17 @@ sort( $unique_categories );
           >
             <a href="<?php echo esc_url( $r['permalink'] ); ?>" class="library-card">
               <span class="library-card__media">
-                <?php echo ikan_render_art_svg( $r['art'], 'w-full h-full object-cover' ); ?>
+                <?php if ( ! empty( $r['thumb_url'] ) ) : ?>
+                  <img
+                    src="<?php echo esc_url( $r['thumb_url'] ); ?>"
+                    alt="<?php echo esc_attr( $r['title'] ); ?>"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover"
+                  />
+                <?php else : ?>
+                  <?php echo ikan_render_art_svg( $r['art'], 'w-full h-full object-cover' ); ?>
+                <?php endif; ?>
                 <?php if ( ! empty( $r['category'] ) ) : ?>
                   <span class="library-card__tag"><?php echo esc_html( $r['category'] ); ?></span>
                 <?php endif; ?>

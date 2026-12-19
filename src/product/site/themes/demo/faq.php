@@ -3,19 +3,15 @@
  * Template Name: FAQ
  * Template Post Type: page
  * Description: Authentic iKAN Health FAQ page
- * 1:1 parity with src/product/site/pages/FAQ.tsx
  *
  * @package iKAN_Health
  */
 
 get_header();
 
-// Fetch FAQ categories and items
-$raw_json = file_exists( get_template_directory() . '/assets/pages.json' )
-  ? file_get_contents( get_template_directory() . '/assets/pages.json' )
-  : '';
-$pages_data = $raw_json ? json_decode( $raw_json, true ) : [];
-$faq_data = $pages_data['faq'] ?? [];
+// Everything below comes from the page's "Page content (shared with the app)" box, which
+// app.ikanhealth.in/faq reads too (falls back to assets/pages.json).
+$faq_data = Ikan_Content::page_data( 'faq' );
 
 $categories = $faq_data['categories'] ?? [];
 $hero_title = $faq_data['heroTitle'] ?? 'FAQs & Help Center';

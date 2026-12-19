@@ -29,8 +29,7 @@ class Ikan_SEO_Analytics {
 		add_action( 'wp_head', array( __CLASS__, 'render_seo_and_ai_head' ), 5 );
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_serve_llms_txt' ), 1 );
 
-		// Rank Math Sitemap Hook: inject app.ikanhealth.in (ikan2) sitemap into master sitemap_index.xml
-		add_filter( 'rank_math/sitemap/index', array( __CLASS__, 'filter_rank_math_sitemap_index' ), 20 );
+		// The app's sitemap is announced in robots.txt only: a sitemap index may list only same-host sitemaps.
 
 		// Google Site Kit & GTM dataLayer event tracking
 		add_action( 'wp_footer', array( __CLASS__, 'render_datalayer_events' ), 99 );

@@ -142,7 +142,11 @@ get_header();
               <li>
                 <a href="<?php echo esc_url( get_permalink() ); ?>" class="library-card group no-underline">
                   <span class="library-card__media">
-                    <?php echo ikan_render_art_svg( $rel_art, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300' ); ?>
+                    <?php if ( has_post_thumbnail( $rel_id ) ) : ?>
+                      <?php echo get_the_post_thumbnail( $rel_id, 'medium_large', [ 'class' => 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300', 'loading' => 'lazy' ] ); ?>
+                    <?php else : ?>
+                      <?php echo ikan_render_art_svg( $rel_art, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300' ); ?>
+                    <?php endif; ?>
                   </span>
                   <strong class="library-card__title group-hover:text-[var(--accent-strong,#10B981)] transition-colors">
                     <?php the_title(); ?>

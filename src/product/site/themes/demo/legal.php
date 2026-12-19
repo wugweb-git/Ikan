@@ -58,6 +58,10 @@ if ( have_posts() ) {
   while ( have_posts() ) {
     the_post();
     $content = get_the_content();
+    // The subtitle is the page's excerpt, which the app shows too.
+    if ( has_excerpt() ) {
+      $current_policy['subtitle'] = get_the_excerpt();
+    }
   }
 }
 

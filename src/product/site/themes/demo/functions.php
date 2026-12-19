@@ -13,6 +13,30 @@ function demo_theme_menus() {
 }
 add_action( 'init', 'demo_theme_menus' );
 
+// One <title> per page. Rank Math moves WordPress's title tag into its own head block, but a page built from a
+// block template (single.html, index.html: posts and category archives) gets a second, unconditional one from core
+// (_block_template_render_title_tag), which Rank Math does not remove. Those pages printed two <title> elements.
+add_action( 'wp_head', function () {
+  if ( defined( 'RANK_MATH_VERSION' ) ) {
+    remove_action( 'wp_head', '_block_template_render_title_tag', 1 );
+  }
+}, 0 );
+
+// twitter:image:alt beside Rank Math's twitter:image (it prints og:image:alt only): the featured image's alt text on a
+// single item, else the page title.
+add_action( 'rank_math/opengraph/twitter', function ( $twitter ) {
+  $alt = '';
+  if ( is_singular() && has_post_thumbnail() ) {
+    $alt = (string) get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true );
+  }
+  if ( '' === trim( $alt ) ) {
+    $alt = wp_strip_all_tags( wp_get_document_title() );
+  }
+  if ( '' !== trim( $alt ) && is_object( $twitter ) && method_exists( $twitter, 'tag' ) ) {
+    $twitter->tag( 'twitter:image:alt', $alt );
+  }
+}, 99 );
+
 // Add support for theme features
 function demo_theme_features() {
   add_theme_support( 'title-tag' );
@@ -61,6 +85,15 @@ require_once get_template_directory() . '/includes/class-ikan-fluentcrm-template
 
 // Load Rank Math SEO & Google Site Kit / GTM Event Mapping
 require_once get_template_directory() . '/includes/class-ikan-seo-analytics.php';
+
+// FAQPage structured data from each article's own FAQ section
+require_once get_template_directory() . '/includes/class-ikan-faq-schema.php';
+require_once get_template_directory() . '/includes/class-ikan-media-player.php';
+require_once get_template_directory() . '/includes/class-ikan-page-registry.php';
+require_once get_template_directory() . '/includes/class-ikan-content.php';
+require_once get_template_directory() . '/includes/class-ikan-account-deletion.php';
+require_once get_template_directory() . '/includes/class-ikan-partner-crm.php';
+require_once get_template_directory() . '/includes/class-ikan-media-schema.php';
 
 // Enqueue Block Editor Assets (Fonts & Design System for Gutenberg)
 add_action( 'enqueue_block_editor_assets', function() {
@@ -293,8 +326,14 @@ add_action( 'template_redirect', function() {
   if ( isset( $route_alias_templates[ $req_path ] ) ) {
     $tpl = locate_template( $route_alias_templates[ $req_path ] );
     if ( $tpl ) {
-      global $wp_query;
-      if ( $wp_query ) {
+      global $wp_query, $post;
+      $page_slug_hint = pathinfo( $route_alias_templates[ $req_path ], PATHINFO_FILENAME );
+      $matched_page = get_page_by_path( $req_path ) ?: get_page_by_path( $page_slug_hint );
+      if ( $matched_page instanceof WP_Post ) {
+        $wp_query = new WP_Query( [ 'page_id' => $matched_page->ID, 'post_type' => 'page' ] );
+        $post     = $matched_page;
+        setup_postdata( $post );
+      } elseif ( $wp_query ) {
         $wp_query->is_404 = false;
       }
       if ( in_array( $req_path, [ 'delete-account', 'account-deletion' ], true ) ) {
@@ -1170,53 +1209,15 @@ add_action( 'wp_ajax_nopriv_ikan_submit_burnout_lead', 'ikan_handle_ajax_burnout
 
 // ── Partner Onboarding Application Submission Handler ──────────────
 function ikan_handle_ajax_partner_application() {
-  $name = sanitize_text_field( $_POST['full_name'] ?? '' );
-  $email = sanitize_email( $_POST['email'] ?? '' );
-  $phone = sanitize_text_field( $_POST['phone'] ?? '' );
-  $title = sanitize_text_field( $_POST['professional_title'] ?? '' );
-  $city = sanitize_text_field( $_POST['city'] ?? '' );
-  $license = sanitize_text_field( $_POST['license_number'] ?? '' );
-  $expertise = sanitize_textarea_field( $_POST['expertise'] ?? '' );
-
-  if ( empty( $email ) || ! is_email( $email ) ) {
-    wp_send_json_error( [ 'message' => 'Please enter a valid email address.' ] );
+  if ( ! Ikan_Partner_CRM::within_rate_limit() ) {
+    wp_send_json_error( [ 'message' => 'Too many applications from this connection. Please try again later.' ] );
     return;
   }
-
-  $payload = [
-    'full_name'             => $name,
-    'email'                 => $email,
-    'phone'                 => $phone,
-    'professional_title'    => $title,
-    'city'                  => $city,
-    'license_registration'  => $license,
-    'specialisations'       => $expertise,
-  ];
-
-  if ( function_exists( 'wpFluent' ) ) {
-    try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 4,
-        'response'   => json_encode( $payload ),
-        'source_url' => home_url( '/join/partner/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
-    } catch ( Throwable $e ) {}
+  $res = Ikan_Partner_CRM::save( wp_unslash( $_POST ), home_url( '/join/partner/' ) );
+  if ( is_wp_error( $res ) ) {
+    wp_send_json_error( [ 'message' => $res->get_error_message() ] );
+    return;
   }
-
-  ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'name'       => $name,
-    'list_slug'  => 'partner-applicants',
-    'list_title' => 'Partner & Therapist Applicants',
-    'tag_slug'   => 'therapist-partner',
-    'tag_title'  => 'Therapist Partner',
-    'note_title' => 'Partner Application: ' . ( $title ?: 'Therapist' ),
-    'note_desc'  => sprintf( "Phone: %s\nTitle: %s\nCity: %s\nLicense: %s\nExpertise: %s", $phone, $title, $city, $license, $expertise ),
-  ] );
-
   wp_send_json_success( [
     'message' => 'Thank you for applying to partner with iKAN. Our clinical team will verify your details and reply within 3–5 business days.',
   ] );
@@ -1584,13 +1585,8 @@ add_action( 'template_redirect', function() {
 /**
  * Hook into Rank Math's sitemap index to add ikan2 app sitemap
  */
-add_filter( 'rank_math/sitemap/index', function( $xml ) {
-  $app_sitemap = "\n\t<sitemap>\n\t\t<loc>https://app.ikanhealth.in/sitemap.xml</loc>\n\t\t<lastmod>" . date( 'c' ) . "</lastmod>\n\t</sitemap>";
-  if ( strpos( $xml, '</sitemapindex>' ) !== false ) {
-    return str_replace( '</sitemapindex>', $app_sitemap . "\n</sitemapindex>", $xml );
-  }
-  return $xml;
-} );
+// The app's sitemap is announced in robots.txt only. A sitemap index may list only sitemaps on its own host, so
+// adding app.ikanhealth.in/sitemap.xml to this index made search engines reject that entry.
 
 /**
  * Clean Crawler & Robots Rules:
@@ -1602,6 +1598,7 @@ add_filter( 'robots_txt', function( $output, $public ) {
     $output .= "Disallow: /wp-admin/\n";
     $output .= "Disallow: /wp-login.php\n";
     $output .= "Disallow: /portal\n";
+    $output .= "Disallow: /storybook/\n";
     $output .= "Allow: /wp-admin/admin-ajax.php\n\n";
     $output .= "Sitemap: " . esc_url( home_url( '/sitemap_index.xml' ) ) . "\n";
     $output .= "# iKAN Health Member App Sitemap\n";
@@ -1788,59 +1785,21 @@ add_action( 'rest_api_init', function() {
       if ( empty( $data ) ) {
         $data = $request->get_params();
       }
-
-      $name = sanitize_text_field( $data['full_name'] ?? $data['name'] ?? '' );
-      $email = sanitize_email( $data['email'] ?? '' );
-      $phone = sanitize_text_field( $data['phone'] ?? '' );
-      $title = sanitize_text_field( $data['category'] ?? $data['professional_title'] ?? 'Therapist Partner' );
-      $city = sanitize_text_field( $data['location'] ?? $data['city'] ?? '' );
-      $license = sanitize_text_field( $data['registration_number'] ?? $data['license_number'] ?? '' );
-      $pincode = sanitize_text_field( $data['pincode'] ?? '' );
-      $exp = sanitize_text_field( $data['years_experience'] ?? '' );
-      $fee = sanitize_text_field( $data['session_fee'] ?? '' );
-
-      $modalities = isset( $data['languages'] ) && is_array( $data['languages'] )
-        ? implode( ', ', $data['languages'] )
-        : ( is_array( $data['modalities'] ?? null ) ? implode( ', ', $data['modalities'] ) : sanitize_textarea_field( $data['expertise'] ?? '' ) );
-
-      if ( empty( $email ) || ! is_email( $email ) ) {
-        return new WP_Error( 'invalid_email', 'Please provide a valid email address.', [ 'status' => 400 ] );
+      if ( ! is_array( $data ) || strlen( (string) wp_json_encode( $data ) ) > 200000 ) {
+        return new WP_Error( 'invalid_body', 'Expected an application.', [ 'status' => 400 ] );
       }
-
-      if ( function_exists( 'wpFluent' ) ) {
-        try {
-          wpFluent()->table( 'fluentform_submissions' )->insert([
-            'form_id'    => 4,
-            'response'   => json_encode( $data ),
-            'source_url' => home_url( '/join/partner/' ),
-            'status'     => 'unread',
-            'created_at' => current_time( 'mysql' ),
-            'updated_at' => current_time( 'mysql' ),
-          ]);
-        } catch ( Throwable $e ) {}
+      $res = Ikan_Partner_CRM::save( $data, home_url( '/join/partner/' ) );
+      if ( is_wp_error( $res ) ) {
+        return $res;
       }
-
-      ikan_record_lead_in_fluentcrm([
-        'email'      => $email,
-        'name'       => $name,
-        'phone'      => $phone,
-        'city'       => $city,
-        'postal_code'=> $pincode,
-        'list_slug'  => 'partner-applicants',
-        'list_title' => 'Partner & Therapist Applicants',
-        'tag_slug'   => 'therapist-partner',
-        'tag_title'  => 'Therapist Partner',
-        'note_title' => 'Partner Application: ' . ( $title ?: 'Therapist' ),
-        'note_desc'  => sprintf( "Phone: %s\nTitle: %s\nCity: %s\nPIN: %s\nExperience: %s years\nFee: %s\nLicense/Reg: %s\nExpertise: %s", $phone, $title, $city, $pincode, $exp, $fee, $license, $modalities ),
-      ]);
-
-      return rest_ensure_response([
-        'success' => true,
-        'message' => 'Partner application recorded in FluentCRM and Fluent Forms.',
-        'email'   => $email,
-      ]);
+      return rest_ensure_response( [ 'success' => true, 'message' => 'Partner application recorded.' ] );
     },
-    'permission_callback' => '__return_true',
+    // Public form; limited to 5 applications an hour per IP.
+    'permission_callback' => function() {
+      return Ikan_Partner_CRM::within_rate_limit()
+        ? true
+        : new WP_Error( 'rate_limited', 'Too many applications from this connection. Please try again later.', [ 'status' => 429 ] );
+    },
   ] );
 
   // 6. Dynamic Headless Page Content API for ikan2 (About, FAQ, Contact, etc.)
@@ -1848,6 +1807,11 @@ add_action( 'rest_api_init', function() {
     'methods'             => 'GET',
     'callback'            => function( WP_REST_Request $request ) {
       $slug = sanitize_title( $request->get_param( 'slug' ) );
+      // About, FAQ and Contact: the shared page data (see includes/class-ikan-content.php).
+      $shared = [ 'about' => 'about', 'about-us' => 'about', 'faq' => 'faq', 'contact' => 'contact', 'contact-us' => 'contact' ];
+      if ( isset( $shared[ $slug ] ) ) {
+        return rest_ensure_response( [ 'source' => 'wordpress', 'slug' => $slug, 'data' => Ikan_Content::page_data( $shared[ $slug ] ) ] );
+      }
       $meta_key_map = [
         'about'      => [ 'page-about-us', 'page-about' ],
         'about-us'   => [ 'page-about-us', 'page-about' ],

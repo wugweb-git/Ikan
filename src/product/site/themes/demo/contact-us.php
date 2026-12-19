@@ -3,11 +3,15 @@
  * Template Name: Contact Us
  * Template Post Type: page
  * Description: Authentic iKAN Health Contact page
- * 1:1 parity with src/product/site/pages/ContactUs.tsx & iKAN 2 Design Tokens
+ * Text comes from the page's "Page content (shared with the app)" box
+ * (Ikan_Content::page_data( 'contact' )), which app.ikanhealth.in/contact reads too.
  *
  * @package iKAN_Health
  */
 
+$c = Ikan_Content::page_data( 'contact' );
+$ikan_phone = '<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+$ikan_mail = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 get_header();
 ?>
 
@@ -15,8 +19,8 @@ get_header();
   <section class="info-band">
     <div class="info-band__inner">
       <p class="info-eyebrow">Contact</p>
-      <h1 class="info-title">We're Here to Help</h1>
-      <p class="info-subtitle">Your mental health journey matters to us. Reach out for support, questions, or just to connect.</p>
+      <h1 class="info-title"><?php echo esc_html( $c['heroTitle'] ?? '' ); ?></h1>
+      <p class="info-subtitle"><?php echo esc_html( $c['heroSubtitle'] ?? '' ); ?></p>
 
       <!-- Urgent Crisis Alert (First on page) -->
       <aside class="contact-crisis" aria-label="Urgent help">
@@ -25,13 +29,15 @@ get_header();
           <path d="M12 8v4"/><path d="M12 16h.01"/>
         </svg>
         <div>
-          <p class="contact-crisis__title">Need Immediate Help?</p>
-          <p class="contact-crisis__body">If you're having thoughts of self-harm or suicide, please reach out for immediate support.</p>
+          <p class="contact-crisis__title"><?php echo esc_html( $c['crisisCard']['title'] ?? '' ); ?></p>
+          <p class="contact-crisis__body"><?php echo esc_html( $c['crisisCard']['description'] ?? '' ); ?></p>
           <div class="contact-crisis__actions">
-            <a href="tel:9152987821" class="contact-crisis__button">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Call iCALL - 9152987821
-            </a>
+            <?php foreach ( (array) ( $c['crisisCard']['buttons'] ?? array() ) as $b ) : ?>
+              <a href="<?php echo esc_url( $b['action'] ?? '' ); ?>" class="contact-crisis__button">
+                <?php printf( $ikan_phone, 16 ); // phpcs:ignore ?>
+                <?php echo esc_html( $b['label'] ?? '' ); ?>
+              </a>
+            <?php endforeach; ?>
             <a href="<?php echo esc_url( home_url( '/faq' ) ); ?>" class="contact-crisis__button contact-crisis__button--secondary">
               More helplines
             </a>
@@ -41,24 +47,20 @@ get_header();
 
       <!-- Contact Methods Grid -->
       <div class="contact-methods">
-        <a href="mailto:support@ikanhealth.in" class="contact-method">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <p class="contact-method__title">Email Support</p>
-          <p class="contact-method__desc">Get help with your account and services</p>
-          <p class="contact-method__value">support@ikanhealth.in</p>
-        </a>
-        <a href="tel:9152987821" class="contact-method">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <p class="contact-method__title">Crisis Support</p>
-          <p class="contact-method__desc">iCALL Suicide Prevention Helpline</p>
-          <p class="contact-method__value">9152987821</p>
-        </a>
+        <?php foreach ( (array) ( $c['contactMethods'] ?? array() ) as $m ) : ?>
+          <a href="<?php echo esc_url( $m['action'] ?? '' ); ?>" class="contact-method">
+            <?php echo 'phone' === ( $m['icon'] ?? '' ) ? sprintf( $ikan_phone, 24 ) : $ikan_mail; // phpcs:ignore ?>
+            <p class="contact-method__title"><?php echo esc_html( $m['title'] ?? '' ); ?></p>
+            <p class="contact-method__desc"><?php echo esc_html( $m['description'] ?? '' ); ?></p>
+            <p class="contact-method__value"><?php echo esc_html( $m['value'] ?? '' ); ?></p>
+          </a>
+        <?php endforeach; ?>
       </div>
 
       <!-- Contact Form Section -->
       <section class="contact-form-section">
-        <h2 class="contact-form__title">Send us a Message</h2>
-        <p class="contact-form__subtitle">We typically respond within 24 hours during business days.</p>
+        <h2 class="contact-form__title"><?php echo esc_html( $c['formTitle'] ?? '' ); ?></h2>
+        <p class="contact-form__subtitle"><?php echo esc_html( $c['formSubtitle'] ?? '' ); ?></p>
 
         <form id="contact-form" class="contact-form" onsubmit="event.preventDefault(); document.getElementById('contact-form-success').style.display='block'; this.style.display='none';">
           <label class="contact-field">
@@ -126,14 +128,14 @@ get_header();
 
       <!-- FAQ Teaser Card -->
       <section class="contact-faq">
-        <p class="contact-faq__title">Looking for Quick Answers?</p>
-        <p class="contact-faq__body">Check our FAQ section for instant answers to common questions about our programs, therapists, and platform.</p>
+        <p class="contact-faq__title"><?php echo esc_html( $c['faqCard']['title'] ?? '' ); ?></p>
+        <p class="contact-faq__body"><?php echo esc_html( $c['faqCard']['description'] ?? '' ); ?></p>
         <a
           href="<?php echo esc_url( home_url( '/faq' ) ); ?>"
           class="info-button"
           style="text-decoration: none; display: inline-flex;"
         >
-          Visit FAQ Section
+          <?php echo esc_html( $c['faqCard']['buttonText'] ?? '' ); ?>
         </a>
       </section>
 

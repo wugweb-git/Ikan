@@ -17,8 +17,22 @@ get_header(); ?>
         Data Controls · iKAN by Wugweb
       </p>
       <h1 class="info-title font-display text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
-        Delete your iKAN user data &amp; content
+        <?php echo esc_html( have_posts() ? get_the_title() : 'Delete your iKAN user data & content' ); ?>
       </h1>
+      <?php
+      $wp_page_content = '';
+      if ( have_posts() ) {
+        while ( have_posts() ) {
+          the_post();
+          $wp_page_content = trim( get_the_content() );
+        }
+      }
+      if ( ! empty( $wp_page_content ) ) :
+      ?>
+        <div class="prose-ikan info-prose mt-6">
+          <?php echo apply_filters( 'the_content', $wp_page_content ); ?>
+        </div>
+      <?php else : ?>
       <p class="info-subtitle text-base sm:text-lg leading-relaxed text-gray-600 mb-8">
         You can request deletion of some or all of your personal data and user-generated content in <strong>iKAN</strong> (published by <strong>Wugweb</strong>, package <code>com.ikan.wugweb</code>) <strong>without deleting your account</strong>.
       </p>
@@ -80,7 +94,7 @@ get_header(); ?>
       </div>
 
       <!-- Related links -->
-      <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600">
+      <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 mt-8">
         <a href="<?php echo esc_url( home_url( '/delete-account/' ) ); ?>" class="text-emerald-700 underline font-medium">
           Delete your entire iKAN account instead →
         </a>
@@ -88,6 +102,7 @@ get_header(); ?>
           Privacy Policy
         </a>
       </div>
+      <?php endif; ?>
 
     </div>
   </section>

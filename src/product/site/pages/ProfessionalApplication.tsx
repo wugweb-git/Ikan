@@ -808,28 +808,17 @@ export function ProfessionalApplication({ onNavigate }: ProfessionalApplicationP
       const result = await res.json().catch(() => ({}));
       if (!res.ok || !result.success) throw new Error(result.error || 'Failed to submit application');
 
-      // Hook to WordPress FluentCRM for CRM pipeline tracking
+      // The same application to WordPress, where it is kept in Fluent Forms (form 4) and as a
+      // FluentCRM contact with the partner fields, list and tags (see the theme's
+      // includes/class-ikan-partner-crm.php). It never blocks the applicant.
       try {
         await fetch('/wp-json/ikan/v1/partner-application', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            full_name: `${form.firstName} ${form.lastName}`.trim(),
-            email: form.email,
-            phone: form.phone,
-            category: form.title,
-            location: `${form.city}, ${form.state}`,
-            pincode: form.pincode,
-            registration_number: form.registrationNumber,
-            years_experience: form.yearsExperience,
-            languages: form.languages,
-            session_fee: form.feePerSession,
-            source: 'website',
-          }),
+          body: JSON.stringify({ ...toPayload(form), application_id: result.applicationId ?? '', source: 'website' }),
         });
       } catch (crmErr) {
-        // Non-blocking: Supabase is primary source of truth
-        console.warn('FluentCRM partner application hook:', crmErr);
+        console.warn('Partner application to WordPress:', crmErr);
       }
 
       clearDraft();
