@@ -221,6 +221,10 @@ add_action( 'wp', function() {
     $req_path === 'professional-application' || str_starts_with( $req_path, 'professional-application/' )
   ) {
     status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Partner Application — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Partner Application — iKAN Health', 999 );
     $tpl = locate_template( 'professional-application.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -234,6 +238,10 @@ add_action( 'wp', function() {
     $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' )
   ) {
     status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Partner Account Portal — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Partner Account Portal — iKAN Health', 999 );
     $tpl = locate_template( 'partner-account.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -261,6 +269,10 @@ add_action( 'wp', function() {
     $req_path === 'org/join' || str_starts_with( $req_path, 'org/join/' )
   ) {
     status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Corporate Pilot & Demo — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Corporate Pilot & Demo — iKAN Health', 999 );
     $tpl = locate_template( 'corporate-join.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -274,6 +286,10 @@ add_action( 'wp', function() {
     $req_path === 'organisation' || str_starts_with( $req_path, 'organisation/' )
   ) {
     status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Organisation Portal — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Organisation Portal — iKAN Health', 999 );
     $tpl = locate_template( 'org.php' );
     if ( $tpl ) {
       load_template( $tpl );
