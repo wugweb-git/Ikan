@@ -196,9 +196,12 @@ add_action( 'wp', function() {
     $req_path === 'login' ||
     $req_path === 'signup' ||
     $req_path === 'register' ||
+    $req_path === 'onboarding' ||
+    $req_path === 'get-started' ||
     is_page( 'login' ) ||
     is_page( 'signup' ) ||
-    is_page( 'register' )
+    is_page( 'register' ) ||
+    is_page( 'onboarding' )
   ) {
     status_header( 200 );
     $tpl = locate_template( 'template-auth.php' );
@@ -211,6 +214,7 @@ add_action( 'wp', function() {
   // Intercept Partner paths (/partner, /partner/join, /partner/account)
   if (
     $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
+    $req_path === 'join/partner/basic-information' || str_starts_with( $req_path, 'join/partner/basic-information/' ) ||
     $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply/' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
