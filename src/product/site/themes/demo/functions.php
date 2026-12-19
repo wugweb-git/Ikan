@@ -283,11 +283,16 @@ add_action( 'template_redirect', function() {
     'equip'      => '/equip-programs/',
     'program'    => '/equip-programs/',
     'programs'   => '/equip-programs/',
-    'consult'    => '/consultation/',
-    'contact'    => '/lets-talk/',
-    'contact-us' => '/lets-talk/',
-    'calculator' => '/burnout-cost-calculator/',
-    'faqs'       => '/faq/',
+    'consult'               => '/consultation/',
+    'contact'               => '/lets-talk/',
+    'contact-us'            => '/lets-talk/',
+    'calculator'            => '/burnout-cost-calculator/',
+    'faqs'                  => '/faq/',
+    'partner-join'          => '/partner/join/',
+    'partner-account'       => '/partner/account/',
+    'corporate-join'        => '/corporate/join/',
+    'corporate-portal'      => '/corporate/portal/',
+    'therapist-partnership' => '/join/partner/',
   ];
   if ( isset( $canonical_aliases[ $req_path ] ) ) {
     wp_redirect( home_url( $canonical_aliases[ $req_path ] ), 301 );
@@ -350,7 +355,7 @@ add_action( 'template_redirect', function() {
       exit;
     }
   }
-} );
+}, 0 );
 
 // Prevent WordPress from canonical-redirecting alias paths away (e.g. /about/ to /about-us/, /org/ to another page)
 add_filter( 'redirect_canonical', function( $redirect_url, $requested_url ) {
@@ -440,7 +445,7 @@ add_filter( 'template_include', function( $template ) {
   ) {
     return get_template_directory() . '/partner.php';
   }
-  if ( str_starts_with( $req_path, 'onboarding' ) || str_starts_with( $req_path, 'get-started' ) || $req_path === 'splash' ) {
+  if ( str_starts_with( $req_path, 'get-started' ) || $req_path === 'splash' ) {
     $onboard_file = get_template_directory() . '/onboarding.php';
     if ( file_exists( $onboard_file ) ) return $onboard_file;
   }
