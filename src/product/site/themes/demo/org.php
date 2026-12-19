@@ -744,9 +744,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- Vite React SPA Module Mount -->
-<script type="module" crossorigin src="<?php echo esc_url( $vite_js ); ?>"></script>
-
 <?php wp_footer(); ?>
 </body>
 </html>
