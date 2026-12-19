@@ -198,8 +198,20 @@ document.addEventListener("DOMContentLoaded", function() {
   // Bind pilot lead form submission
   var leadForm = document.querySelector(".calc-lead__form");
   if (leadForm) {
+    var errBanner = document.createElement("div");
+    errBanner.className = "p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium mt-2";
+    errBanner.setAttribute("role", "alert");
+    errBanner.style.display = "none";
+    leadForm.appendChild(errBanner);
+
+    function showLeadErr(msg) {
+      errBanner.textContent = msg;
+      errBanner.style.display = "block";
+    }
+
     leadForm.addEventListener("submit", function(e) {
       e.preventDefault();
+      errBanner.style.display = "none";
       var submitBtn = leadForm.querySelector("button[type='submit']");
       var nameInput = leadForm.querySelector("input[name='name']");
       var emailInput = leadForm.querySelector("input[name='email']");
@@ -207,8 +219,9 @@ document.addEventListener("DOMContentLoaded", function() {
       var roleInput = leadForm.querySelector("input[name='role']");
       var noteInput = leadForm.querySelector("textarea[name='note']");
 
-      if (!emailInput || !emailInput.value.trim()) {
-        alert("Please enter your work email.");
+      var emailVal = emailInput ? emailInput.value.trim() : "";
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        showLeadErr("Please enter a valid work email.");
         if (emailInput) emailInput.focus();
         return;
       }
@@ -220,14 +233,18 @@ document.addEventListener("DOMContentLoaded", function() {
 
       var figNum = document.querySelector(".calc-figure__num");
       var costText = figNum ? figNum.textContent : "";
+      var daysEl = document.querySelector(".calc-metric__value");
+      var lostDaysText = daysEl ? daysEl.textContent.trim() : "";
       var fd = new FormData();
       fd.append("action", "ikan_submit_burnout_lead");
-      fd.append("name", nameInput ? nameInput.value : "");
-      fd.append("email", emailInput.value);
-      fd.append("company", companyInput ? companyInput.value : "");
-      fd.append("role", roleInput ? roleInput.value : "");
-      fd.append("note", noteInput ? noteInput.value : "");
+      fd.append("nonce", window.ikanAjax ? window.ikanAjax.nonce : "");
+      fd.append("name", nameInput ? nameInput.value.trim() : "");
+      fd.append("email", emailVal);
+      fd.append("company", companyInput ? companyInput.value.trim() : "");
+      fd.append("role", roleInput ? roleInput.value.trim() : "");
+      fd.append("note", noteInput ? noteInput.value.trim() : "");
       fd.append("calculated_cost", costText);
+      fd.append("lost_days", lostDaysText);
       fd.append("sector", currentSector);
       fd.append("team_size", currentHeadcount);
 
@@ -235,15 +252,18 @@ document.addEventListener("DOMContentLoaded", function() {
         method: "POST",
         body: fd
       })
-      .then(function(res) { return res.json(); })
+      .then(function(res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
       .then(function(data) {
         if (data && data.success) {
           var leadContainer = document.querySelector(".calc-lead");
           if (leadContainer) {
-            leadContainer.innerHTML = "<div class='bg-emerald-50 border border-emerald-200 text-emerald-900 p-8 rounded-2xl text-center space-y-3 my-4'><svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='#059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='mx-auto'><path d='M22 11.08V12a10 10 0 1 1-5.93-9.14'></path><polyline points='22 4 12 14.01 9 11.01'></polyline></svg><h3 class='text-2xl font-bold'>Request Received!</h3><p class='text-base'>" + (data.data && data.data.message ? data.data.message : "Your request is with us. We reply within 24 hours.") + "</p></div>";
+            leadContainer.innerHTML = "<div class='bg-emerald-50 border border-emerald-200 text-emerald-900 p-8 rounded-2xl text-center space-y-3 my-4' role='status'><svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='#059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='mx-auto'><path d='M22 11.08V12a10 10 0 1 1-5.93-9.14'></path><polyline points='22 4 12 14.01 9 11.01'></polyline></svg><h3 class='text-2xl font-bold'>Request Received!</h3><p class='text-base'>" + (data.data && data.data.message ? data.data.message : "Your request is with us. We reply within 24 hours.") + "</p></div>";
           }
         } else {
-          alert(data && data.data && data.data.message ? data.data.message : "Failed to send. Please try again.");
+          showLeadErr(data && data.data && data.data.message ? data.data.message : "Failed to send. Please try again.");
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = "Request a pilot call";
@@ -251,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
       })
       .catch(function(err) {
-        alert("An error occurred. Please try again or email support@ikanhealth.in");
+        showLeadErr("Network error. Please try again or email support@ikanhealth.in.");
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = "Request a pilot call";

@@ -67,7 +67,8 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
         <h2 class="contact-form__title"><?php echo esc_html( $c['formTitle'] ?? '' ); ?></h2>
         <p class="contact-form__subtitle"><?php echo esc_html( $c['formSubtitle'] ?? '' ); ?></p>
 
-        <form id="contact-form" class="contact-form" onsubmit="event.preventDefault(); document.getElementById('contact-form-success').style.display='block'; this.style.display='none';">
+        <form id="contact-form" class="contact-form" novalidate>
+          <?php wp_nonce_field( 'ikan_form_nonce', 'nonce' ); ?>
           <label class="contact-field">
             <span>Name</span>
             <input
@@ -117,8 +118,10 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
               oninput="document.getElementById('msg-counter').textContent = this.value.length + '/2000'"
             ></textarea>
           </label>
+          <div id="contact-form-error" class="contact-field contact-field--wide p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium" style="display: none;" role="alert"></div>
           <button
             type="submit"
+            id="contact-submit-btn"
             class="info-button"
           >
             Send message
@@ -129,6 +132,57 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
           <p style="font-weight: 600; margin: 0 0 4px 0;">Message sent.</p>
           <p style="margin: 0; color: var(--muted-foreground);">We’ll reply within 24 hours to the email address you provided.</p>
         </div>
+
+        <script>
+        (function() {
+          var form = document.getElementById('contact-form');
+          var errBox = document.getElementById('contact-form-error');
+          var okBox = document.getElementById('contact-form-success');
+          var btn = document.getElementById('contact-submit-btn');
+          if (!form) return;
+          function showErr(msg) {
+            if (!errBox) return;
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+          }
+          form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (errBox) errBox.style.display = 'none';
+            var name = (form.querySelector('#contact-name').value || '').trim();
+            var email = (form.querySelector('#contact-email').value || '').trim();
+            var subject = (form.querySelector('#contact-subject').value || '').trim();
+            var message = (form.querySelector('#contact-message').value || '').trim();
+            if (name.length < 2) { showErr('Please enter your full name.'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('Please enter a valid email address.'); return; }
+            if (message.length < 5) { showErr('Please enter a brief message.'); return; }
+
+            var origText = btn ? btn.textContent : 'Send message';
+            if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+            try {
+              var fd = new FormData(form);
+              fd.append('action', 'ikan_contact_submit');
+              var res = await fetch('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: fd });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              var data = await res.json();
+              if (data && data.success) {
+                form.style.display = 'none';
+                if (okBox) okBox.style.display = 'block';
+              } else {
+                var msg = (data && data.data && data.data.message) ? data.data.message : 'Unable to send message. Please check your entries.';
+                if (data && data.data && data.data.errors) {
+                  var firstKey = Object.keys(data.data.errors)[0];
+                  if (firstKey) msg = data.data.errors[firstKey];
+                }
+                showErr(msg);
+                if (btn) { btn.disabled = false; btn.textContent = origText; }
+              }
+            } catch (err) {
+              showErr('Network error. Please try again or email support@ikanhealth.in.');
+              if (btn) { btn.disabled = false; btn.textContent = origText; }
+            }
+          });
+        })();
+        </script>
       </section>
 
       <!-- FAQ Teaser Card -->

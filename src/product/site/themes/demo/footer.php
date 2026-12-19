@@ -102,18 +102,29 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  // Universal Newsletter Subscription Handler
+  // Universal Newsletter Subscription Handler (scoped strictly to newsletter forms)
   document.querySelectorAll("form").forEach(function(nForm) {
-    var emailInput = nForm.querySelector("#newsletter-email") || nForm.querySelector("input[name='email']");
+    var emailInput = nForm.querySelector("#newsletter-email");
     var submitBtn = nForm.querySelector("button[type='submit']");
-    if (!emailInput || !submitBtn || nForm.id === "form-user-login" || nForm.id === "form-user-register" || nForm.id === "contact-form") {
+    if (!emailInput || !submitBtn) {
       return;
     }
 
     nForm.addEventListener("submit", async function(e) {
       e.preventDefault();
+      var errEl = nForm.querySelector(".newsletter-error");
+      if (errEl) errEl.remove();
+
       var emailVal = emailInput.value.trim();
-      if (!emailVal || emailVal.indexOf("@") === -1) return;
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        var msg = document.createElement("p");
+        msg.className = "newsletter-error text-xs text-red-600 mt-2";
+        msg.setAttribute("role", "alert");
+        msg.textContent = "Please enter a valid email address.";
+        nForm.appendChild(msg);
+        emailInput.focus();
+        return;
+      }
 
       var origHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -127,16 +138,26 @@ document.addEventListener("DOMContentLoaded", function() {
       try {
         var ajaxUrl = window.ikanAjax ? window.ikanAjax.ajax_url : "/wp-admin/admin-ajax.php";
         var res = await fetch(ajaxUrl, { method: "POST", body: fd });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         var data = await res.json();
         if (data && data.success) {
-          nForm.innerHTML = '<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-semibold text-center">' + (data.data && data.data.message ? data.data.message : "Thank you! You are subscribed.") + '</div>';
+          nForm.innerHTML = '<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-semibold text-center" role="status">' + (data.data && data.data.message ? data.data.message : "Thank you! You are subscribed.") + '</div>';
         } else {
-          alert(data && data.data && data.data.message ? data.data.message : "Subscription error. Please try again.");
+          var errMsg = (data && data.data && data.data.message) ? data.data.message : "Subscription error. Please try again.";
+          var pErr = document.createElement("p");
+          pErr.className = "newsletter-error text-xs text-red-600 mt-2";
+          pErr.setAttribute("role", "alert");
+          pErr.textContent = errMsg;
+          nForm.appendChild(pErr);
           submitBtn.disabled = false;
           submitBtn.innerHTML = origHtml;
         }
       } catch (err) {
-        alert("Network error. Please try again.");
+        var nErr = document.createElement("p");
+        nErr.className = "newsletter-error text-xs text-red-600 mt-2";
+        nErr.setAttribute("role", "alert");
+        nErr.textContent = "Network error. Please try again.";
+        nForm.appendChild(nErr);
         submitBtn.disabled = false;
         submitBtn.innerHTML = origHtml;
       }
