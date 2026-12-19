@@ -249,7 +249,9 @@ add_action( 'wp', function() {
   if (
     $req_path === 'partner/account' || str_starts_with( $req_path, 'partner/account/' ) ||
     $req_path === 'partner/portal' || str_starts_with( $req_path, 'partner/portal/' ) ||
-    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' )
+    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' ) ||
+    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup/' ) ||
+    $req_path === 'partner/register' || str_starts_with( $req_path, 'partner/register/' )
   ) {
     status_header( 200 );
     global $wp_query;

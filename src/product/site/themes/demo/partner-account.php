@@ -133,7 +133,7 @@ get_header(); ?>
                 <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-700 shrink-0"></i>
                 <span>No partner application found for <strong><?php echo esc_html( $current_user->user_email ); ?></strong> yet.</span>
               </div>
-              <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Application &rarr;</a>
+              <a href="<?php echo esc_url( home_url( '/join/partner/basic-information' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Profile &rarr;</a>
             </div>
           <?php endif; ?>
 
@@ -144,7 +144,7 @@ get_header(); ?>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <!-- Left Column: Trust & Portal Context -->
-          <div class="lg:col-span-6 space-y-6">
+          <div class="order-2 lg:order-1 lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold tracking-wider uppercase">
               <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i>
               <span>Provider Network Portal</span>
@@ -178,14 +178,14 @@ get_header(); ?>
             <div class="p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs mt-6">
               <h3 class="text-sm font-bold text-gray-900">Not yet an iKAN Provider?</h3>
               <p class="text-xs text-gray-600 mt-1 mb-3">Join verified therapists and psychologists across India. 90/10 split, zero listing fees.</p>
-              <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 underline">
+              <a href="<?php echo esc_url( home_url( '/join/partner/basic-information' ) ); ?>" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 underline">
                 <span>Apply to join the network &rarr;</span>
               </a>
             </div>
           </div>
 
           <!-- Right Column: Sign In Card -->
-          <div class="lg:col-span-6">
+          <div class="order-1 lg:order-2 lg:col-span-6">
             <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200/90 shadow-xl max-w-md mx-auto">
               
               <div class="flex rounded-xl bg-gray-100 p-1 mb-5" role="tablist">
@@ -296,6 +296,9 @@ get_header(); ?>
                   bIn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all';
                   bUp.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all';
                 }
+              }
+              if (window.location.pathname.indexOf('/signup') !== -1 || window.location.search.indexOf('tab=signup') !== -1) {
+                switchPartnerTab('signup');
               }
               (function() {
                 var f = document.getElementById('form-partner-signup');
