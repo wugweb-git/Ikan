@@ -35,7 +35,7 @@ class Ikan_Content {
 	const PAGES = array(
 		'about'   => 'about-us',
 		'faq'     => 'faq',
-		'contact' => 'contact-us',
+		'contact' => 'lets-talk',
 	);
 
 	/** App legal slug => this site's page slug. */

@@ -56,8 +56,7 @@ $year = ! empty( $attributes['year'] ) ? $attributes['year'] : gmdate( 'Y' );
         <h2 class="site-footer__label">Support</h2>
         <ul>
           <li><a href="<?php echo esc_url( home_url( '/faq' ) ); ?>">FAQ</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>">Contact Us</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>">Let's Talk</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/lets-talk' ) ); ?>">Let's Talk</a></li>
         </ul>
       </nav>
 

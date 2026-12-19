@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Contact Us
+ * Template Name: Let's Talk
  * Template Post Type: page
  * Description: Authentic iKAN Health Contact page
  * Text comes from the page's "Page content (shared with the app)" box
@@ -18,7 +18,7 @@ get_header();
 <div class="ikan2-theme info-page site-page-below-nav">
   <section class="info-band">
     <div class="info-band__inner">
-      <p class="info-eyebrow">Contact</p>
+      <p class="info-eyebrow">Let's Talk</p>
       <h1 class="info-title"><?php echo esc_html( $c['heroTitle'] ?? '' ); ?></h1>
       <p class="info-subtitle"><?php echo esc_html( $c['heroSubtitle'] ?? '' ); ?></p>
 

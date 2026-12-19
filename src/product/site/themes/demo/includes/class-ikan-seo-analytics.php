@@ -117,9 +117,9 @@ class Ikan_SEO_Analytics {
 		}
 		if ( get_query_var( 'ikan_contact_page' ) ) {
 			return array(
-				'title'       => 'Contact Us | iKAN Health',
+				'title'       => "Let's Talk | iKAN Health",
 				'description' => 'Reach the iKAN Health team for support, workplace pilots, or general enquiries.',
-				'canonical'   => home_url( '/contact/' ),
+				'canonical'   => home_url( '/lets-talk/' ),
 				'keywords'    => 'contact iKAN Health, mental health support India, corporate wellbeing pilot',
 			);
 		}

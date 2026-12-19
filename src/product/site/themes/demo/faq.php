@@ -96,7 +96,7 @@ $cta_button_text = $faq_data['ctaButtonText'] ?? 'Contact Support';
         <p class="faq-cta__title font-display text-xl font-semibold text-foreground"><?php echo esc_html( $cta_title ); ?></p>
         <p class="faq-cta__body text-sm text-muted-foreground mt-1 mb-4"><?php echo esc_html( $cta_description ); ?></p>
         <a
-          href="<?php echo esc_url( home_url( '/contact-us' ) ); ?>"
+          href="<?php echo esc_url( home_url( '/lets-talk' ) ); ?>"
           class="info-button inline-flex h-11 items-center justify-center rounded-full bg-foreground px-6 text-background text-sm font-semibold no-underline hover:opacity-90 transition-opacity"
         >
           <?php echo esc_html( $cta_button_text ); ?>
