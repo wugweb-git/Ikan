@@ -451,11 +451,15 @@ class Ikan_Partner_CRM {
 			$existing = FluentCrmApi( 'contacts' )->getContact( $a['email'] );
 			$status   = $existing ? (string) ( $existing->custom_fields()['partner_status'] ?? '' ) : '';
 
+			$ctx    = function_exists( 'ikan_collect_attribution_context' ) ? ikan_collect_attribution_context( $a['email'], 'partner' ) : array( 'ip' => '', 'user_type' => 'partner', 'custom' => array() );
 			$custom = array_filter(
-				array(
-					// Supabase's decision wins; otherwise a resubmission never moves someone already
-					// approved back to "applied".
-					'partner_status'              => in_array( $review_status, array( 'approved', 'rejected' ), true )
+				array_merge(
+					$ctx['custom'] ?? array(),
+					array(
+						'user_type'                   => $ctx['user_type'] ?? 'partner',
+						// Supabase's decision wins; otherwise a resubmission never moves someone already
+						// approved back to "applied".
+						'partner_status'              => in_array( $review_status, array( 'approved', 'rejected' ), true )
 						? $review_status
 						: ( in_array( $status, array( 'approved', 'active', 'in-review', 'rejected' ), true ) ? $status : 'applied' ),
 					'partner_application_id'      => $a['application_id'],
@@ -478,6 +482,7 @@ class Ikan_Partner_CRM {
 					'partner_availability_days'   => $a['days'],
 					'partner_video_url'           => $a['video'],
 					'bio'                         => $a['bio'],
+					)
 				),
 				static function ( $v ) {
 					return '' !== $v && null !== $v;

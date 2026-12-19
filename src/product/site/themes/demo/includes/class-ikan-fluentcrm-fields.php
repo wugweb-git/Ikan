@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.3.0'; // 1.3.0: Org, Burnout, Onboarding & Partner fields
+	const SCHEMA_VERSION = '1.4.0'; // 1.4.0: User Type + IP, Clarity, GA, Landing Page, UTMs, IST Timestamp
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -33,6 +33,7 @@ class Ikan_FluentCRM_Fields {
 	public static function get_field_definitions() {
 		return array(
 			// 1. Identity & Auth
+			array( 'slug' => 'user_type', 'label' => 'User Type', 'type' => 'select-one', 'options' => array( 'customer', 'partner', 'org_user', 'tester' ), 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'supabase_user_id', 'label' => 'Supabase User ID', 'type' => 'text', 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'auth_provider', 'label' => 'Auth Provider', 'type' => 'select-one', 'options' => array( 'email', 'google', 'phone' ), 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'google_sub', 'label' => 'Google Subject ID', 'type' => 'text', 'group' => 'Identity & Auth' ),
@@ -99,7 +100,14 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'utm_source', 'label' => 'UTM Source', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
 			array( 'slug' => 'utm_medium', 'label' => 'UTM Medium', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
 			array( 'slug' => 'utm_campaign', 'label' => 'UTM Campaign', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'utm_term', 'label' => 'UTM Term', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'utm_content', 'label' => 'UTM Content', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
 			array( 'slug' => 'referrer_url', 'label' => 'Referrer URL', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'landing_page_url', 'label' => 'Landing Page URL', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'last_ip_address', 'label' => 'Last IP Address', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'clarity_id', 'label' => 'Microsoft Clarity ID', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'ga_client_id', 'label' => 'Google Analytics Client ID', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
+			array( 'slug' => 'submitted_at_ist', 'label' => 'Submitted At (IST)', 'type' => 'text', 'group' => 'Device, Time & Attribution' ),
 
 			// 10. Partner Application (therapists applying at /join/partner; see class-ikan-partner-crm.php)
 			array( 'slug' => 'partner_status', 'label' => 'Partner Status', 'type' => 'select-one', 'options' => array( 'applied', 'in-review', 'approved', 'rejected', 'active' ), 'group' => 'Partner Application' ),

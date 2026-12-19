@@ -16,6 +16,23 @@ if ( ! $is_app_shell ) {
 
 <!-- Mobile Navigation Drawer & Scripts -->
 <script>
+// Persist first-touch UTM, Referrer, and Landing Page cookies for FluentCRM attribution
+(function() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function(k) {
+      var v = params.get(k);
+      if (v) document.cookie = "ikan_" + k + "=" + encodeURIComponent(v) + "; path=/; max-age=2592000; SameSite=Lax";
+    });
+    if (document.referrer && document.referrer.indexOf(location.hostname) === -1 && document.cookie.indexOf("ikan_referrer=") === -1) {
+      document.cookie = "ikan_referrer=" + encodeURIComponent(document.referrer) + "; path=/; max-age=2592000; SameSite=Lax";
+    }
+    if (document.cookie.indexOf("ikan_landing=") === -1) {
+      document.cookie = "ikan_landing=" + encodeURIComponent(location.href) + "; path=/; max-age=2592000; SameSite=Lax";
+    }
+  } catch (e) {}
+})();
+
 document.addEventListener("DOMContentLoaded", function() {
   // Initialize Lucide Icons
   if (typeof lucide !== 'undefined' && lucide.createIcons) {
