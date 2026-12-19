@@ -42,7 +42,12 @@ $ikan_img = function ( array $item, string $sizes = '' ) {
 };
 $story_color = $ikan_color( $a['story']['headingHighlightColor'] ?? 'var(--ikan-brand-teal)' );
 
-get_header();
+get_header(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render_replaced_blocks() ) {
+  get_footer();
+  return;
+}
 ?>
 
 <div class="ikan2-theme about-page site-page-below-nav">
@@ -179,4 +184,8 @@ get_header();
 
 </div>
 
-<?php get_footer(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
+  ikan_maybe_render_appended_blocks();
+}
+get_footer(); ?>

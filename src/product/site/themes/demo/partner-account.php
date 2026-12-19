@@ -12,6 +12,23 @@ $vite_css = $assets['css'] ?? '/assets/index-ioCBHsFn.css';
 $is_logged_in = is_user_logged_in();
 $current_user = $is_logged_in ? wp_get_current_user() : null;
 
+$partner_crm_status = '';
+$partner_crm_category = '';
+$partner_crm_app_id = '';
+$partner_crm_city = '';
+if ( $is_logged_in && $current_user && function_exists( 'FluentCrmApi' ) ) {
+  try {
+    $crm_contact = FluentCrmApi( 'contacts' )->getContact( $current_user->user_email );
+    if ( $crm_contact ) {
+      $cf = (array) $crm_contact->custom_fields();
+      $partner_crm_status   = (string) ( $cf['partner_status'] ?? '' );
+      $partner_crm_category = (string) ( $cf['partner_category'] ?? '' );
+      $partner_crm_app_id   = (string) ( $cf['partner_application_id'] ?? '' );
+      $partner_crm_city     = (string) ( $cf['partner_city'] ?? '' );
+    }
+  } catch ( Throwable $e ) {}
+}
+
 // Handle login POST if submitted directly
 $login_error = '';
 if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce'] ) ) {
@@ -96,13 +113,29 @@ get_header(); ?>
           </div>
 
           <!-- Practice Status Callout -->
-          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80 flex items-center justify-between text-xs">
-            <div class="flex items-center gap-2 text-teal-900">
-              <i data-lucide="check-circle" class="w-4 h-4 text-teal-700 shrink-0"></i>
-              <span>Your provider account is active. New client match introductions will be emailed to <strong><?php echo esc_html( $current_user->user_email ); ?></strong>.</span>
+          <?php if ( $partner_crm_status ) : ?>
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 text-teal-900">
+                <i data-lucide="check-circle" class="w-4 h-4 text-teal-700 shrink-0"></i>
+                <span>
+                  Application <strong><?php echo esc_html( $partner_crm_app_id ?: '#' . $current_user->ID ); ?></strong>
+                  <?php if ( $partner_crm_category ) : ?>(<?php echo esc_html( ucwords( str_replace( '-', ' ', $partner_crm_category ) ) ); ?>)<?php endif; ?>
+                  <?php if ( $partner_crm_city ) : ?> &bull; <?php echo esc_html( $partner_crm_city ); ?><?php endif; ?>
+                  &mdash; Status: <strong class="uppercase"><?php echo esc_html( str_replace( '_', ' ', $partner_crm_status ) ); ?></strong>.
+                  Updates are sent to <strong><?php echo esc_html( $current_user->user_email ); ?></strong>.
+                </span>
+              </div>
+              <a href="mailto:partner@ikanhealth.in" class="text-teal-800 hover:text-teal-950 font-semibold underline shrink-0 sm:ml-4">Support</a>
             </div>
-            <a href="mailto:partner@ikanhealth.in" class="text-teal-800 hover:text-teal-950 font-semibold underline shrink-0 ml-4">Support</a>
-          </div>
+          <?php else : ?>
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 text-amber-950">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                <span>No partner application found for <strong><?php echo esc_html( $current_user->user_email ); ?></strong> yet.</span>
+              </div>
+              <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Application &rarr;</a>
+            </div>
+          <?php endif; ?>
 
         </div>
 

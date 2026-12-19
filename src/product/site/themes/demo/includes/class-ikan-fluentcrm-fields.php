@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.2.0'; // 1.2.0: Complete Partner Application fields
+	const SCHEMA_VERSION = '1.3.0'; // 1.3.0: Org, Burnout, Onboarding & Partner fields
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -122,6 +122,15 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'partner_philosophy', 'label' => 'Therapeutic Philosophy', 'type' => 'textarea', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_availability_days', 'label' => 'Availability Days', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_video_url', 'label' => 'Video Intro URL', 'type' => 'text', 'group' => 'Partner Application' ),
+
+			// 11. Organisation, Burnout & Onboarding
+			array( 'slug' => 'org_company', 'label' => 'Organisation / Company', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_team_size', 'label' => 'Organisation Team Size', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_role', 'label' => 'Organisation Role', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'burnout_estimated_cost', 'label' => 'Burnout Estimated Cost', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'burnout_lost_days', 'label' => 'Burnout Lost Days', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'burnout_sector', 'label' => 'Burnout Sector', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'focus_areas', 'label' => 'Onboarding Focus Areas', 'type' => 'textarea', 'group' => 'Identity & Auth' ),
 		);
 	}
 

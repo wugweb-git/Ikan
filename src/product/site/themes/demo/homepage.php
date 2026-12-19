@@ -6,6 +6,12 @@
  */
 
 get_header(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render_replaced_blocks() ) {
+  get_footer();
+  return;
+}
+?>
 
 <main id="main-content" tabindex="-1" class="flex-1 w-full relative outline-none p-[0px]" role="main" aria-label="Page content">
   <div class="w-full h-full">
@@ -79,4 +85,8 @@ get_header(); ?>
   </div>
 </main>
 
-<?php get_footer(); ?>
+<?php
+if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
+  ikan_maybe_render_appended_blocks();
+}
+get_footer(); ?>

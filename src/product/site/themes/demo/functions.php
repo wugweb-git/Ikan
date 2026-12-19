@@ -322,6 +322,7 @@ add_action( 'template_redirect', function() {
     'delete-data'             => 'delete-data.php',
     'delete-user-data'        => 'delete-data.php',
     'delete-content'          => 'delete-data.php',
+    'join'                    => 'template-auth.php',
   ];
 
   if ( isset( $route_alias_templates[ $req_path ] ) ) {
@@ -361,7 +362,7 @@ add_filter( 'redirect_canonical', function( $redirect_url, $requested_url ) {
     'burnout-cost-calculator', 'calculator', 'faq', 'faqs', 'org', 'organisation',
     'partner', 'professional-application', 'join/partner', 'join/professional',
     'partner/join', 'partner/account', 'corporate', 'corporate/join', 'corporate/portal',
-    'login', 'signup', 'register', 'forgot-password', 'phone-login'
+    'login', 'signup', 'register', 'forgot-password', 'phone-login', 'join'
   ];
   if (
     in_array( $path, $prevent_redirect, true ) ||
@@ -490,6 +491,7 @@ add_filter( 'template_include', function( $template ) {
     'delete-data'              => 'delete-data.php',
     'delete-user-data'         => 'delete-data.php',
     'delete-content'           => 'delete-data.php',
+    'join'                     => 'template-auth.php',
     'partner'                  => 'partner.php',
     'join/partner'             => 'partner.php',
     'join/professional'        => 'partner.php',
@@ -884,7 +886,10 @@ function ikan_record_lead_in_fluentcrm( $data ) {
   $email = sanitize_email( $data['email'] ?? '' );
   if ( ! is_email( $email ) ) return false;
 
-  $first_name = sanitize_text_field( $data['name'] ?? '' );
+  $full_name  = trim( sanitize_text_field( $data['name'] ?? '' ) );
+  $name_parts = preg_split( '/\s+/', $full_name, 2 );
+  $first_name = $name_parts[0] ?? $full_name;
+  $last_name  = $name_parts[1] ?? '';
   $list_slug = $data['list_slug'] ?? 'contact-enquiries';
   $list_title = $data['list_title'] ?? 'Website Contact Enquiries';
   $tag_slug = $data['tag_slug'] ?? 'contact-form';
@@ -901,10 +906,18 @@ function ikan_record_lead_in_fluentcrm( $data ) {
       'status'     => 'subscribed',
       'source'     => 'iKAN Web PWA',
     ];
+    if ( '' !== $last_name ) {
+      $contact_data['last_name'] = $last_name;
+    }
 
     if ( ! empty( $data['phone'] ) )       $contact_data['phone']       = sanitize_text_field( $data['phone'] );
     if ( ! empty( $data['city'] ) )        $contact_data['city']        = sanitize_text_field( $data['city'] );
     if ( ! empty( $data['postal_code'] ) ) $contact_data['postal_code'] = sanitize_text_field( $data['postal_code'] );
+    if ( ! empty( $data['custom_values'] ) && is_array( $data['custom_values'] ) ) {
+      $contact_data['custom_values'] = array_filter( $data['custom_values'], static function( $v ) {
+        return '' !== $v && null !== $v;
+      } );
+    }
 
     if ( $list_id ) $contact_data['lists'] = [ $list_id ];
     if ( $tag_id )  $contact_data['tags'] = [ $tag_id ];
@@ -974,40 +987,40 @@ function ikan_handle_ajax_contact() {
 
   $note_desc = "<strong>Subject:</strong> " . esc_html( $subject ) . "<br><br><strong>Message:</strong><br>" . nl2br( esc_html( $message ) );
 
-  // 1. Insert into Fluent Forms Submissions (Form ID 1)
+  // 1. Insert into Fluent Forms Submissions + Entry Details (Form ID 1)
   $parts = explode( ' ', $name, 2 );
+  $first_name = $parts[0] ?? $name;
+  $last_name  = $parts[1] ?? '';
   $ff_payload = [
     'names' => [
-      'first_name' => $parts[0] ?? $name,
-      'last_name'  => $parts[1] ?? '',
+      'first_name' => $first_name,
+      'last_name'  => $last_name,
     ],
     'email'   => $email,
     'subject' => $subject,
     'message' => $message,
   ];
-  if ( function_exists( 'wpFluent' ) ) {
-    try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 1,
-        'response'   => json_encode( $ff_payload ),
-        'source_url' => home_url( '/lets-talk/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
-    } catch ( Throwable $e ) {}
-  }
+  $flat_fields = [
+    'first_name' => $first_name,
+    'last_name'  => $last_name,
+    'email'      => $email,
+    'subject'    => $subject,
+    'message'    => $message,
+  ];
+  $is_consultation = ( stripos( $subject, 'Consultation' ) !== false );
+  $source_url = $is_consultation ? home_url( '/consultation/' ) : home_url( '/lets-talk/' );
+  ikan_insert_fluentform_submission( 1, $flat_fields, $source_url, $ff_payload );
 
   $is_pilot = ( str_starts_with( $subject, 'Pilot enquiry' ) || str_starts_with( $subject, 'Pilot' ) );
 
   $recorded = ikan_record_lead_in_fluentcrm( [
     'email'      => $email,
     'name'       => $name,
-    'list_slug'  => $is_pilot ? 'pilot-leads' : 'contact-enquiries',
-    'list_title' => $is_pilot ? 'Workplace Pilot Enquiries' : 'Website Contact Enquiries',
-    'tag_slug'   => $is_pilot ? 'pilot-enquiry' : 'contact-form',
-    'tag_title'  => $is_pilot ? 'Pilot Enquiry' : 'Contact Form',
-    'note_title' => ( $is_pilot ? 'Workplace Pilot Lead: ' : 'Website Message: ' ) . $subject,
+    'list_slug'  => $is_pilot ? 'pilot-leads' : ( $is_consultation ? 'consultation-waitlist' : 'contact-enquiries' ),
+    'list_title' => $is_pilot ? 'Workplace Pilot Enquiries' : ( $is_consultation ? 'Consultation Waitlist' : 'Website Contact Enquiries' ),
+    'tag_slug'   => $is_pilot ? 'pilot-enquiry' : ( $is_consultation ? 'consultation-waitlist' : 'contact-form' ),
+    'tag_title'  => $is_pilot ? 'Pilot Enquiry' : ( $is_consultation ? 'Consultation Waitlist' : 'Contact Form' ),
+    'note_title' => ( $is_pilot ? 'Workplace Pilot Lead: ' : ( $is_consultation ? 'Consultation Interest: ' : 'Website Message: ' ) ) . $subject,
     'note_desc'  => $note_desc,
   ] );
 
@@ -1045,6 +1058,8 @@ function ikan_handle_ajax_org_inquiry() {
   $email = trim( sanitize_email( $_POST['email'] ?? '' ) );
   $company = trim( sanitize_text_field( $_POST['company'] ?? '' ) );
   $team_size = trim( sanitize_text_field( $_POST['team_size'] ?? '51-200' ) );
+  $phone = trim( sanitize_text_field( $_POST['phone'] ?? '' ) );
+  $role = trim( sanitize_text_field( $_POST['role'] ?? '' ) );
   $message = trim( sanitize_textarea_field( $_POST['message'] ?? '' ) );
 
   $errors = [];
@@ -1065,39 +1080,48 @@ function ikan_handle_ajax_org_inquiry() {
 
   $note_desc = "<strong>Company:</strong> " . esc_html( $company ) . "<br><strong>Team Size:</strong> " . esc_html( $team_size ) . "<br><br><strong>Goals / Requirements:</strong><br>" . nl2br( esc_html( $message ) );
 
-  // Insert into Fluent Forms Submissions (Form ID 1 - Contact Form / Org demo)
-  $parts = explode( ' ', $name, 2 );
-  $ff_payload = [
-    'names' => [
-      'first_name' => $parts[0] ?? $name,
-      'last_name'  => $parts[1] ?? '',
-    ],
-    'email'   => $email,
-    'subject' => 'Org Demo Request: ' . $company . ' (' . $team_size . ' members)',
-    'message' => $message ?: 'Requested pilot/demo for ' . $company,
+  $org_flat = [
+    'full_name'    => $name,
+    'email'        => $email,
+    'company_name' => $company,
+    'team_size'    => $team_size,
+    'phone'        => $phone,
+    'role'         => $role,
+    'message'      => $message ?: 'Requested pilot/demo for ' . $company,
   ];
+  $org_form_id = 1;
   if ( function_exists( 'wpFluent' ) ) {
     try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 1,
-        'response'   => json_encode( $ff_payload ),
-        'source_url' => home_url( '/org/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
+      $has_form6 = (bool) wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first();
+      if ( $has_form6 ) {
+        $org_form_id = 6;
+      }
     } catch ( Throwable $e ) {}
   }
+  $parts = explode( ' ', $name, 2 );
+  $ff_override = ( 1 === $org_form_id ) ? [
+    'names'   => [ 'first_name' => $parts[0] ?? $name, 'last_name' => $parts[1] ?? '' ],
+    'email'   => $email,
+    'subject' => 'Org Demo Request: ' . $company . ' (' . $team_size . ' members)',
+    'message' => $org_flat['message'],
+  ] : $org_flat;
+  ikan_insert_fluentform_submission( $org_form_id, $org_flat, home_url( '/corporate/join/' ), $ff_override );
 
   ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'name'       => $name,
-    'list_slug'  => 'org-leads',
-    'list_title' => 'Workplace & Org Leads',
-    'tag_slug'   => 'org-lead',
-    'tag_title'  => 'Org Lead',
-    'note_title' => 'Organisation Demo Inquiry — ' . $company,
-    'note_desc'  => $note_desc,
+    'email'         => $email,
+    'name'          => $name,
+    'phone'         => $phone,
+    'list_slug'     => 'org-leads',
+    'list_title'    => 'Workplace & Org Leads',
+    'tag_slug'      => 'org-lead',
+    'tag_title'     => 'Org Lead',
+    'note_title'    => 'Organisation Demo Inquiry — ' . $company,
+    'note_desc'     => $note_desc,
+    'custom_values' => [
+      'org_company'   => $company,
+      'org_team_size' => $team_size,
+      'org_role'      => $role,
+    ],
   ] );
 
   wp_send_json_success( [
@@ -1118,19 +1142,8 @@ function ikan_handle_ajax_newsletter() {
     return;
   }
 
-  // Insert into Fluent Forms Submissions (Form ID 2 - Subscription Form)
-  if ( function_exists( 'wpFluent' ) ) {
-    try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 2,
-        'response'   => json_encode( [ 'email' => $email ] ),
-        'source_url' => home_url( '/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
-    } catch ( Throwable $e ) {}
-  }
+  // Insert into Fluent Forms Submissions + Entry Details (Form ID 2 - Subscription Form)
+  ikan_insert_fluentform_submission( 2, [ 'email' => $email ], home_url( '/' ) );
 
   ikan_record_lead_in_fluentcrm( [
     'email'      => $email,
@@ -1156,7 +1169,9 @@ function ikan_handle_ajax_burnout_lead() {
   $company = sanitize_text_field( $_POST['company'] ?? '' );
   $role = sanitize_text_field( $_POST['role'] ?? '' );
   $note = sanitize_textarea_field( $_POST['note'] ?? '' );
+  $phone = sanitize_text_field( $_POST['phone'] ?? '' );
   $cost = sanitize_text_field( $_POST['calculated_cost'] ?? '' );
+  $lost_days = sanitize_text_field( $_POST['lost_days'] ?? '' );
   $sector = sanitize_text_field( $_POST['sector'] ?? '' );
   $team_size = intval( $_POST['team_size'] ?? 0 );
 
@@ -1169,35 +1184,35 @@ function ikan_handle_ajax_burnout_lead() {
     'full_name'       => $name,
     'email'           => $email,
     'company_name'    => $company,
-    'role'            => $role,
-    'note'            => $note,
-    'team_size'       => $team_size,
-    'sector'          => $sector,
+    'team_size'       => $team_size ? (string) $team_size : '',
+    'phone'           => $phone,
     'calculated_cost' => $cost,
+    'lost_days'       => $lost_days,
+    'role'            => $role,
+    'sector'          => $sector,
+    'note'            => $note,
   ];
 
-  if ( function_exists( 'wpFluent' ) ) {
-    try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 3,
-        'response'   => json_encode( $payload ),
-        'source_url' => home_url( '/burnout-cost-calculator/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
-    } catch ( Throwable $e ) {}
-  }
+  ikan_insert_fluentform_submission( 3, $payload, home_url( '/burnout-cost-calculator/' ) );
 
   ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'name'       => $name,
-    'list_slug'  => 'burnout-leads',
-    'list_title' => 'Burnout Calculator Leads',
-    'tag_slug'   => 'burnout-calculator',
-    'tag_title'  => 'Burnout Calculator',
-    'note_title' => 'Burnout Estimate: ' . ( $cost ?: 'Calculated' ),
-    'note_desc'  => sprintf( "Company: %s\nRole: %s\nTeam Size: %d\nSector: %s\nNote: %s", $company, $role, $team_size, $sector, $note ),
+    'email'         => $email,
+    'name'          => $name,
+    'phone'         => $phone,
+    'list_slug'     => 'burnout-leads',
+    'list_title'    => 'Burnout Calculator Leads',
+    'tag_slug'      => 'burnout-calculator',
+    'tag_title'     => 'Burnout Calculator',
+    'note_title'    => 'Burnout Estimate: ' . ( $cost ?: 'Calculated' ),
+    'note_desc'     => sprintf( "Company: %s\nRole: %s\nTeam Size: %d\nSector: %s\nLost Days: %s\nNote: %s", $company, $role, $team_size, $sector, $lost_days, $note ),
+    'custom_values' => [
+      'org_company'            => $company,
+      'org_team_size'          => $team_size ? (string) $team_size : '',
+      'org_role'               => $role,
+      'burnout_estimated_cost' => $cost,
+      'burnout_lost_days'      => $lost_days,
+      'burnout_sector'         => $sector,
+    ],
   ] );
 
   wp_send_json_success( [
@@ -1275,37 +1290,33 @@ function ikan_handle_ajax_user_register() {
   if ( ! empty( $phone ) ) update_user_meta( $user_id, 'phone', $phone );
   if ( ! empty( $focus_areas ) ) update_user_meta( $user_id, 'focus_areas', $focus_areas );
 
-  // 2. Insert into Fluent Forms Submissions (Form ID 5)
+  // 2. Insert into Fluent Forms Submissions + Entry Details (Form ID 5)
+  $focus_str = implode( ', ', $focus_areas );
   $payload = [
     'full_name'   => $name,
     'email'       => $email,
     'phone'       => $phone,
-    'focus_areas' => implode( ', ', $focus_areas ),
+    'focus_areas' => $focus_str,
   ];
 
-  if ( function_exists( 'wpFluent' ) ) {
-    try {
-      wpFluent()->table( 'fluentform_submissions' )->insert([
-        'form_id'    => 5,
-        'response'   => json_encode( $payload ),
-        'source_url' => home_url( '/signup/' ),
-        'status'     => 'unread',
-        'created_at' => current_time( 'mysql' ),
-        'updated_at' => current_time( 'mysql' ),
-      ]);
-    } catch ( Throwable $e ) {}
-  }
+  ikan_insert_fluentform_submission( 5, $payload, home_url( '/signup/' ) );
 
   // 3. Insert / Update into FluentCRM
   ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'name'       => $name,
-    'list_slug'  => 'members',
-    'list_title' => 'iKAN Members',
-    'tag_slug'   => 'onboarding',
-    'tag_title'  => 'Onboarding Completed',
-    'note_title' => 'New User Onboarding Registered',
-    'note_desc'  => sprintf( "Phone: %s\nFocus Areas: %s", $phone, implode( ', ', $focus_areas ) ),
+    'email'         => $email,
+    'name'          => $name,
+    'phone'         => $phone,
+    'list_slug'     => 'members',
+    'list_title'    => 'iKAN Members',
+    'tag_slug'      => 'onboarding',
+    'tag_title'     => 'Onboarding Completed',
+    'note_title'    => 'New User Onboarding Registered',
+    'note_desc'     => sprintf( "Phone: %s\nFocus Areas: %s", $phone, $focus_str ),
+    'custom_values' => [
+      'focus_areas'   => $focus_str,
+      'member_since'  => current_time( 'Y-m-d' ),
+      'auth_provider' => 'email',
+    ],
   ] );
 
   // 4. Log in the new user automatically
@@ -2020,5 +2031,124 @@ add_action( 'rest_api_init', function() {
     'permission_callback' => '__return_true',
   ] );
 } );
+
+// ── Gutenberg Block Editor Mode for Public & Legal Pages ─────────────────────
+function ikan_get_block_mode( int $post_id = 0 ): string {
+  $id = $post_id ?: get_queried_object_id();
+  if ( ! $id ) {
+    return 'template';
+  }
+  $mode = (string) get_post_meta( $id, '_ikan_block_mode', true );
+  return in_array( $mode, [ 'replace', 'append' ], true ) ? $mode : 'template';
+}
+
+function ikan_get_rendered_page_blocks( int $post_id = 0 ): string {
+  $id = $post_id ?: get_queried_object_id();
+  if ( ! $id ) {
+    return '';
+  }
+  $raw = (string) get_post_field( 'post_content', $id );
+  if ( '' === trim( wp_strip_all_tags( $raw ) ) && ! has_blocks( $raw ) ) {
+    return '';
+  }
+  return (string) apply_filters( 'the_content', $raw );
+}
+
+function ikan_maybe_render_replaced_blocks( int $post_id = 0 ): bool {
+  if ( 'replace' !== ikan_get_block_mode( $post_id ) ) {
+    return false;
+  }
+  $html = ikan_get_rendered_page_blocks( $post_id );
+  if ( '' === trim( $html ) ) {
+    return false;
+  }
+  echo '<main id="main-content" tabindex="-1" class="ikan2-theme site-page-below-nav flex-1 w-full outline-none" role="main" aria-label="Page content"><div class="site-container py-12 prose-ikan">' . $html . '</div></main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+  return true;
+}
+
+function ikan_maybe_render_appended_blocks( int $post_id = 0 ): void {
+  if ( 'append' !== ikan_get_block_mode( $post_id ) ) {
+    return;
+  }
+  $html = ikan_get_rendered_page_blocks( $post_id );
+  if ( '' !== trim( $html ) ) {
+    echo '<section class="ikan2-theme site-container py-10 prose-ikan">' . $html . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+  }
+}
+
+add_action( 'add_meta_boxes', function() {
+  add_meta_box(
+    'ikan_block_mode_box',
+    'iKAN Block Editor Mode',
+    function( WP_Post $post ) {
+      wp_nonce_field( 'ikan_block_mode_save', 'ikan_block_mode_nonce' );
+      $mode = (string) get_post_meta( $post->ID, '_ikan_block_mode', true );
+      ?>
+      <p class="description" style="margin-bottom:8px;">Control whether this page renders its theme template, Gutenberg blocks from this editor, or both.</p>
+      <select name="ikan_block_mode" id="ikan_block_mode" style="width:100%;">
+        <option value="template" <?php selected( $mode, '' ); selected( $mode, 'template' ); ?>>Theme Template (default)</option>
+        <option value="replace" <?php selected( $mode, 'replace' ); ?>>Use Gutenberg Blocks Only</option>
+        <option value="append" <?php selected( $mode, 'append' ); ?>>Theme Template + Append Blocks</option>
+      </select>
+      <?php
+    },
+    'page',
+    'side',
+    'high'
+  );
+} );
+
+add_action( 'save_post_page', function( int $post_id ) {
+  if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
+  if ( ! isset( $_POST['ikan_block_mode_nonce'] ) || ! wp_verify_nonce( $_POST['ikan_block_mode_nonce'], 'ikan_block_mode_save' ) ) return;
+  if ( ! current_user_can( 'edit_post', $post_id ) ) return;
+  $mode = sanitize_key( $_POST['ikan_block_mode'] ?? 'template' );
+  if ( ! in_array( $mode, [ 'template', 'replace', 'append' ], true ) ) {
+    $mode = 'template';
+  }
+  update_post_meta( $post_id, '_ikan_block_mode', $mode );
+} );
+
+// ── Shared Fluent Forms Submission + Field-by-Field Entry Details Helper ──────
+function ikan_insert_fluentform_submission( int $form_id, array $flat_fields, string $source_url = '', array $response_override = [] ): int {
+  if ( ! function_exists( 'wpFluent' ) || $form_id <= 0 ) {
+    return 0;
+  }
+  try {
+    $now = current_time( 'mysql' );
+    $response_payload = ! empty( $response_override ) ? $response_override : $flat_fields;
+    $submission_id = (int) wpFluent()->table( 'fluentform_submissions' )->insert( [
+      'form_id'    => $form_id,
+      'response'   => wp_json_encode( $response_payload ),
+      'source_url' => $source_url ?: home_url( '/' ),
+      'browser'    => substr( sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ?? '' ), 0, 200 ),
+      'status'     => 'unread',
+      'created_at' => $now,
+      'updated_at' => $now,
+    ] );
+    if ( $submission_id > 0 ) {
+      foreach ( $flat_fields as $field_name => $field_val ) {
+        if ( is_array( $field_val ) ) {
+          $field_val = implode( ', ', array_filter( array_map( 'strval', $field_val ) ) );
+        }
+        $val_str = (string) $field_val;
+        if ( '' === $val_str ) {
+          continue;
+        }
+        wpFluent()->table( 'fluentform_entry_details' )->insert( [
+          'form_id'       => $form_id,
+          'submission_id' => $submission_id,
+          'field_name'    => sanitize_key( (string) $field_name ),
+          'field_value'   => $val_str,
+        ] );
+      }
+    }
+    return $submission_id;
+  } catch ( Throwable $e ) {
+    error_log( 'iKAN FluentForms insert error (form ' . $form_id . '): ' . $e->getMessage() );
+    return 0;
+  }
+}
+
 
 
