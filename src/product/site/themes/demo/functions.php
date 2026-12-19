@@ -192,6 +192,21 @@ add_action( 'wp', function() {
   }
   $req_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 
+  // Serve root /favicon.svg for React SPA header logo parity
+  if ( 'favicon.svg' === $req_path ) {
+    $fav = get_template_directory() . '/assets/favicon.svg';
+    if ( ! file_exists( $fav ) ) {
+      $fav = get_template_directory() . '/assets/img/favicon.svg';
+    }
+    if ( file_exists( $fav ) ) {
+      status_header( 200 );
+      header( 'Content-Type: image/svg+xml; charset=utf-8' );
+      header( 'Cache-Control: public, max-age=86400' );
+      readfile( $fav );
+      exit;
+    }
+  }
+
   if (
     $req_path === 'login' ||
     $req_path === 'signup' ||
@@ -214,7 +229,6 @@ add_action( 'wp', function() {
   // Intercept Partner paths (/partner, /partner/join, /partner/account)
   if (
     $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
-    $req_path === 'join/partner/basic-information' || str_starts_with( $req_path, 'join/partner/basic-information/' ) ||
     $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply/' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
@@ -250,11 +264,13 @@ add_action( 'wp', function() {
   }
 
   if (
-    $req_path === 'join/partner' || $req_path === 'join/partner/' ||
-    $req_path === 'join/professional' || $req_path === 'join/professional/' ||
+    $req_path === 'join/partner' || str_starts_with( $req_path, 'join/partner/' ) ||
+    $req_path === 'join/professional' || str_starts_with( $req_path, 'join/professional/' ) ||
     $req_path === 'partner' || $req_path === 'partner/'
   ) {
     status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
     $tpl = locate_template( 'partner.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -430,6 +446,21 @@ function ikan_get_vite_assets() {
 // Route blog archive, single post, and custom page requests to dedicated PHP templates
 add_filter( 'template_include', function( $template ) {
   $req_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+
+  // Serve root /favicon.svg for React SPA header logo parity
+  if ( 'favicon.svg' === $req_path ) {
+    $fav = get_template_directory() . '/assets/favicon.svg';
+    if ( ! file_exists( $fav ) ) {
+      $fav = get_template_directory() . '/assets/img/favicon.svg';
+    }
+    if ( file_exists( $fav ) ) {
+      status_header( 200 );
+      header( 'Content-Type: image/svg+xml; charset=utf-8' );
+      header( 'Cache-Control: public, max-age=86400' );
+      readfile( $fav );
+      exit;
+    }
+  }
 
   // 1. Corporate Routes (/corporate/join, /corporate/portal, /org)
   if (
@@ -1442,6 +1473,172 @@ function ikan_handle_ajax_user_register() {
 }
 add_action( 'wp_ajax_ikan_user_register', 'ikan_handle_ajax_user_register' );
 add_action( 'wp_ajax_nopriv_ikan_user_register', 'ikan_handle_ajax_user_register' );
+
+// ── Partner Account Registration (separate from 11-step onboarding) ────────
+function ikan_handle_ajax_partner_register() {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $name     = trim( sanitize_text_field( wp_unslash( $_POST['full_name'] ?? '' ) ) );
+  $email    = trim( sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ) );
+  $phone    = trim( sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) ) );
+  $password = $_POST['password'] ?? '';
+
+  if ( strlen( $name ) < 2 ) {
+    wp_send_json_error( [ 'message' => 'Please enter your full name.' ] );
+    return;
+  }
+  if ( ! is_email( $email ) ) {
+    wp_send_json_error( [ 'message' => 'Please enter a valid email address.' ] );
+    return;
+  }
+  if ( strlen( $password ) < 8 ) {
+    wp_send_json_error( [ 'message' => 'Password must be at least 8 characters long.' ] );
+    return;
+  }
+  if ( email_exists( $email ) ) {
+    wp_send_json_error( [ 'message' => 'A partner account with this email already exists. Please sign in.' ] );
+    return;
+  }
+
+  $username = sanitize_user( current( explode( '@', $email ) ) );
+  if ( username_exists( $username ) ) {
+    $username .= '_' . wp_rand( 100, 999 );
+  }
+  $user_id = wp_create_user( $username, $password, $email );
+  if ( is_wp_error( $user_id ) ) {
+    wp_send_json_error( [ 'message' => $user_id->get_error_message() ] );
+    return;
+  }
+
+  $parts = explode( ' ', $name, 2 );
+  wp_update_user( [
+    'ID'           => $user_id,
+    'display_name' => $name,
+    'first_name'   => $parts[0] ?? $name,
+    'last_name'    => $parts[1] ?? '',
+  ] );
+  update_user_meta( $user_id, 'ikan_account_type', 'partner' );
+  if ( $phone ) update_user_meta( $user_id, 'phone', $phone );
+
+  ikan_insert_fluentform_submission( 5, [
+    'full_name'   => $name,
+    'email'       => $email,
+    'phone'       => $phone,
+    'focus_areas' => 'Partner Account Signup',
+  ], home_url( '/partner/account/' ) );
+
+  ikan_record_lead_in_fluentcrm( [
+    'email'         => $email,
+    'name'          => $name,
+    'phone'         => $phone,
+    'user_type'     => 'partner',
+    'list_slug'     => 'partner-applicants',
+    'list_title'    => 'Partner Applicants',
+    'tag_slug'      => 'partner-signup',
+    'tag_title'     => 'Partner Account Created',
+    'note_title'    => 'Partner Account Created',
+    'note_desc'     => 'Partner registered account; redirected to complete 11-step profile.',
+    'custom_values' => [ 'auth_provider' => 'email', 'member_since' => current_time( 'Y-m-d' ) ],
+  ] );
+
+  wp_set_current_user( $user_id );
+  wp_set_auth_cookie( $user_id, true );
+
+  wp_send_json_success( [
+    'message'  => 'Partner account created! Redirecting to complete your profile...',
+    'redirect' => home_url( '/join/partner/basic-information' ),
+  ] );
+}
+add_action( 'wp_ajax_ikan_partner_register', 'ikan_handle_ajax_partner_register' );
+add_action( 'wp_ajax_nopriv_ikan_partner_register', 'ikan_handle_ajax_partner_register' );
+
+// ── Organisation Account Registration ───────────────────────────────────────
+function ikan_handle_ajax_org_register() {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $name     = trim( sanitize_text_field( wp_unslash( $_POST['full_name'] ?? '' ) ) );
+  $email    = trim( sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ) );
+  $company  = trim( sanitize_text_field( wp_unslash( $_POST['company'] ?? '' ) ) );
+  $team     = trim( sanitize_text_field( wp_unslash( $_POST['team_size'] ?? '51-200' ) ) );
+  $password = $_POST['password'] ?? '';
+
+  if ( strlen( $name ) < 2 ) {
+    wp_send_json_error( [ 'message' => 'Please enter your full name.' ] );
+    return;
+  }
+  if ( ! is_email( $email ) ) {
+    wp_send_json_error( [ 'message' => 'Please enter a valid work email.' ] );
+    return;
+  }
+  if ( strlen( $company ) < 2 ) {
+    wp_send_json_error( [ 'message' => 'Please enter your organisation name.' ] );
+    return;
+  }
+  if ( strlen( $password ) < 8 ) {
+    wp_send_json_error( [ 'message' => 'Password must be at least 8 characters long.' ] );
+    return;
+  }
+  if ( email_exists( $email ) ) {
+    wp_send_json_error( [ 'message' => 'An account with this work email already exists. Please sign in.' ] );
+    return;
+  }
+
+  $username = sanitize_user( current( explode( '@', $email ) ) );
+  if ( username_exists( $username ) ) {
+    $username .= '_' . wp_rand( 100, 999 );
+  }
+  $user_id = wp_create_user( $username, $password, $email );
+  if ( is_wp_error( $user_id ) ) {
+    wp_send_json_error( [ 'message' => $user_id->get_error_message() ] );
+    return;
+  }
+
+  $parts = explode( ' ', $name, 2 );
+  wp_update_user( [
+    'ID'           => $user_id,
+    'display_name' => $name,
+    'first_name'   => $parts[0] ?? $name,
+    'last_name'    => $parts[1] ?? '',
+  ] );
+  update_user_meta( $user_id, 'ikan_account_type', 'org_user' );
+  update_user_meta( $user_id, 'org_company', $company );
+  update_user_meta( $user_id, 'org_team_size', $team );
+
+  $org_form_id = ( function_exists( 'wpFluent' ) && wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first() ) ? 6 : 1;
+  ikan_insert_fluentform_submission( $org_form_id, [
+    'full_name'    => $name,
+    'email'        => $email,
+    'company_name' => $company,
+    'team_size'    => $team,
+    'message'      => 'Organisation portal account created.',
+  ], home_url( '/corporate/portal/' ) );
+
+  ikan_record_lead_in_fluentcrm( [
+    'email'         => $email,
+    'name'          => $name,
+    'user_type'     => 'org_user',
+    'list_slug'     => 'org-leads',
+    'list_title'    => 'Workplace & Org Leads',
+    'tag_slug'      => 'org-signup',
+    'tag_title'     => 'Org Account Created',
+    'note_title'    => 'Organisation Account Created — ' . $company,
+    'note_desc'     => "Company: {$company}\nTeam Size: {$team}",
+    'custom_values' => [
+      'org_company'   => $company,
+      'org_team_size' => $team,
+      'auth_provider' => 'email',
+      'member_since'  => current_time( 'Y-m-d' ),
+    ],
+  ] );
+
+  wp_set_current_user( $user_id );
+  wp_set_auth_cookie( $user_id, true );
+
+  wp_send_json_success( [
+    'message'  => 'Organisation account created! Opening your portal...',
+    'redirect' => home_url( '/corporate/portal/' ),
+  ] );
+}
+add_action( 'wp_ajax_ikan_org_register', 'ikan_handle_ajax_org_register' );
+add_action( 'wp_ajax_nopriv_ikan_org_register', 'ikan_handle_ajax_org_register' );
 
 // ── User Login Submission Handler ──────────────────────────────────
 function ikan_handle_ajax_user_login() {
