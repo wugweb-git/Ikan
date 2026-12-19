@@ -17,8 +17,22 @@ get_header(); ?>
         Account &amp; Privacy · iKAN by Wugweb
       </p>
       <h1 class="info-title font-display text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
-        Delete your iKAN account
+        <?php echo esc_html( have_posts() ? get_the_title() : 'Delete your iKAN account' ); ?>
       </h1>
+      <?php
+      $wp_page_content = '';
+      if ( have_posts() ) {
+        while ( have_posts() ) {
+          the_post();
+          $wp_page_content = trim( get_the_content() );
+        }
+      }
+      if ( ! empty( $wp_page_content ) ) :
+      ?>
+        <div class="prose-ikan info-prose mt-6">
+          <?php echo apply_filters( 'the_content', $wp_page_content ); ?>
+        </div>
+      <?php else : ?>
       <p class="info-subtitle text-base sm:text-lg leading-relaxed text-gray-600 mb-8">
         This page explains how to permanently delete your <strong>iKAN</strong> account (published by <strong>Wugweb</strong>, package <code>com.ikan.wugweb</code>) and all associated personal and health data. Account deletion is permanent and cannot be undone.
       </p>
@@ -80,7 +94,7 @@ get_header(); ?>
       </div>
 
       <!-- Related links -->
-      <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600">
+      <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 mt-8">
         <a href="<?php echo esc_url( home_url( '/delete-data/' ) ); ?>" class="text-emerald-700 underline font-medium">
           Delete specific user data without deleting your account →
         </a>
@@ -88,6 +102,7 @@ get_header(); ?>
           Privacy Policy
         </a>
       </div>
+      <?php endif; ?>
 
     </div>
   </section>

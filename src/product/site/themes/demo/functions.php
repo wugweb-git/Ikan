@@ -326,8 +326,14 @@ add_action( 'template_redirect', function() {
   if ( isset( $route_alias_templates[ $req_path ] ) ) {
     $tpl = locate_template( $route_alias_templates[ $req_path ] );
     if ( $tpl ) {
-      global $wp_query;
-      if ( $wp_query ) {
+      global $wp_query, $post;
+      $page_slug_hint = pathinfo( $route_alias_templates[ $req_path ], PATHINFO_FILENAME );
+      $matched_page = get_page_by_path( $req_path ) ?: get_page_by_path( $page_slug_hint );
+      if ( $matched_page instanceof WP_Post ) {
+        $wp_query = new WP_Query( [ 'page_id' => $matched_page->ID, 'post_type' => 'page' ] );
+        $post     = $matched_page;
+        setup_postdata( $post );
+      } elseif ( $wp_query ) {
         $wp_query->is_404 = false;
       }
       if ( in_array( $req_path, [ 'delete-account', 'account-deletion' ], true ) ) {

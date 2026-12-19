@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.1.0'; // 1.1.0: Partner Application fields
+	const SCHEMA_VERSION = '1.2.0'; // 1.2.0: Complete Partner Application fields
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -117,6 +117,11 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'partner_session_modes', 'label' => 'Session Modes', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_fee_individual', 'label' => 'Fee per Session (INR)', 'type' => 'number', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_location', 'label' => 'Practice Location', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_credentials', 'label' => 'Credentials', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_supervised_hours', 'label' => 'Supervised Hours', 'type' => 'number', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_philosophy', 'label' => 'Therapeutic Philosophy', 'type' => 'textarea', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_availability_days', 'label' => 'Availability Days', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_video_url', 'label' => 'Video Intro URL', 'type' => 'text', 'group' => 'Partner Application' ),
 		);
 	}
 

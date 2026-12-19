@@ -185,128 +185,14 @@
       <a href="#main-content" class="skip-to-main" style="position: absolute; left: -9999px; z-index: 9999; padding: var(--spacing-2) var(--spacing-4); background-color: var(--color-primary-default); color: var(--color-primary-on); border-radius: var(--radius-sm); font-weight: var(--font-weight-medium); text-decoration: none;">Skip to main content</a>
       
       <?php
-      // All public marketing pages show the Desktop Capsule Nav and Mobile Capsule Nav.
+      // All public marketing pages render the Block Theme header template part (parts/header.html -> wp:ikan/header).
       // App shell suppression is only if explicitly requested via $GLOBALS['ikan_app_shell'].
       $is_app_shell = ! empty( $GLOBALS['ikan_app_shell'] );
+      if ( ! $is_app_shell ) {
+        if ( function_exists( 'block_template_part' ) ) {
+          block_template_part( 'header' );
+        } else {
+          echo do_blocks( '<!-- wp:template-part {"slug":"header","theme":"demo"} /-->' );
+        }
+      }
       ?>
-      <?php if ( ! $is_app_shell ) : ?>
-      <!-- Desktop Capsule Nav -->
-      <header class="ikan2-theme nav-fixed-wrapper hidden lg:flex" role="banner">
-        <nav class="ikan-capsule-nav px-[16px] py-[12px] m-[0px]" aria-label="Primary navigation" style="border-radius: 9999px;">
-          <a href="<?php echo esc_url( home_url( "/" ) ); ?>" class="nav-brand no-underline shrink-0" aria-label="iKAN home">
-            <img src="<?php echo esc_url( get_theme_file_uri( "assets/img/favicon.svg" ) ); ?>" alt="iKAN Health logo" width="40" height="40">
-            <span class="type-subhead">iKAN</span>
-          </a>
-          <div class="flex items-center gap-1 xl:gap-2">
-            <?php if ( ! empty( $primary_items ) ) : ?>
-              <?php foreach ( $primary_items as $item ) : 
-                $active = ( rtrim( $item->url, '/' ) === rtrim( $current_url, '/' ) ) || ( is_front_page() && rtrim( $item->url, '/' ) === rtrim( home_url(), '/' ) );
-              ?>
-                <a href="<?php echo esc_url( $item->url ); ?>" class="nav-link no-underline <?php echo $active ? 'active' : ''; ?>">
-                  <?php echo esc_html( $item->title ); ?>
-                </a>
-              <?php endforeach; ?>
-            <?php else : ?>
-              <a href="<?php echo esc_url( home_url( "/" ) ); ?>" class="nav-link no-underline <?php echo is_front_page() ? "active" : ""; ?>">Home</a>
-              <a href="<?php echo esc_url( home_url( "/about" ) ); ?>" class="nav-link no-underline <?php echo (is_page( "about" ) || is_page( "about-us" )) ? "active" : ""; ?>">About Us</a>
-              <a href="<?php echo esc_url( home_url( "/services" ) ); ?>" class="nav-link no-underline <?php echo is_page( "services" ) ? "active" : ""; ?>">Services</a>
-              <a href="<?php echo esc_url( home_url( "/assessments" ) ); ?>" class="nav-link no-underline <?php echo (is_page( "assessments" ) || is_page( "assessment" )) ? "active" : ""; ?>">Assessments</a>
-              <a href="<?php echo esc_url( home_url( "/equip-programs" ) ); ?>" class="nav-link no-underline <?php echo (is_page( "equip-programs" ) || is_page( "equip" ) || is_page( "program" )) ? "active" : ""; ?>">Equip Programs</a>
-              <a href="<?php echo esc_url( home_url( "/resources" ) ); ?>" class="nav-link no-underline <?php echo (is_page( "resources" ) || is_page( "resource" ) || is_home()) ? "active" : ""; ?>">Resources</a>
-              <a href="<?php echo esc_url( home_url( "/org" ) ); ?>" class="nav-link no-underline <?php echo is_page( "org" ) ? "active" : ""; ?>">For Organisations</a>
-              <a href="<?php echo esc_url( home_url( "/join/partner" ) ); ?>" class="nav-link no-underline <?php echo (is_page( "partner" ) || is_page( "professional-application" ) || is_page( "join/partner" )) ? "active" : ""; ?>">Join as Partner</a>
-              <a href="<?php echo esc_url( home_url( "/burnout-cost-calculator" ) ); ?>" class="nav-link no-underline <?php echo is_page( "burnout-cost-calculator" ) ? "active" : ""; ?>">Calculator</a>
-              <a href="<?php echo esc_url( home_url( "/faq" ) ); ?>" class="nav-link no-underline <?php echo is_page( "faq" ) ? "active" : ""; ?>">FAQ</a>
-            <?php endif; ?>
-          </div>
-          <div class="flex items-center gap-2 xl:gap-3 shrink-0">
-            <a href="<?php echo esc_url( home_url( "/contact-us" ) ); ?>" class="btn-nav-secondary gap-2 no-underline text-xs xl:text-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
-              Let's Talk
-            </a>
-            <a href="https://app.ikanhealth.in/login" class="btn-nav-primary gap-2 no-underline text-xs xl:text-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
-              Sign in
-            </a>
-          </div>
-        </nav>
-      </header>
-
-      <!-- Mobile Public Capsule Navigation Bar -->
-      <nav class="ikan2-theme mnav block lg:hidden" aria-label="Public navigation">
-        <div class="mnav__bar">
-          <a href="<?php echo esc_url( home_url( "/" ) ); ?>" class="mnav__brand" aria-label="iKAN home">
-            <img src="<?php echo esc_url( get_theme_file_uri( "assets/img/favicon.svg" ) ); ?>" alt="iKAN Health logo" width="40" height="40">
-            <span class="type-subhead">iKAN</span>
-          </a>
-          <button type="button" class="mnav__toggle" aria-label="Open navigation menu" aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
-          </button>
-        </div>
-        <div class="mnav__menu" style="display: none;">
-          <?php if ( ! empty( $primary_items ) ) : ?>
-            <?php foreach ( $primary_items as $item ) : 
-              $active = ( rtrim( $item->url, '/' ) === rtrim( $current_url, '/' ) ) || ( is_front_page() && rtrim( $item->url, '/' ) === rtrim( home_url(), '/' ) );
-              $slug = sanitize_title( $item->title );
-              $icon = 'circle';
-              if ( strpos( $slug, 'home' ) !== false ) $icon = 'house';
-              elseif ( strpos( $slug, 'about' ) !== false ) $icon = 'info';
-              elseif ( strpos( $slug, 'service' ) !== false ) $icon = 'clipboard-check';
-              elseif ( strpos( $slug, 'assess' ) !== false ) $icon = 'activity';
-              elseif ( strpos( $slug, 'equip' ) !== false || strpos( $slug, 'program' ) !== false ) $icon = 'sparkles';
-              elseif ( strpos( $slug, 'resource' ) !== false ) $icon = 'book-open';
-              elseif ( strpos( $slug, 'contact' ) !== false ) $icon = 'message-circle';
-              elseif ( strpos( $slug, 'faq' ) !== false ) $icon = 'circle-help';
-              elseif ( strpos( $slug, 'burnout' ) !== false || strpos( $slug, 'calc' ) !== false ) $icon = 'calculator';
-              elseif ( strpos( $slug, 'partner' ) !== false || strpos( $slug, 'join' ) !== false ) $icon = 'user-plus';
-            ?>
-              <a href="<?php echo esc_url( $item->url ); ?>" class="mnav__item type-label-lg <?php echo $active ? "is-active" : ""; ?>" style="text-decoration:none;">
-                <i data-lucide="<?php echo esc_attr( $icon ); ?>" class="w-4 h-4"></i>
-                <?php echo esc_html( $item->title ); ?>
-              </a>
-            <?php endforeach; ?>
-          <?php else : ?>
-            <a href="<?php echo esc_url( home_url( "/" ) ); ?>" class="mnav__item type-label-lg <?php echo is_front_page() ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="house" class="w-4 h-4"></i> Home
-            </a>
-            <a href="<?php echo esc_url( home_url( "/about-us" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "about-us" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="info" class="w-4 h-4"></i> About Us
-            </a>
-            <a href="<?php echo esc_url( home_url( "/services" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "services" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="clipboard-check" class="w-4 h-4"></i> Services
-            </a>
-            <a href="<?php echo esc_url( home_url( "/assessments" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "assessments" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="activity" class="w-4 h-4"></i> Assessments
-            </a>
-            <a href="<?php echo esc_url( home_url( "/equip-programs" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "equip-programs" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> Equip Programs
-            </a>
-            <a href="<?php echo esc_url( home_url( "/resources" ) ); ?>" class="mnav__item type-label-lg <?php echo (is_page( "resources" ) || is_home()) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="book-open" class="w-4 h-4"></i> Resources
-            </a>
-            <a href="<?php echo esc_url( home_url( "/org" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "org" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="building" class="w-4 h-4"></i> For Organisations
-            </a>
-            <a href="<?php echo esc_url( home_url( "/join/partner" ) ); ?>" class="mnav__item type-label-lg <?php echo (is_page( "partner" ) || is_page( "professional-application" ) || is_page( "join/partner" )) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="user-plus" class="w-4 h-4"></i> Join as Partner
-            </a>
-            <a href="<?php echo esc_url( home_url( "/burnout-cost-calculator" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "burnout-cost-calculator" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="calculator" class="w-4 h-4"></i> Burnout Calculator
-            </a>
-            <a href="<?php echo esc_url( home_url( "/faq" ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( "faq" ) ? "is-active" : ""; ?>" style="text-decoration:none;">
-              <i data-lucide="circle-help" class="w-4 h-4"></i> FAQ
-            </a>
-          <?php endif; ?>
-          <div class="mnav__actions">
-            <a href="<?php echo esc_url( home_url( "/contact-us" ) ); ?>" class="mnav__talk type-label-lg no-underline">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
-              Let's Talk
-            </a>
-            <a href="https://app.ikanhealth.in/login" class="mnav__signin type-label-lg no-underline">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
-              Sign in
-            </a>
-          </div>
-        </div>
-      </nav>
-      <?php endif; ?>

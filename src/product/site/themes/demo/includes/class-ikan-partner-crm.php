@@ -45,9 +45,83 @@ class Ikan_Partner_CRM {
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'maybe_create_table' ) );
+		add_action( 'admin_init', array( __CLASS__, 'maybe_sync_fluent_form' ), 30 );
 		add_action( self::CRON, array( __CLASS__, 'pull' ) );
 		if ( ! wp_next_scheduled( self::CRON ) ) {
 			wp_schedule_event( time() + 300, 'hourly', self::CRON );
+		}
+	}
+
+	/** Keep Fluent Form 4's field definitions 1:1 with the 11-step /join/partner/ wizard. */
+	public static function maybe_sync_fluent_form() {
+		if ( get_option( 'ikan_partner_ff_schema_v' ) === '2.0.0' ) {
+			return;
+		}
+		if ( self::sync_fluent_form_schema() ) {
+			update_option( 'ikan_partner_ff_schema_v', '2.0.0' );
+		}
+	}
+
+	public static function sync_fluent_form_schema(): bool {
+		if ( ! function_exists( 'wpFluent' ) ) {
+			return false;
+		}
+		$defs = array(
+			array( 'name' => 'full_name', 'label' => 'Full Name', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'email', 'label' => 'Email Address', 'element' => 'input_email', 'type' => 'email' ),
+			array( 'name' => 'phone', 'label' => 'Phone Number', 'element' => 'input_text', 'type' => 'tel' ),
+			array( 'name' => 'professional_title', 'label' => 'Professional Title', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'category', 'label' => 'Partner Category', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'credentials', 'label' => 'Credentials', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'city', 'label' => 'City', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'state', 'label' => 'State', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'pincode', 'label' => 'PIN Code', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'highest_qualification', 'label' => 'Highest Qualification', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'registration_body', 'label' => 'Registration Body', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'registration_number', 'label' => 'License / Registration Number', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'years_experience', 'label' => 'Years of Experience', 'element' => 'input_text', 'type' => 'number' ),
+			array( 'name' => 'supervised_hours', 'label' => 'Supervised Hours', 'element' => 'input_text', 'type' => 'number' ),
+			array( 'name' => 'languages', 'label' => 'Languages', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'expertise', 'label' => 'Areas of Expertise', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'name' => 'therapeutic_approaches', 'label' => 'Therapeutic Approaches', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'name' => 'session_modes', 'label' => 'Session Modes', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'fee_individual', 'label' => 'Individual Session Fee (INR)', 'element' => 'input_text', 'type' => 'number' ),
+			array( 'name' => 'bio', 'label' => 'Bio', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'name' => 'therapeutic_philosophy', 'label' => 'Therapeutic Philosophy', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'name' => 'availability_days', 'label' => 'Days Available', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'video_intro_url', 'label' => 'Video Intro URL', 'element' => 'input_text', 'type' => 'url' ),
+			array( 'name' => 'application_id', 'label' => 'Application ID', 'element' => 'input_text', 'type' => 'text' ),
+		);
+		$fields = array();
+		foreach ( $defs as $idx => $d ) {
+			$attrs = array( 'name' => $d['name'] );
+			if ( 'textarea' !== $d['element'] ) {
+				$attrs['type'] = $d['type'];
+			} else {
+				$attrs['rows'] = 3;
+			}
+			$fields[] = array(
+				'index'      => $idx,
+				'element'    => $d['element'],
+				'attributes' => $attrs,
+				'settings'   => array( 'label' => $d['label'] ),
+			);
+		}
+		$schema = array(
+			'fields'       => $fields,
+			'submitButton' => array(
+				'element'  => 'button',
+				'settings' => array( 'button_ui' => array( 'text' => 'Submit Partner Application', 'type' => 'default' ) ),
+			),
+		);
+		try {
+			wpFluent()->table( 'fluentform_forms' )
+				->where( 'id', self::FORM_ID )
+				->update( array( 'form_fields' => wp_json_encode( $schema ), 'updated_at' => current_time( 'mysql' ) ) );
+			return true;
+		} catch ( Throwable $e ) {
+			error_log( 'iKAN partner form schema sync: ' . $e->getMessage() );
+			return false;
 		}
 	}
 
@@ -214,7 +288,7 @@ class Ikan_Partner_CRM {
 				)
 			);
 		}
-		$entry_id = self::save_form_entry( $data, $source_url );
+		$entry_id = self::save_form_entry( $a, $source_url );
 		$contact  = self::save_contact( $a, $status );
 
 		return array(
@@ -290,21 +364,65 @@ class Ikan_Partner_CRM {
 		);
 	}
 
-	private static function save_form_entry( array $data, string $source_url ): ?int {
+	private static function save_form_entry( array $a, string $source_url ): ?int {
 		if ( 'supabase' === $source_url || ! function_exists( 'wpFluent' ) ) {
 			return null;
 		}
+		self::maybe_sync_fluent_form();
+		$flat = array(
+			'full_name'              => $a['name'] ?? '',
+			'email'                  => $a['email'] ?? '',
+			'phone'                  => $a['phone'] ?? '',
+			'professional_title'     => $a['title'] ?? '',
+			'category'               => $a['category'] ?? '',
+			'credentials'            => $a['credentials'] ?? '',
+			'city'                   => $a['city'] ?? '',
+			'state'                  => $a['state'] ?? '',
+			'pincode'                => $a['pincode'] ?? '',
+			'highest_qualification'  => $a['qualification'] ?? '',
+			'registration_body'      => $a['registration'] ?? '',
+			'registration_number'    => $a['registration_number'] ?? '',
+			'years_experience'       => $a['years_experience'] ?? '',
+			'supervised_hours'       => $a['supervised_hours'] ?? '',
+			'languages'              => $a['languages'] ?? '',
+			'expertise'              => $a['expertise'] ?? '',
+			'therapeutic_approaches' => $a['approaches'] ?? '',
+			'session_modes'          => $a['session_modes'] ?? '',
+			'fee_individual'         => $a['fee_individual'] ?? '',
+			'bio'                    => $a['bio'] ?? '',
+			'therapeutic_philosophy' => $a['philosophy'] ?? '',
+			'availability_days'      => $a['days'] ?? '',
+			'video_intro_url'        => $a['video'] ?? '',
+			'application_id'         => $a['application_id'] ?? '',
+		);
 		try {
-			return (int) wpFluent()->table( 'fluentform_submissions' )->insert(
+			$now = current_time( 'mysql' );
+			$submission_id = (int) wpFluent()->table( 'fluentform_submissions' )->insert(
 				array(
 					'form_id'    => self::FORM_ID,
-					'response'   => wp_json_encode( $data ),
+					'response'   => wp_json_encode( $flat ),
 					'source_url' => $source_url ?: home_url( '/join/partner/' ),
 					'status'     => 'unread',
-					'created_at' => current_time( 'mysql' ),
-					'updated_at' => current_time( 'mysql' ),
+					'created_at' => $now,
+					'updated_at' => $now,
 				)
 			);
+			if ( $submission_id > 0 ) {
+				foreach ( $flat as $field_name => $field_val ) {
+					if ( '' === $field_val || null === $field_val ) {
+						continue;
+					}
+					wpFluent()->table( 'fluentform_entry_details' )->insert(
+						array(
+							'form_id'       => self::FORM_ID,
+							'submission_id' => $submission_id,
+							'field_name'    => $field_name,
+							'field_value'   => (string) $field_val,
+						)
+					);
+				}
+			}
+			return $submission_id;
 		} catch ( Throwable $e ) {
 			error_log( 'iKAN partner form entry: ' . $e->getMessage() );
 			return null;
@@ -354,6 +472,12 @@ class Ikan_Partner_CRM {
 					'partner_session_modes'       => $a['session_modes'],
 					'partner_fee_individual'      => $a['fee_individual'],
 					'partner_location'            => $a['location'],
+					'partner_credentials'         => $a['credentials'],
+					'partner_supervised_hours'    => $a['supervised_hours'],
+					'partner_philosophy'          => $a['philosophy'],
+					'partner_availability_days'   => $a['days'],
+					'partner_video_url'           => $a['video'],
+					'bio'                         => $a['bio'],
 				),
 				static function ( $v ) {
 					return '' !== $v && null !== $v;
