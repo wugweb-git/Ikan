@@ -241,6 +241,8 @@ get_header(); ?>
                 </button>
               </form>
 
+              <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'partner' ); ?>
+
               <div class="border-t border-gray-100 mt-6 pt-5 text-center">
                 <p class="text-xs text-gray-500">
                   Need help accessing your provider account?<br>

@@ -121,14 +121,12 @@ get_header(); ?>
               </button>
             </form>
 
-            <div class="pt-3 flex flex-col gap-2">
-              <div class="relative flex items-center justify-center">
-                <span class="absolute inset-x-0 h-px bg-gray-100"></span>
-                <span class="relative bg-white px-2 text-[11px] text-gray-400 uppercase tracking-wider">Or continue with</span>
-              </div>
+            <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'member' ); ?>
+
+            <div class="pt-2 flex flex-col gap-2">
               <div class="grid grid-cols-2 gap-2 mt-1">
                 <a href="https://app.ikanhealth.in/login" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i> Google / App
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i> App Login
                 </a>
                 <a href="https://app.ikanhealth.in/phone-login" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
                   <i data-lucide="smartphone" class="w-3.5 h-3.5 text-blue-600"></i> Mobile OTP

@@ -687,6 +687,8 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
           </div>
         </form>
 
+        <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'org' ); ?>
+
         <p style="margin-top: 24px; font-size: 13px; color: var(--muted-foreground); line-height: 20px;">
           No access yet? Ask whoever set up iKAN at your organisation, or write to <a href="mailto:support@ikanhealth.in" style="color: var(--brand-teal-ink); font-weight: 600;">support@ikanhealth.in</a>.
         </p>
