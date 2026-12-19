@@ -906,6 +906,74 @@ function ikan_fluentcrm_add_note( $subscriber_id, $title, $description ) {
 }
 
 /**
+ * Collect IP, Clarity ID, GA Client ID, Referrer, Landing Page, UTMs, IST Timestamp & User Type.
+ */
+function ikan_collect_attribution_context( string $email = '', string $default_user_type = 'customer' ): array {
+  $ip = '';
+  foreach ( [ 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR' ] as $h ) {
+    if ( ! empty( $_SERVER[ $h ] ) ) {
+      $raw = explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $h ] ) ) )[0];
+      $ip  = trim( $raw );
+      if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+        break;
+      }
+      $ip = '';
+    }
+  }
+
+  $clarity_raw = sanitize_text_field( wp_unslash( $_COOKIE['_clck'] ?? $_POST['clarity_id'] ?? '' ) );
+  $clarity_id  = $clarity_raw ? explode( '|', $clarity_raw )[0] : '';
+
+  $ga_raw       = sanitize_text_field( wp_unslash( $_COOKIE['_ga'] ?? $_POST['ga_client_id'] ?? '' ) );
+  $ga_client_id = $ga_raw ? preg_replace( '/^GA\d+\.\d+\./', '', $ga_raw ) : '';
+
+  $referrer = sanitize_text_field( wp_unslash( $_COOKIE['ikan_referrer'] ?? $_SERVER['HTTP_REFERER'] ?? '' ) );
+  $landing  = sanitize_text_field( wp_unslash( $_COOKIE['ikan_landing'] ?? '' ) );
+
+  $utm = [];
+  foreach ( [ 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content' ] as $u ) {
+    $val = sanitize_text_field( wp_unslash( $_GET[ $u ] ?? $_POST[ $u ] ?? $_COOKIE[ 'ikan_' . $u ] ?? '' ) );
+    if ( '' !== $val ) {
+      $utm[ $u ] = $val;
+    }
+  }
+
+  $em_lower = strtolower( trim( $email ) );
+  $is_tester = (
+    str_ends_with( $em_lower, '@wugweb.com' ) ||
+    in_array( $em_lower, [ 'demo@ikanhealth.in', 'test@ikanhealth.in' ], true ) ||
+    str_starts_with( $em_lower, 'qa-' ) ||
+    str_contains( $em_lower, '+test@' )
+  );
+  $user_type = $is_tester ? 'tester' : ( in_array( $default_user_type, [ 'customer', 'partner', 'org_user', 'tester' ], true ) ? $default_user_type : 'customer' );
+
+  try {
+    $dt  = new DateTime( 'now', new DateTimeZone( 'Asia/Kolkata' ) );
+    $ist = $dt->format( 'Y-m-d H:i:s T' );
+  } catch ( Throwable $e ) {
+    $ist = current_time( 'mysql' );
+  }
+
+  return [
+    'ip'        => $ip,
+    'user_type' => $user_type,
+    'custom'    => array_filter( array_merge( [
+      'user_type'        => $user_type,
+      'last_ip_address'  => $ip,
+      'clarity_id'       => $clarity_id,
+      'ga_client_id'     => $ga_client_id,
+      'referrer_url'     => substr( $referrer, 0, 255 ),
+      'landing_page_url' => substr( $landing, 0, 255 ),
+      'last_user_agent'  => substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ), 0, 250 ),
+      'time_zone'        => 'Asia/Kolkata',
+      'submitted_at_ist' => $ist,
+    ], $utm ), static function( $v ) {
+      return '' !== $v && null !== $v;
+    } ),
+  ];
+}
+
+/**
  * Ingest or update a contact in FluentCRM with rich profiling
  */
 function ikan_record_lead_in_fluentcrm( $data ) {
@@ -914,6 +982,8 @@ function ikan_record_lead_in_fluentcrm( $data ) {
   $email = sanitize_email( $data['email'] ?? '' );
   if ( ! is_email( $email ) ) return false;
 
+  $ctx        = ikan_collect_attribution_context( $email, (string) ( $data['user_type'] ?? 'customer' ) );
+  $user_type  = $ctx['user_type'];
   $full_name  = trim( sanitize_text_field( $data['name'] ?? '' ) );
   $name_parts = preg_split( '/\s+/', $full_name, 2 );
   $first_name = $name_parts[0] ?? $full_name;
@@ -923,8 +993,15 @@ function ikan_record_lead_in_fluentcrm( $data ) {
   $tag_slug = $data['tag_slug'] ?? 'contact-form';
   $tag_title = $data['tag_title'] ?? 'Contact Form';
 
-  $list_id = ikan_fluentcrm_get_list_id( $list_title, $list_slug );
-  $tag_id = ikan_fluentcrm_get_tag_id( $tag_title, $tag_slug );
+  $list_id      = ikan_fluentcrm_get_list_id( $list_title, $list_slug );
+  $tag_id       = ikan_fluentcrm_get_tag_id( $tag_title, $tag_slug );
+  $type_tag_map = [
+    'customer' => [ 'type-customer', 'type:customer' ],
+    'partner'  => [ 'type-partner',  'type:partner' ],
+    'org_user' => [ 'type-org-user', 'type:org-user' ],
+    'tester'   => [ 'type-tester',   'type:tester' ],
+  ];
+  $type_tag_id  = ikan_fluentcrm_get_tag_id( $type_tag_map[ $user_type ][1], $type_tag_map[ $user_type ][0] );
 
   try {
     $contactApi = FluentCrmApi( 'contacts' );
@@ -937,18 +1014,22 @@ function ikan_record_lead_in_fluentcrm( $data ) {
     if ( '' !== $last_name ) {
       $contact_data['last_name'] = $last_name;
     }
+    if ( '' !== $ctx['ip'] ) {
+      $contact_data['ip'] = $ctx['ip'];
+    }
 
     if ( ! empty( $data['phone'] ) )       $contact_data['phone']       = sanitize_text_field( $data['phone'] );
     if ( ! empty( $data['city'] ) )        $contact_data['city']        = sanitize_text_field( $data['city'] );
     if ( ! empty( $data['postal_code'] ) ) $contact_data['postal_code'] = sanitize_text_field( $data['postal_code'] );
-    if ( ! empty( $data['custom_values'] ) && is_array( $data['custom_values'] ) ) {
-      $contact_data['custom_values'] = array_filter( $data['custom_values'], static function( $v ) {
-        return '' !== $v && null !== $v;
-      } );
-    }
+
+    $merged_custom = array_merge( $ctx['custom'], (array) ( $data['custom_values'] ?? [] ) );
+    $contact_data['custom_values'] = array_filter( $merged_custom, static function( $v ) {
+      return '' !== $v && null !== $v;
+    } );
 
     if ( $list_id ) $contact_data['lists'] = [ $list_id ];
-    if ( $tag_id )  $contact_data['tags'] = [ $tag_id ];
+    $tags = array_values( array_filter( [ $tag_id, $type_tag_id ] ) );
+    if ( ! empty( $tags ) ) $contact_data['tags'] = $tags;
 
     $contact = $contactApi->createOrUpdate( $contact_data );
     $sub_id = is_object( $contact ) ? $contact->id : ( $contact['id'] ?? null );
@@ -1139,6 +1220,7 @@ function ikan_handle_ajax_org_inquiry() {
     'email'         => $email,
     'name'          => $name,
     'phone'         => $phone,
+    'user_type'     => 'org_user',
     'list_slug'     => 'org-leads',
     'list_title'    => 'Workplace & Org Leads',
     'tag_slug'      => 'org-lead',
@@ -1227,6 +1309,7 @@ function ikan_handle_ajax_burnout_lead() {
     'email'         => $email,
     'name'          => $name,
     'phone'         => $phone,
+    'user_type'     => 'org_user',
     'list_slug'     => 'burnout-leads',
     'list_title'    => 'Burnout Calculator Leads',
     'tag_slug'      => 'burnout-calculator',
@@ -2351,6 +2434,7 @@ function ikan_handle_oauth_callback(): void {
   ikan_record_lead_in_fluentcrm( [
     'email'         => $email,
     'name'          => $name ?: $email,
+    'user_type'     => ( 'org' === $role ) ? 'org_user' : $role,
     'list_slug'     => ( 'partner' === $role ) ? 'partners' : ( ( 'org' === $role ) ? 'org-leads' : 'members' ),
     'list_title'    => ( 'partner' === $role ) ? 'iKAN Partners' : ( ( 'org' === $role ) ? 'Workplace & Org Leads' : 'iKAN Members' ),
     'tag_slug'      => $provider . '-oauth',
