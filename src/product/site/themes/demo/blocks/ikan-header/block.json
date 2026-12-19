@@ -15,7 +15,7 @@
     },
     "ctaUrl": {
       "type": "string",
-      "default": "/contact-us"
+      "default": "/lets-talk"
     },
     "signInUrl": {
       "type": "string",

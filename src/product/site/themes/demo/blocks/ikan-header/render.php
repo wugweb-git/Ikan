@@ -10,7 +10,7 @@
  */
 
 $cta_text    = ! empty( $attributes['ctaText'] ) ? $attributes['ctaText'] : "Let's Talk";
-$cta_url     = ! empty( $attributes['ctaUrl'] ) ? home_url( $attributes['ctaUrl'] ) : home_url( '/contact-us' );
+$cta_url     = ! empty( $attributes['ctaUrl'] ) ? home_url( $attributes['ctaUrl'] ) : home_url( '/lets-talk' );
 $signin_url  = ! empty( $attributes['signInUrl'] ) ? $attributes['signInUrl'] : 'https://app.ikanhealth.in/login';
 $current_url = home_url( add_query_arg( [] ) );
 

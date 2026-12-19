@@ -327,7 +327,7 @@ class Ikan_Interim_Sync {
 							'message' => $message,
 							'source'  => $source,
 						) ),
-						'source_url'    => 'https://ikanhealth.in/contact-us/',
+						'source_url'    => 'https://ikanhealth.in/lets-talk/',
 						'browser'       => substr( sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ?? '' ), 0, 200 ),
 						'status'        => 'unread',
 						'created_at'    => current_time( 'mysql' ),

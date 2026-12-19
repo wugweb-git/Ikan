@@ -284,6 +284,8 @@ add_action( 'template_redirect', function() {
     'program'    => '/equip-programs/',
     'programs'   => '/equip-programs/',
     'consult'    => '/consultation/',
+    'contact'    => '/lets-talk/',
+    'contact-us' => '/lets-talk/',
     'calculator' => '/burnout-cost-calculator/',
     'faqs'       => '/faq/',
   ];
@@ -310,8 +312,7 @@ add_action( 'template_redirect', function() {
     'programs'                => 'equip-programs.php',
     'consult'                 => 'consultation.php',
     'consultation'            => 'consultation.php',
-    'contact'                 => 'contact-us.php',
-    'contact-us'              => 'contact-us.php',
+    'lets-talk'               => 'contact-us.php',
     'burnout-cost-calculator' => 'burnout-cost-calculator.php',
     'calculator'              => 'burnout-cost-calculator.php',
     'faq'                     => 'faq.php',
@@ -356,7 +357,7 @@ add_filter( 'redirect_canonical', function( $redirect_url, $requested_url ) {
   $prevent_redirect = [
     'about', 'about-us', 'service', 'services', 'resource', 'resources',
     'article', 'articles', 'assessment', 'assessments', 'equip', 'equip-programs',
-    'program', 'programs', 'consult', 'consultation', 'contact', 'contact-us',
+    'program', 'programs', 'consult', 'consultation', 'lets-talk',
     'burnout-cost-calculator', 'calculator', 'faq', 'faqs', 'org', 'organisation',
     'partner', 'professional-application', 'join/partner', 'join/professional',
     'partner/join', 'partner/account', 'corporate', 'corporate/join', 'corporate/portal',
@@ -463,8 +464,7 @@ add_filter( 'template_include', function( $template ) {
     'calc'                     => 'burnout-cost-calculator.php',
     'burnout-cost-calculator'  => 'burnout-cost-calculator.php',
     'burnout-calculator'       => 'burnout-cost-calculator.php',
-    'contact'                  => 'contact-us.php',
-    'contact-us'               => 'contact-us.php',
+    'lets-talk'                => 'contact-us.php',
     'faq'                      => 'faq.php',
     'faqs'                     => 'faq.php',
     'consult'                  => 'consultation.php',
@@ -990,7 +990,7 @@ function ikan_handle_ajax_contact() {
       wpFluent()->table( 'fluentform_submissions' )->insert([
         'form_id'    => 1,
         'response'   => json_encode( $ff_payload ),
-        'source_url' => home_url( '/contact-us/' ),
+        'source_url' => home_url( '/lets-talk/' ),
         'status'     => 'unread',
         'created_at' => current_time( 'mysql' ),
         'updated_at' => current_time( 'mysql' ),
@@ -1450,8 +1450,8 @@ add_action( 'init', function() {
   add_rewrite_rule( '^resources/([^/]+)/?$', 'index.php?name=$matches[1]', 'top' );
   // Parity with ikan2 & vercel URLs: /about -> About page
   add_rewrite_rule( '^about/?$', 'index.php?ikan_about_page=1', 'top' );
-  // Parity with ikan2 & vercel URLs: /contact -> Contact Us page
-  add_rewrite_rule( '^contact/?$', 'index.php?ikan_contact_page=1', 'top' );
+  // Parity with ikan2 & vercel URLs: /lets-talk -> Let's Talk page
+  add_rewrite_rule( '^lets-talk/?$', 'index.php?ikan_contact_page=1', 'top' );
   // Parity with ikan2: /resource -> Resources library
   add_rewrite_rule( '^resource/?$', 'index.php?ikan_resources_page=1', 'top' );
   // Parity with ikan2: /terms -> Terms of Service
@@ -1808,7 +1808,7 @@ add_action( 'rest_api_init', function() {
     'callback'            => function( WP_REST_Request $request ) {
       $slug = sanitize_title( $request->get_param( 'slug' ) );
       // About, FAQ and Contact: the shared page data (see includes/class-ikan-content.php).
-      $shared = [ 'about' => 'about', 'about-us' => 'about', 'faq' => 'faq', 'contact' => 'contact', 'contact-us' => 'contact' ];
+      $shared = [ 'about' => 'about', 'about-us' => 'about', 'faq' => 'faq', 'contact' => 'contact', 'contact-us' => 'contact', 'lets-talk' => 'contact' ];
       if ( isset( $shared[ $slug ] ) ) {
         return rest_ensure_response( [ 'source' => 'wordpress', 'slug' => $slug, 'data' => Ikan_Content::page_data( $shared[ $slug ] ) ] );
       }
