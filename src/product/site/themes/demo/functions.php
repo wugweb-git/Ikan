@@ -185,8 +185,11 @@ function demo_register_sidebars() {
 }
 add_action( 'widgets_init', 'demo_register_sidebars' );
 
-// Intercept member login and signup to render WordPress template-auth.php directly
-add_action( 'template_redirect', function() {
+// Intercept member login, signup, partner, corporate, and alias routes before Rank Math 404 fallback
+add_action( 'wp', function() {
+  if ( is_admin() ) {
+    return;
+  }
   $req_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 
   if (
@@ -355,7 +358,7 @@ add_action( 'template_redirect', function() {
       exit;
     }
   }
-}, 0 );
+}, 1 );
 
 // Prevent WordPress from canonical-redirecting alias paths away (e.g. /about/ to /about-us/, /org/ to another page)
 add_filter( 'redirect_canonical', function( $redirect_url, $requested_url ) {
