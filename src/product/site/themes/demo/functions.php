@@ -2158,5 +2158,248 @@ function ikan_insert_fluentform_submission( int $form_id, array $flat_fields, st
   }
 }
 
+// ── Google & LinkedIn OAuth Sign-In / Sign-Up + Profile Completion ──────────
+function ikan_render_social_auth_buttons( string $role = 'member' ): void {
+  $role = in_array( $role, [ 'member', 'partner', 'org' ], true ) ? $role : 'member';
+  $google_url   = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'google', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
+  $linkedin_url = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'linkedin', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
+  $oauth_err    = sanitize_text_field( wp_unslash( $_GET['oauth_error'] ?? '' ) );
+  ?>
+  <?php if ( $oauth_err ) : ?>
+    <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium" role="alert">
+      <?php echo esc_html( $oauth_err ); ?>
+    </div>
+  <?php endif; ?>
+  <div class="mt-5">
+    <div class="relative flex py-2 items-center">
+      <div class="flex-grow border-t border-gray-200"></div>
+      <span class="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Or continue with</span>
+      <div class="flex-grow border-t border-gray-200"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 mt-2">
+      <a href="<?php echo esc_url( $google_url ); ?>" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 no-underline transition-colors">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        <span>Google</span>
+      </a>
+      <a href="<?php echo esc_url( $linkedin_url ); ?>" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 no-underline transition-colors">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </div>
+  <?php
+}
+
+function ikan_oauth_redirect_back( string $role, string $error = '' ): void {
+  $map = [
+    'partner' => home_url( '/partner/account/' ),
+    'org'     => home_url( '/corporate/portal/' ),
+    'member'  => home_url( '/login/' ),
+  ];
+  $dest = $map[ $role ] ?? home_url( '/login/' );
+  if ( $error ) {
+    $dest = add_query_arg( 'oauth_error', $error, $dest );
+  }
+  wp_safe_redirect( $dest );
+  exit;
+}
+
+function ikan_handle_oauth_start(): void {
+  $provider = sanitize_key( $_GET['provider'] ?? 'google' );
+  $role     = sanitize_key( $_GET['role'] ?? 'member' );
+  if ( ! in_array( $provider, [ 'google', 'linkedin' ], true ) ) {
+    ikan_oauth_redirect_back( $role, 'Unsupported sign-in provider.' );
+  }
+  if ( ! in_array( $role, [ 'member', 'partner', 'org' ], true ) ) {
+    $role = 'member';
+  }
+
+  $client_id = (string) get_option( "ikan_{$provider}_client_id", '' );
+  if ( '' === trim( $client_id ) ) {
+    $label = ucfirst( $provider );
+    ikan_oauth_redirect_back( $role, "{$label} sign-in is not configured yet in WP-Admin (Settings → iKAN Social Auth)." );
+  }
+
+  $state = wp_generate_password( 24, false );
+  set_transient( 'ikan_oauth_state_' . $state, [ 'provider' => $provider, 'role' => $role ], 10 * MINUTE_IN_SECONDS );
+  $callback = add_query_arg( [ 'action' => 'ikan_oauth_callback', 'provider' => $provider ], admin_url( 'admin-ajax.php' ) );
+
+  if ( 'google' === $provider ) {
+    $auth_url = add_query_arg( [
+      'client_id'     => $client_id,
+      'redirect_uri'  => $callback,
+      'response_type' => 'code',
+      'scope'         => 'openid email profile',
+      'state'         => $state,
+      'prompt'        => 'select_account',
+    ], 'https://accounts.google.com/o/oauth2/v2/auth' );
+  } else {
+    $auth_url = add_query_arg( [
+      'client_id'     => $client_id,
+      'redirect_uri'  => $callback,
+      'response_type' => 'code',
+      'scope'         => 'openid profile email',
+      'state'         => $state,
+    ], 'https://www.linkedin.com/oauth/v2/authorization' );
+  }
+
+  wp_redirect( $auth_url );
+  exit;
+}
+add_action( 'wp_ajax_ikan_oauth_start', 'ikan_handle_oauth_start' );
+add_action( 'wp_ajax_nopriv_ikan_oauth_start', 'ikan_handle_oauth_start' );
+
+function ikan_handle_oauth_callback(): void {
+  $provider = sanitize_key( $_GET['provider'] ?? 'google' );
+  $state    = sanitize_text_field( wp_unslash( $_GET['state'] ?? '' ) );
+  $code     = sanitize_text_field( wp_unslash( $_GET['code'] ?? '' ) );
+  $saved    = $state ? get_transient( 'ikan_oauth_state_' . $state ) : false;
+  delete_transient( 'ikan_oauth_state_' . $state );
+
+  $role = ( is_array( $saved ) && ! empty( $saved['role'] ) ) ? $saved['role'] : 'member';
+  if ( ! is_array( $saved ) || $saved['provider'] !== $provider || empty( $code ) ) {
+    ikan_oauth_redirect_back( $role, 'Social sign-in was cancelled or expired. Please try again.' );
+  }
+
+  $client_id     = (string) get_option( "ikan_{$provider}_client_id", '' );
+  $client_secret = (string) get_option( "ikan_{$provider}_client_secret", '' );
+  $callback      = add_query_arg( [ 'action' => 'ikan_oauth_callback', 'provider' => $provider ], admin_url( 'admin-ajax.php' ) );
+
+  $token_url = ( 'google' === $provider )
+    ? 'https://oauth2.googleapis.com/token'
+    : 'https://www.linkedin.com/oauth/v2/accessToken';
+
+  $token_res = wp_remote_post( $token_url, [
+    'timeout' => 15,
+    'body'    => [
+      'grant_type'    => 'authorization_code',
+      'code'          => $code,
+      'redirect_uri'  => $callback,
+      'client_id'     => $client_id,
+      'client_secret' => $client_secret,
+    ],
+  ] );
+  $token_body = json_decode( (string) wp_remote_retrieve_body( $token_res ), true );
+  $access_token = $token_body['access_token'] ?? '';
+  if ( ! $access_token ) {
+    ikan_oauth_redirect_back( $role, 'Could not verify social login token. Please try again.' );
+  }
+
+  $userinfo_url = ( 'google' === $provider )
+    ? 'https://openidconnect.googleapis.com/v1/userinfo'
+    : 'https://api.linkedin.com/v2/userinfo';
+  $user_res = wp_remote_get( $userinfo_url, [
+    'timeout' => 15,
+    'headers' => [ 'Authorization' => 'Bearer ' . $access_token ],
+  ] );
+  $profile = json_decode( (string) wp_remote_retrieve_body( $user_res ), true );
+  $email = sanitize_email( $profile['email'] ?? '' );
+  $name  = sanitize_text_field( $profile['name'] ?? trim( ( $profile['given_name'] ?? '' ) . ' ' . ( $profile['family_name'] ?? '' ) ) );
+  if ( ! is_email( $email ) ) {
+    ikan_oauth_redirect_back( $role, 'No verified email address was returned by ' . ucfirst( $provider ) . '.' );
+  }
+
+  $user = get_user_by( 'email', $email );
+  if ( ! $user ) {
+    $username = sanitize_user( current( explode( '@', $email ) ) );
+    if ( username_exists( $username ) ) {
+      $username .= '_' . wp_rand( 100, 999 );
+    }
+    $user_id = wp_create_user( $username, wp_generate_password( 20, true, true ), $email );
+    if ( is_wp_error( $user_id ) ) {
+      ikan_oauth_redirect_back( $role, $user_id->get_error_message() );
+    }
+    $parts = preg_split( '/\s+/', $name, 2 );
+    wp_update_user( [
+      'ID'           => $user_id,
+      'display_name' => $name ?: $username,
+      'first_name'   => $parts[0] ?? $username,
+      'last_name'    => $parts[1] ?? '',
+    ] );
+    update_user_meta( $user_id, 'ikan_account_type', $role );
+    $user = get_user_by( 'id', $user_id );
+  }
+
+  if ( $user ) {
+    wp_set_current_user( $user->ID, $user->user_login );
+    wp_set_auth_cookie( $user->ID, true );
+    do_action( 'wp_login', $user->user_login, $user );
+  }
+
+  // Sync to FluentCRM and route to profile completion if needed
+  $crm_provider = ( 'google' === $provider ) ? 'google' : 'email';
+  ikan_record_lead_in_fluentcrm( [
+    'email'         => $email,
+    'name'          => $name ?: $email,
+    'list_slug'     => ( 'partner' === $role ) ? 'partners' : ( ( 'org' === $role ) ? 'org-leads' : 'members' ),
+    'list_title'    => ( 'partner' === $role ) ? 'iKAN Partners' : ( ( 'org' === $role ) ? 'Workplace & Org Leads' : 'iKAN Members' ),
+    'tag_slug'      => $provider . '-oauth',
+    'tag_title'     => ucfirst( $provider ) . ' OAuth',
+    'custom_values' => [
+      'auth_provider' => $crm_provider,
+      'member_since'  => current_time( 'Y-m-d' ),
+    ],
+  ] );
+
+  if ( 'partner' === $role ) {
+    $has_partner_app = false;
+    if ( function_exists( 'FluentCrmApi' ) ) {
+      $c = FluentCrmApi( 'contacts' )->getContact( $email );
+      $has_partner_app = $c && ! empty( $c->custom_fields()['partner_status'] );
+    }
+    wp_safe_redirect( $has_partner_app ? home_url( '/partner/account/' ) : home_url( '/partner/join/' ) );
+    exit;
+  }
+  if ( 'org' === $role ) {
+    $has_org = false;
+    if ( function_exists( 'FluentCrmApi' ) ) {
+      $c = FluentCrmApi( 'contacts' )->getContact( $email );
+      $has_org = $c && ! empty( $c->custom_fields()['org_company'] );
+    }
+    wp_safe_redirect( $has_org ? home_url( '/corporate/portal/' ) : home_url( '/corporate/join/' ) );
+    exit;
+  }
+
+  wp_safe_redirect( home_url( '/assessments/' ) );
+  exit;
+}
+add_action( 'wp_ajax_ikan_oauth_callback', 'ikan_handle_oauth_callback' );
+add_action( 'wp_ajax_nopriv_ikan_oauth_callback', 'ikan_handle_oauth_callback' );
+
+add_action( 'admin_menu', function() {
+  add_options_page(
+    'iKAN Social Auth (Google & LinkedIn)',
+    'iKAN Social Auth',
+    'manage_options',
+    'ikan-social-auth',
+    function() {
+      if ( 'POST' === $_SERVER['REQUEST_METHOD'] && check_admin_referer( 'ikan_social_auth_save' ) ) {
+        foreach ( [ 'ikan_google_client_id', 'ikan_google_client_secret', 'ikan_linkedin_client_id', 'ikan_linkedin_client_secret' ] as $k ) {
+          update_option( $k, sanitize_text_field( wp_unslash( $_POST[ $k ] ?? '' ) ) );
+        }
+        echo '<div class="notice notice-success"><p>Social Auth settings saved.</p></div>';
+      }
+      $g_cb = add_query_arg( [ 'action' => 'ikan_oauth_callback', 'provider' => 'google' ], admin_url( 'admin-ajax.php' ) );
+      $l_cb = add_query_arg( [ 'action' => 'ikan_oauth_callback', 'provider' => 'linkedin' ], admin_url( 'admin-ajax.php' ) );
+      ?>
+      <div class="wrap">
+        <h1>iKAN Social Auth (Google &amp; LinkedIn)</h1>
+        <p>Used on Member Sign In/Up (<code>/login/</code>, <code>/signup/</code>), Partner Portal (<code>/partner/account/</code>), and Organisation Portal (<code>/corporate/portal/</code>).</p>
+        <form method="post">
+          <?php wp_nonce_field( 'ikan_social_auth_save' ); ?>
+          <table class="form-table">
+            <tr><th>Google Client ID</th><td><input type="text" name="ikan_google_client_id" value="<?php echo esc_attr( get_option( 'ikan_google_client_id', '' ) ); ?>" class="regular-text"></td></tr>
+            <tr><th>Google Client Secret</th><td><input type="password" name="ikan_google_client_secret" value="<?php echo esc_attr( get_option( 'ikan_google_client_secret', '' ) ); ?>" class="regular-text"><p class="description">Callback URL: <code><?php echo esc_html( $g_cb ); ?></code></p></td></tr>
+            <tr><th>LinkedIn Client ID</th><td><input type="text" name="ikan_linkedin_client_id" value="<?php echo esc_attr( get_option( 'ikan_linkedin_client_id', '' ) ); ?>" class="regular-text"></td></tr>
+            <tr><th>LinkedIn Client Secret</th><td><input type="password" name="ikan_linkedin_client_secret" value="<?php echo esc_attr( get_option( 'ikan_linkedin_client_secret', '' ) ); ?>" class="regular-text"><p class="description">Callback URL: <code><?php echo esc_html( $l_cb ); ?></code></p></td></tr>
+          </table>
+          <?php submit_button( 'Save Social Auth Settings' ); ?>
+        </form>
+      </div>
+      <?php
+    }
+  );
+} );
+
 
 
