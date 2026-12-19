@@ -652,6 +652,12 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
       </a>
 
       <div class="org-login__card">
+        <div style="display:flex; gap:6px; background:#f3f4f6; padding:4px; border-radius:12px; margin-bottom:16px;">
+          <button type="button" id="org-auth-tab-in" onclick="switchOrgAuthTab('in')" style="flex:1; padding:8px 12px; border-radius:9px; font-size:13px; font-weight:600; border:none; cursor:pointer; background:#fff; color:#151515;">Sign in</button>
+          <button type="button" id="org-auth-tab-up" onclick="switchOrgAuthTab('up')" style="flex:1; padding:8px 12px; border-radius:9px; font-size:13px; font-weight:600; border:none; cursor:pointer; background:transparent; color:#6b7280;">Create account</button>
+        </div>
+
+        <div id="org-auth-pane-in">
         <h1 class="org-page__title" style="font-size: 24px; line-height: 32px;">
           Organisation sign in
         </h1>
@@ -688,6 +694,69 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
         </form>
 
         <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'org' ); ?>
+        </div>
+
+        <div id="org-auth-pane-up" style="display:none;">
+          <h2 class="org-page__title" style="font-size: 24px; line-height: 32px;">Create organisation account</h2>
+          <p class="org-page__lede" style="font-size: 14px; margin-bottom: 16px;">Register your work account to open the Organisation Portal or complete a pilot request.</p>
+          <div id="org-reg-alert" style="display:none; padding:10px 12px; border-radius:10px; font-size:12px; margin-bottom:12px;" role="alert"></div>
+          <form id="form-org-register">
+            <?php wp_nonce_field( 'ikan_form_nonce', 'nonce' ); ?>
+            <label class="org-field"><span>Full name *</span><input type="text" name="full_name" required placeholder="Priya Sharma"></label>
+            <label class="org-field"><span>Work email *</span><input type="email" name="email" required placeholder="priya@company.com"></label>
+            <label class="org-field"><span>Organisation name *</span><input type="text" name="company" required placeholder="Company Pvt Ltd"></label>
+            <label class="org-field"><span>Password * (min 8 chars)</span><input type="password" name="password" required minlength="8" placeholder="••••••••••••"></label>
+            <div style="margin-top: 16px;">
+              <button type="submit" id="org-reg-btn" class="org-button" style="width: 100%; justify-content: center;">Create account &amp; open portal</button>
+            </div>
+          </form>
+          <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'org' ); ?>
+        </div>
+
+        <script>
+        function switchOrgAuthTab(t) {
+          var pIn = document.getElementById('org-auth-pane-in'), pUp = document.getElementById('org-auth-pane-up');
+          var bIn = document.getElementById('org-auth-tab-in'), bUp = document.getElementById('org-auth-tab-up');
+          if (t === 'up') {
+            pIn.style.display = 'none'; pUp.style.display = 'block';
+            bUp.style.background = '#fff'; bUp.style.color = '#151515';
+            bIn.style.background = 'transparent'; bIn.style.color = '#6b7280';
+          } else {
+            pUp.style.display = 'none'; pIn.style.display = 'block';
+            bIn.style.background = '#fff'; bIn.style.color = '#151515';
+            bUp.style.background = 'transparent'; bUp.style.color = '#6b7280';
+          }
+        }
+        (function() {
+          var f = document.getElementById('form-org-register');
+          var al = document.getElementById('org-reg-alert');
+          var btn = document.getElementById('org-reg-btn');
+          if (!f) return;
+          f.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            al.style.display = 'none';
+            var fd = new FormData(f);
+            fd.append('action', 'ikan_org_register');
+            btn.disabled = true; btn.textContent = 'Creating account...';
+            try {
+              var res = await fetch('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: fd });
+              var data = await res.json();
+              if (data && data.success) {
+                document.getElementById('org-login-view').style.display = 'none';
+                document.getElementById('org-app').style.display = 'block';
+              } else {
+                al.style.display = 'block'; al.style.background = '#fef2f2'; al.style.color = '#991b1b';
+                al.textContent = (data && data.data && data.data.message) ? data.data.message : 'Unable to create account.';
+                btn.disabled = false; btn.textContent = 'Create account & open portal';
+              }
+            } catch (err) {
+              al.style.display = 'block'; al.style.background = '#fef2f2'; al.style.color = '#991b1b';
+              al.textContent = 'Network error. Please try again.';
+              btn.disabled = false; btn.textContent = 'Create account & open portal';
+            }
+          });
+        })();
+        </script>
 
         <p style="margin-top: 24px; font-size: 13px; color: var(--muted-foreground); line-height: 20px;">
           No access yet? Ask whoever set up iKAN at your organisation, or write to <a href="mailto:support@ikanhealth.in" style="color: var(--brand-teal-ink); font-weight: 600;">support@ikanhealth.in</a>.
