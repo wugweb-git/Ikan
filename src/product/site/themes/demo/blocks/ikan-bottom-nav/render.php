@@ -150,7 +150,7 @@ $is_journal = is_page( 'resources' ) || str_starts_with( $path, 'resource' ) || 
           <p class="font-semibold text-sm">Organisations</p>
           <p class="text-xs text-muted-foreground mt-0.5">Corporate wellness</p>
         </a>
-        <a href="<?php echo esc_url( home_url( '/join/partner' ) ); ?>" class="block rounded-[16px] bg-secondary p-3 text-foreground no-underline">
+        <a href="<?php echo esc_url( home_url( '/partner/' ) ); ?>" class="block rounded-[16px] bg-secondary p-3 text-foreground no-underline">
           <p class="font-semibold text-sm">Join Partner</p>
           <p class="text-xs text-muted-foreground mt-0.5">Therapist portal</p>
         </a>
