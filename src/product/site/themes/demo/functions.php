@@ -3215,20 +3215,32 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
   $build_ff_schema = static function( array $defs, string $btn_text ): string {
     $fields = [];
     foreach ( $defs as $idx => $d ) {
-      $attrs = [ 'name' => $d['name'] ];
+      $attrs = [ 'name' => $d['name'], 'value' => '', 'id' => '', 'class' => '', 'placeholder' => $d['label'] ];
       if ( 'textarea' === $d['element'] ) {
         $attrs['rows'] = 3;
       } elseif ( isset( $d['type'] ) ) {
         $attrs['type'] = $d['type'];
       }
+      $tpl  = ( 'textarea' === $d['element'] ) ? 'inputTextarea' : 'inputText';
+      $icon = ( 'textarea' === $d['element'] ) ? 'ff-edit-textarea' : ( ( 'input_email' === $d['element'] ) ? 'ff-edit-email' : 'ff-edit-text' );
       $fields[] = [
-        'index'      => $idx,
-        'element'    => $d['element'],
-        'attributes' => $attrs,
-        'settings'   => [
-          'label'             => $d['label'],
-          'admin_field_label' => $d['label'],
+        'index'          => $idx,
+        'element'        => $d['element'],
+        'attributes'     => $attrs,
+        'settings'       => [
+          'label'              => $d['label'],
+          'admin_field_label'  => $d['label'],
+          'label_placement'    => '',
+          'help_message'       => '',
+          'container_class'    => '',
+          'conditional_logics' => [],
         ],
+        'editor_options' => [
+          'title'      => $d['label'],
+          'icon_class' => $icon,
+          'template'   => $tpl,
+        ],
+        'uniqElKey'      => 'el_' . substr( md5( 'ff_' . $d['name'] . '_' . $idx ), 0, 13 ),
       ];
     }
     return (string) wp_json_encode( [
@@ -3526,11 +3538,11 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
 }
 
 add_action( 'admin_init', function() {
-  if ( '3.0.1' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
+  if ( '3.0.2' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
     return;
   }
   ikan_sync_all_fluent_forms_and_crm_feeds();
-  update_option( 'ikan_all_forms_crm_sync_v', '3.0.1' );
+  update_option( 'ikan_all_forms_crm_sync_v', '3.0.2' );
 }, 35 );
 
 

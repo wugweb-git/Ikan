@@ -54,11 +54,11 @@ class Ikan_Partner_CRM {
 
 	/** Keep Fluent Form 4's field definitions 1:1 with the 11-step /partner/onboarding/ wizard. */
 	public static function maybe_sync_fluent_form() {
-		if ( get_option( 'ikan_partner_ff_schema_v' ) === '3.0.0' ) {
+		if ( get_option( 'ikan_partner_ff_schema_v' ) === '3.0.2' ) {
 			return;
 		}
 		if ( self::sync_fluent_form_schema() ) {
-			update_option( 'ikan_partner_ff_schema_v', '3.0.0' );
+			update_option( 'ikan_partner_ff_schema_v', '3.0.2' );
 		}
 	}
 
@@ -124,33 +124,53 @@ class Ikan_Partner_CRM {
 		);
 		$fields = array();
 		foreach ( $defs as $idx => $d ) {
+			$uniq = 'el_' . substr( md5( 'ff4_' . $d['name'] ), 0, 13 );
 			if ( 'section_break' === $d['element'] ) {
 				$fields[] = array(
-					'index'      => $idx,
-					'element'    => 'section_break',
-					'attributes' => array( 'id' => $d['name'], 'class' => '' ),
-					'settings'   => array(
-						'label'       => $d['label'],
-						'description' => $d['description'] ?? '',
-						'align'       => 'left',
+					'index'          => $idx,
+					'element'        => 'section_break',
+					'attributes'     => array( 'id' => $d['name'], 'class' => '' ),
+					'settings'       => array(
+						'label'              => $d['label'],
+						'description'        => $d['description'] ?? '',
+						'align'              => 'left',
+						'conditional_logics' => array(),
 					),
+					'editor_options' => array(
+						'title'      => $d['label'],
+						'icon_class' => 'ff-edit-section',
+						'template'   => 'sectionBreak',
+					),
+					'uniqElKey'      => $uniq,
 				);
 				continue;
 			}
-			$attrs = array( 'name' => $d['name'] );
+			$attrs = array( 'name' => $d['name'], 'value' => '', 'id' => '', 'class' => '', 'placeholder' => $d['label'] );
 			if ( 'textarea' !== $d['element'] ) {
 				$attrs['type'] = $d['type'];
 			} else {
 				$attrs['rows'] = 3;
 			}
+			$tpl  = ( 'textarea' === $d['element'] ) ? 'inputTextarea' : 'inputText';
+			$icon = ( 'textarea' === $d['element'] ) ? 'ff-edit-textarea' : ( ( 'input_email' === $d['element'] ) ? 'ff-edit-email' : 'ff-edit-text' );
 			$fields[] = array(
-				'index'      => $idx,
-				'element'    => $d['element'],
-				'attributes' => $attrs,
-				'settings'   => array(
-					'label'             => $d['label'],
-					'admin_field_label' => $d['label'],
+				'index'          => $idx,
+				'element'        => $d['element'],
+				'attributes'     => $attrs,
+				'settings'       => array(
+					'label'              => $d['label'],
+					'admin_field_label'  => $d['label'],
+					'label_placement'    => '',
+					'help_message'       => '',
+					'container_class'    => '',
+					'conditional_logics' => array(),
 				),
+				'editor_options' => array(
+					'title'      => $d['label'],
+					'icon_class' => $icon,
+					'template'   => $tpl,
+				),
+				'uniqElKey'      => $uniq,
 			);
 		}
 		$schema = array(
