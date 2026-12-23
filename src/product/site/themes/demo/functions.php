@@ -309,7 +309,27 @@ add_action( 'wp', function() {
     }
   }
 
+  if ( $req_path === 'corporate/onboarding' || str_starts_with( $req_path, 'corporate/onboarding/' ) ) {
+    if ( ! ikan_get_portal_session( 'org' ) ) {
+      wp_safe_redirect( home_url( '/corporate/login/' ) );
+      exit;
+    }
+    status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Corporate Onboarding — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Corporate Onboarding — iKAN Health', 999 );
+    $tpl = locate_template( 'corporate-onboarding.php' );
+    if ( $tpl ) {
+      load_template( $tpl );
+      exit;
+    }
+  }
+
   // Corporate Dashboard (/corporate/@<company>/dashboard, /people, /profile, /settings) — authenticated via FluentCRM portal session
+  if ( $req_path === 'corporate/onboarding' || str_starts_with( $req_path, 'corporate/onboarding/' ) ) {
+    return get_template_directory() . '/corporate-onboarding.php';
+  }
   if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/(dashboard|people|profile|settings)/?$#', $req_path ) ) {
     if ( ! ikan_get_portal_session( 'org' ) ) {
       wp_safe_redirect( home_url( '/corporate/login/' ) );
@@ -495,6 +515,9 @@ add_filter( 'template_include', function( $template ) {
   }
   if ( $req_path === 'corporate' ) {
     return get_template_directory() . '/corporate-join.php';
+  }
+  if ( $req_path === 'corporate/onboarding' || str_starts_with( $req_path, 'corporate/onboarding/' ) ) {
+    return get_template_directory() . '/corporate-onboarding.php';
   }
   if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/(dashboard|people|profile|settings)/?$#', $req_path ) ) {
     return get_template_directory() . '/org.php';
@@ -1590,12 +1613,88 @@ function ikan_handle_ajax_org_register() {
   ikan_set_portal_session( $email, 'org', $company_slug, true );
 
   wp_send_json_success( [
-    'message'  => 'Organisation account created! Opening your dashboard...',
-    'redirect' => $dash_url,
+    'message'  => 'Organisation account created! Opening company onboarding...',
+    'redirect' => home_url( '/corporate/onboarding/' ),
   ] );
 }
 add_action( 'wp_ajax_ikan_org_register', 'ikan_handle_ajax_org_register' );
 add_action( 'wp_ajax_nopriv_ikan_org_register', 'ikan_handle_ajax_org_register' );
+
+// ── Corporate Onboarding Submission Handler (Form 6 + FluentCRM Company + Corporate User) ──
+function ikan_handle_ajax_corporate_onboarding() {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $sess = ikan_get_portal_session( 'org' );
+  if ( ! $sess || empty( $sess['email'] ) ) {
+    wp_send_json_error( [ 'message' => 'Session expired. Please sign in again.' ] );
+    return;
+  }
+  $email    = (string) $sess['email'];
+  $name     = sanitize_text_field( wp_unslash( $_POST['full_name'] ?? '' ) );
+  $company  = sanitize_text_field( wp_unslash( $_POST['org_company'] ?? '' ) );
+  $team     = sanitize_text_field( wp_unslash( $_POST['org_team_size'] ?? '51-200' ) );
+  $role     = sanitize_text_field( wp_unslash( $_POST['org_role'] ?? '' ) );
+  $industry = sanitize_text_field( wp_unslash( $_POST['org_industry'] ?? '' ) );
+  $city     = sanitize_text_field( wp_unslash( $_POST['org_city'] ?? '' ) );
+  $website  = esc_url_raw( wp_unslash( $_POST['org_website'] ?? '' ) );
+  $domains  = sanitize_text_field( wp_unslash( $_POST['org_allowed_domains'] ?? '' ) );
+  $goals    = sanitize_textarea_field( wp_unslash( $_POST['wellbeing_goals'] ?? '' ) );
+
+  if ( strlen( $company ) < 2 ) {
+    wp_send_json_error( [ 'message' => 'Please enter your organisation name.' ] );
+    return;
+  }
+
+  $company_slug = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $company ), '-' ) ) ?: 'company';
+  $org_form_id  = ( function_exists( 'wpFluent' ) && wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first() ) ? 6 : 1;
+
+  ikan_insert_fluentform_submission( $org_form_id, [
+    'full_name'       => $name,
+    'email'           => $email,
+    'company_name'    => $company,
+    'team_size'       => $team,
+    'role'            => $role,
+    'industry'        => $industry,
+    'city'            => $city,
+    'website'         => $website,
+    'allowed_domains' => $domains,
+    'message'         => $goals ?: 'Corporate onboarding completed',
+  ], home_url( '/corporate/onboarding/' ) );
+
+  $contact = ikan_record_lead_in_fluentcrm( [
+    'email'         => $email,
+    'name'          => $name,
+    'user_type'     => 'org_user',
+    'list_slug'     => 'org-leads',
+    'list_title'    => 'Workplace & Org Leads',
+    'tag_slug'      => 'org-onboarded',
+    'tag_title'     => 'Corporate Onboarded',
+    'note_title'    => 'Corporate Onboarding Completed — ' . $company,
+    'note_desc'     => "Role: {$role}\nIndustry: {$industry}\nCity: {$city}\nTeam Size: {$team}\nGoals: {$goals}",
+    'custom_values' => [
+      'org_company'         => $company,
+      'org_team_size'       => $team,
+      'org_role'            => $role,
+      'org_allowed_domains' => $domains,
+      'org_primary_contact' => $name,
+      'last_seen_at'        => current_time( 'mysql' ),
+    ],
+  ] );
+  ikan_sync_fluentcrm_company( $company, $contact, [
+    'email'            => $email,
+    'employees_number' => $team,
+    'industry'         => $industry,
+    'city'             => $city,
+    'website'          => $website,
+  ] );
+  ikan_set_portal_session( $email, 'org', $company_slug, true );
+
+  wp_send_json_success( [
+    'message'  => 'Company onboarding saved! Opening your dashboard...',
+    'redirect' => home_url( '/corporate/@' . $company_slug . '/dashboard' ),
+  ] );
+}
+add_action( 'wp_ajax_ikan_corporate_onboarding', 'ikan_handle_ajax_corporate_onboarding' );
+add_action( 'wp_ajax_nopriv_ikan_corporate_onboarding', 'ikan_handle_ajax_corporate_onboarding' );
 
 // ── User Login Submission Handler ──────────────────────────────────
 function ikan_handle_ajax_user_login() {

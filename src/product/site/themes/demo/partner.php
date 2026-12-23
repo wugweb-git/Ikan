@@ -1180,14 +1180,19 @@ if ( $ikan_req === 'partner/onboarding' || str_starts_with( $ikan_req, 'partner/
     }
 ?>
 <script>
+window.__IKAN_PARTNER_PREFILL__ = {
+  fullName: <?php echo wp_json_encode( (string) ( $pc->full_name ?: $pc->first_name ) ); ?>,
+  email: <?php echo wp_json_encode( (string) $pc->email ); ?>,
+  phone: <?php echo wp_json_encode( $cu_phone ); ?>
+};
 (function() {
   try {
     var k = 'ikan.partner-application.draft.v1';
     var existing = JSON.parse(localStorage.getItem(k) || '{}');
     var form = existing.form || {};
-    if (!form.fullName) form.fullName = <?php echo wp_json_encode( (string) ( $pc->full_name ?: $pc->first_name ) ); ?>;
-    if (!form.email) form.email = <?php echo wp_json_encode( (string) $pc->email ); ?>;
-    if (!form.phone && <?php echo wp_json_encode( $cu_phone ); ?>) form.phone = <?php echo wp_json_encode( $cu_phone ); ?>;
+    if (!form.fullName) form.fullName = window.__IKAN_PARTNER_PREFILL__.fullName;
+    if (!form.email) form.email = window.__IKAN_PARTNER_PREFILL__.email;
+    if (!form.phone && window.__IKAN_PARTNER_PREFILL__.phone) form.phone = window.__IKAN_PARTNER_PREFILL__.phone;
     localStorage.setItem(k, JSON.stringify({ form: form, step: existing.step || 0, reached: existing.reached || 0 }));
   } catch (e) {}
 })();
