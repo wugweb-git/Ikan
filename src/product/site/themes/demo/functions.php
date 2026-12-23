@@ -261,52 +261,17 @@ add_action( 'wp', function() {
     }
   }
 
+  // Partner linear flow ONLY (/partner/, /partner/signup/, /partner/login/, /partner/onboarding/)
   if (
     $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' ) ||
-    $req_path === 'partner/account' || str_starts_with( $req_path, 'partner/account/' ) ||
-    $req_path === 'partner/portal' || str_starts_with( $req_path, 'partner/portal/' )
+    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup/' )
   ) {
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
-    add_filter( 'pre_get_document_title', fn() => 'Partner Sign In — iKAN Health', 999 );
-    add_filter( 'rank_math/frontend/title', fn() => 'Partner Sign In — iKAN Health', 999 );
-    $tpl = locate_template( 'partner-account.php' );
-    if ( $tpl ) {
-      load_template( $tpl );
-      exit;
-    }
-  }
-
-  if (
-    $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
-    $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
-    $req_path === 'professional-application' || str_starts_with( $req_path, 'professional-application/' )
-  ) {
-    status_header( 200 );
-    global $wp_query;
-    if ( $wp_query ) { $wp_query->is_404 = false; }
-    add_filter( 'pre_get_document_title', fn() => 'Partner Application — iKAN Health', 999 );
-    add_filter( 'rank_math/frontend/title', fn() => 'Partner Application — iKAN Health', 999 );
-    $tpl = locate_template( 'professional-application.php' );
-    if ( $tpl ) {
-      load_template( $tpl );
-      exit;
-    }
-  }
-
-  if (
-    $req_path === 'partner/account' || str_starts_with( $req_path, 'partner/account/' ) ||
-    $req_path === 'partner/portal' || str_starts_with( $req_path, 'partner/portal/' ) ||
-    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' ) ||
-    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup/' ) ||
-    $req_path === 'partner/register' || str_starts_with( $req_path, 'partner/register/' )
-  ) {
-    status_header( 200 );
-    global $wp_query;
-    if ( $wp_query ) { $wp_query->is_404 = false; }
-    add_filter( 'pre_get_document_title', fn() => 'Partner Account Portal — iKAN Health', 999 );
-    add_filter( 'rank_math/frontend/title', fn() => 'Partner Account Portal — iKAN Health', 999 );
+    $partner_title = str_starts_with( $req_path, 'partner/signup' ) ? 'Partner Sign Up — iKAN Health' : 'Partner Sign In — iKAN Health';
+    add_filter( 'pre_get_document_title', fn() => $partner_title, 999 );
+    add_filter( 'rank_math/frontend/title', fn() => $partner_title, 999 );
     $tpl = locate_template( 'partner-account.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -316,7 +281,6 @@ add_action( 'wp', function() {
 
   if (
     $req_path === 'partner/onboarding' || str_starts_with( $req_path, 'partner/onboarding/' ) ||
-    $req_path === 'join/professional' || str_starts_with( $req_path, 'join/professional/' ) ||
     $req_path === 'partner' || $req_path === 'partner/'
   ) {
     status_header( 200 );
@@ -329,16 +293,15 @@ add_action( 'wp', function() {
     }
   }
 
-  // Intercept Corporate paths (/corporate/, /corporate/signup/, /corporate/login/, /corporate/portal/)
+  // Intercept Corporate paths: linear flow ONLY (/corporate/, /corporate/signup/, /corporate/login/, /corporate/portal/)
   if (
     $req_path === 'corporate/signup' || str_starts_with( $req_path, 'corporate/signup/' ) ||
-    $req_path === 'corporate/register' || str_starts_with( $req_path, 'corporate/register/' ) ||
     $req_path === 'corporate/login' || str_starts_with( $req_path, 'corporate/login/' )
   ) {
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
-    $is_corp_signup = str_starts_with( $req_path, 'corporate/signup' ) || str_starts_with( $req_path, 'corporate/register' );
+    $is_corp_signup = str_starts_with( $req_path, 'corporate/signup' );
     $corp_title = $is_corp_signup ? 'Corporate Sign Up — iKAN Health' : 'Corporate Sign In — iKAN Health';
     add_filter( 'pre_get_document_title', fn() => $corp_title, 999 );
     add_filter( 'rank_math/frontend/title', fn() => $corp_title, 999 );
@@ -349,11 +312,7 @@ add_action( 'wp', function() {
     }
   }
 
-  if (
-    $req_path === 'corporate/join' || str_starts_with( $req_path, 'corporate/join/' ) ||
-    $req_path === 'corporate' || $req_path === 'corporate/' ||
-    $req_path === 'org/join' || str_starts_with( $req_path, 'org/join/' )
-  ) {
+  if ( $req_path === 'corporate' || $req_path === 'corporate/' ) {
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
@@ -364,11 +323,6 @@ add_action( 'wp', function() {
       load_template( $tpl );
       exit;
     }
-  }
-
-  if ( $req_path === 'org' || str_starts_with( $req_path, 'org/' ) || $req_path === 'organisation' || str_starts_with( $req_path, 'organisation/' ) ) {
-    wp_redirect( home_url( '/corporate/portal/' ), 301 );
-    exit;
   }
 
   if (
@@ -400,11 +354,6 @@ add_action( 'wp', function() {
     'contact-us'            => '/lets-talk/',
     'calculator'            => '/burnout-cost-calculator/',
     'faqs'                  => '/faq/',
-    'partner-join'          => '/partner/signup/',
-    'partner-account'       => '/partner/account/',
-    'corporate-join'        => '/corporate/join/',
-    'corporate-portal'      => '/corporate/portal/',
-    'therapist-partnership' => '/partner/',
   ];
   if ( isset( $canonical_aliases[ $req_path ] ) ) {
     wp_redirect( home_url( $canonical_aliases[ $req_path ] ), 301 );
@@ -534,48 +483,30 @@ add_filter( 'template_include', function( $template ) {
     }
   }
 
-  // 1. Corporate Routes (/corporate/join, /corporate/portal, /org)
-  // 1. Corporate Routes (/corporate, /corporate/signup, /corporate/login, /corporate/portal)
+  // 1. Corporate Routes: linear flow ONLY (/corporate, /corporate/signup, /corporate/login, /corporate/portal)
   if (
-    $req_path === 'corporate/signup' || str_starts_with( $req_path, 'corporate/signup' ) ||
-    $req_path === 'corporate/register' || str_starts_with( $req_path, 'corporate/register' ) ||
-    $req_path === 'corporate/login' || str_starts_with( $req_path, 'corporate/login' )
+    $req_path === 'corporate/signup' || str_starts_with( $req_path, 'corporate/signup/' ) ||
+    $req_path === 'corporate/login' || str_starts_with( $req_path, 'corporate/login/' )
   ) {
     return get_template_directory() . '/corporate-account.php';
   }
-  if (
-    $req_path === 'corporate/join' || str_starts_with( $req_path, 'corporate/join' ) ||
-    $req_path === 'corporate' || $req_path === 'org/join' || str_starts_with( $req_path, 'org/join' )
-  ) {
+  if ( $req_path === 'corporate' ) {
     return get_template_directory() . '/corporate-join.php';
   }
-  if (
-    $req_path === 'corporate/portal' || str_starts_with( $req_path, 'corporate/portal' ) ||
-    str_starts_with( $req_path, 'org' ) || str_starts_with( $req_path, 'organisation' )
-  ) {
+  if ( $req_path === 'corporate/portal' || str_starts_with( $req_path, 'corporate/portal/' ) ) {
     return get_template_directory() . '/org.php';
   }
 
-  // 2. Partner Routes (/partner, /partner/login, /partner/signup, /partner/onboarding, /partner/account)
+  // 2. Partner Routes: linear flow ONLY (/partner, /partner/signup, /partner/login, /partner/onboarding)
   if (
-    $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply' ) ||
-    $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply' ) ||
-    str_starts_with( $req_path, 'professional-application' )
-  ) {
-    return get_template_directory() . '/professional-application.php';
-  }
-  if (
-    $req_path === 'partner/account' || str_starts_with( $req_path, 'partner/account' ) ||
-    $req_path === 'partner/portal' || str_starts_with( $req_path, 'partner/portal' ) ||
-    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login' ) ||
-    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup' ) ||
-    $req_path === 'partner/register' || str_starts_with( $req_path, 'partner/register' )
+    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' ) ||
+    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup/' )
   ) {
     return get_template_directory() . '/partner-account.php';
   }
   if (
-    str_starts_with( $req_path, 'partner/onboarding' ) || str_starts_with( $req_path, 'join/professional' ) ||
-    str_starts_with( $req_path, 'partner' )
+    $req_path === 'partner' ||
+    $req_path === 'partner/onboarding' || str_starts_with( $req_path, 'partner/onboarding/' )
   ) {
     return get_template_directory() . '/partner.php';
   }
@@ -609,13 +540,10 @@ add_filter( 'template_include', function( $template ) {
     'faqs'                     => 'faq.php',
     'consult'                  => 'consultation.php',
     'consultation'             => 'consultation.php',
-    'org'                      => 'org.php',
-    'organisation'             => 'org.php',
     'corporate'                => 'corporate-join.php',
-    'corporate/join'           => 'corporate-join.php',
+    'corporate/signup'         => 'corporate-account.php',
+    'corporate/login'          => 'corporate-account.php',
     'corporate/portal'         => 'org.php',
-    'org/join'                 => 'corporate-join.php',
-    'org/portal'               => 'org.php',
     'privacy'                  => 'privacy-policy.php',
     'privacy-policy'           => 'privacy-policy.php',
     'terms'                    => 'terms-of-use.php',
@@ -633,15 +561,8 @@ add_filter( 'template_include', function( $template ) {
     'join'                     => 'template-auth.php',
     'partner'                  => 'partner.php',
     'partner/onboarding'       => 'partner.php',
-    'join/professional'        => 'partner.php',
     'partner/signup'           => 'partner-account.php',
-    'partner/register'         => 'partner-account.php',
-    'partner/apply'            => 'professional-application.php',
-    'partner/account'          => 'partner-account.php',
-    'partner/portal'           => 'partner-account.php',
     'partner/login'            => 'partner-account.php',
-    'join/professional/apply'  => 'professional-application.php',
-    'professional-application' => 'professional-application.php',
   ];
 
   if ( isset( $alias_map[ $req_path ] ) ) {
