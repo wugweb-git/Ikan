@@ -226,19 +226,44 @@ add_action( 'wp', function() {
     }
   }
 
-  // Redirect /partner/join/ to the 11-step Become an iKAN Partner application
-  if ( $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ) {
-    wp_redirect( home_url( '/join/partner/basic-information' ), 301 );
-    exit;
+  // Partner Dashboard by username (/partner/@username)
+  if ( preg_match( '#^partner/@([a-zA-Z0-9._-]+)$#', $req_path ) ) {
+    if ( ! is_user_logged_in() ) {
+      wp_safe_redirect( home_url( '/partner/login/' ) );
+      exit;
+    }
+    status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Partner Dashboard — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Partner Dashboard — iKAN Health', 999 );
+    $tpl = locate_template( 'partner-account.php' );
+    if ( $tpl ) {
+      load_template( $tpl );
+      exit;
+    }
   }
 
-  // Intercept Partner paths (/partner, /partner/account)
+  // Intercept Partner Auth paths (/partner/join, /partner/login, /partner/signup, /partner/account)
   if (
+    $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
     $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply/' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
     $req_path === 'professional-application' || str_starts_with( $req_path, 'professional-application/' )
   ) {
+    if ( $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ) {
+      status_header( 200 );
+      global $wp_query;
+      if ( $wp_query ) { $wp_query->is_404 = false; }
+      add_filter( 'pre_get_document_title', fn() => 'Partner Sign Up — iKAN Health', 999 );
+      add_filter( 'rank_math/frontend/title', fn() => 'Partner Sign Up — iKAN Health', 999 );
+      $tpl = locate_template( 'partner-account.php' );
+      if ( $tpl ) {
+        load_template( $tpl );
+        exit;
+      }
+    }
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
@@ -2655,7 +2680,8 @@ function ikan_handle_oauth_callback(): void {
       $c = FluentCrmApi( 'contacts' )->getContact( $email );
       $has_partner_app = $c && ! empty( $c->custom_fields()['partner_status'] );
     }
-    wp_safe_redirect( $has_partner_app ? home_url( '/partner/account/' ) : home_url( '/partner/join/' ) );
+    $dash_url = $user ? home_url( '/partner/@' . $user->user_nicename ) : home_url( '/partner/account/' );
+    wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/join/partner/basic-information' ) );
     exit;
   }
   if ( 'org' === $role ) {

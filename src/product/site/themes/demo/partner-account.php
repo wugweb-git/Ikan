@@ -12,7 +12,7 @@ $vite_css = $assets['css'] ?? '/assets/index-ioCBHsFn.css';
 $is_logged_in = is_user_logged_in();
 $current_user = $is_logged_in ? wp_get_current_user() : null;
 $req_uri_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-$force_auth_view = in_array( $req_uri_path, [ 'partner/login', 'partner/signup', 'partner/register' ], true ) || ! empty( $_GET['auth'] );
+$force_auth_view = in_array( $req_uri_path, [ 'partner/join', 'partner/login', 'partner/signup', 'partner/register' ], true ) || ! empty( $_GET['auth'] );
 
 $partner_crm_status = '';
 $partner_crm_category = '';
@@ -44,7 +44,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
     if ( is_wp_error( $signon ) ) {
       $login_error = $signon->get_error_message();
     } else {
-      wp_safe_redirect( home_url( '/partner/account/' ) );
+      wp_safe_redirect( home_url( '/partner/@' . $signon->user_nicename ) );
       exit;
     }
   } else {
@@ -298,7 +298,7 @@ get_header(); ?>
                   bUp.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all';
                 }
               }
-              if (window.location.pathname.indexOf('/signup') !== -1 || window.location.search.indexOf('tab=signup') !== -1) {
+              if (window.location.pathname.indexOf('/join') !== -1 || window.location.pathname.indexOf('/signup') !== -1 || window.location.search.indexOf('tab=signup') !== -1) {
                 switchPartnerTab('signup');
               }
               (function() {
