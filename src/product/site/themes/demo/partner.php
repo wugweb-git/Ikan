@@ -675,7 +675,7 @@ get_header(); ?>
               </div>
 
               <div class="mt-6 pt-2">
-                <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-gray-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-xs">
+                <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-gray-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-xs">
                   <span>Start Application</span>
                   <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -1167,12 +1167,10 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <?php
-// Only mount the 11-step Vite React application on sub-step routes (e.g. /join/partner/basic-information),
-// keeping the /join/partner/ landing & charter page intact.
+// Only mount the 11-step Vite React application on /partner/onboarding and /partner/onboarding/*,
+// keeping the /partner/ landing & charter page intact.
 $ikan_req = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-// On /join/partner and /join/partner/*, mount the original 11-step Become an iKAN Partner React app (Before you start + Basic Information..Public Profile).
-// On /partner/, keep the Partner Landing & Charter page intact without mounting the React app.
-if ( $ikan_req === 'join/partner' || str_starts_with( $ikan_req, 'join/partner/' ) ) :
+if ( $ikan_req === 'partner/onboarding' || str_starts_with( $ikan_req, 'partner/onboarding/' ) ) :
   if ( is_user_logged_in() ) :
     $cu = wp_get_current_user();
     $cu_phone = preg_replace( '/\D+/', '', (string) get_user_meta( $cu->ID, 'phone', true ) );

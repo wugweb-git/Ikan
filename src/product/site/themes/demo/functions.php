@@ -278,9 +278,12 @@ add_action( 'wp', function() {
     }
   }
 
-  // /partner/join/ -> redirect to /join/partner/ (Before you start 11-step intro)
-  if ( $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ) {
-    wp_redirect( home_url( '/join/partner/' ), 301 );
+  // /partner/join/ and /join/partner/ -> 301 redirect to /partner/signup/
+  if (
+    $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
+    $req_path === 'join/partner' || str_starts_with( $req_path, 'join/partner/' )
+  ) {
+    wp_redirect( home_url( '/partner/signup/' ), 301 );
     exit;
   }
 
@@ -322,7 +325,7 @@ add_action( 'wp', function() {
   }
 
   if (
-    $req_path === 'join/partner' || str_starts_with( $req_path, 'join/partner/' ) ||
+    $req_path === 'partner/onboarding' || str_starts_with( $req_path, 'partner/onboarding/' ) ||
     $req_path === 'join/professional' || str_starts_with( $req_path, 'join/professional/' ) ||
     $req_path === 'partner' || $req_path === 'partner/'
   ) {
@@ -385,11 +388,11 @@ add_action( 'wp', function() {
     'contact-us'            => '/lets-talk/',
     'calculator'            => '/burnout-cost-calculator/',
     'faqs'                  => '/faq/',
-    'partner-join'          => '/partner/join/',
+    'partner-join'          => '/partner/signup/',
     'partner-account'       => '/partner/account/',
     'corporate-join'        => '/corporate/join/',
     'corporate-portal'      => '/corporate/portal/',
-    'therapist-partnership' => '/join/partner/',
+    'therapist-partnership' => '/partner/',
   ];
   if ( isset( $canonical_aliases[ $req_path ] ) ) {
     wp_redirect( home_url( $canonical_aliases[ $req_path ] ), 301 );
@@ -534,10 +537,8 @@ add_filter( 'template_include', function( $template ) {
     return get_template_directory() . '/org.php';
   }
 
-  // 2. Partner Routes (/partner, /partner/join, /partner/account)
+  // 2. Partner Routes (/partner, /partner/login, /partner/signup, /partner/onboarding, /partner/account)
   if (
-    $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join' ) ||
-    $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply' ) ||
     str_starts_with( $req_path, 'professional-application' )
@@ -547,12 +548,14 @@ add_filter( 'template_include', function( $template ) {
   if (
     $req_path === 'partner/account' || str_starts_with( $req_path, 'partner/account' ) ||
     $req_path === 'partner/portal' || str_starts_with( $req_path, 'partner/portal' ) ||
-    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login' )
+    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login' ) ||
+    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup' ) ||
+    $req_path === 'partner/register' || str_starts_with( $req_path, 'partner/register' )
   ) {
     return get_template_directory() . '/partner-account.php';
   }
   if (
-    str_starts_with( $req_path, 'join/partner' ) || str_starts_with( $req_path, 'join/professional' ) ||
+    str_starts_with( $req_path, 'partner/onboarding' ) || str_starts_with( $req_path, 'join/professional' ) ||
     str_starts_with( $req_path, 'partner' )
   ) {
     return get_template_directory() . '/partner.php';
@@ -610,14 +613,14 @@ add_filter( 'template_include', function( $template ) {
     'delete-content'           => 'delete-data.php',
     'join'                     => 'template-auth.php',
     'partner'                  => 'partner.php',
-    'join/partner'             => 'partner.php',
+    'partner/onboarding'       => 'partner.php',
     'join/professional'        => 'partner.php',
-    'partner/join'             => 'professional-application.php',
+    'partner/signup'           => 'partner-account.php',
+    'partner/register'         => 'partner-account.php',
     'partner/apply'            => 'professional-application.php',
     'partner/account'          => 'partner-account.php',
     'partner/portal'           => 'partner-account.php',
     'partner/login'            => 'partner-account.php',
-    'join/partner/apply'       => 'professional-application.php',
     'join/professional/apply'  => 'professional-application.php',
     'professional-application' => 'professional-application.php',
   ];
@@ -1428,7 +1431,7 @@ function ikan_handle_ajax_partner_application() {
     wp_send_json_error( [ 'message' => 'Too many applications from this connection. Please try again later.' ] );
     return;
   }
-  $res = Ikan_Partner_CRM::save( wp_unslash( $_POST ), home_url( '/join/partner/' ) );
+  $res = Ikan_Partner_CRM::save( wp_unslash( $_POST ), home_url( '/partner/onboarding/' ) );
   if ( is_wp_error( $res ) ) {
     wp_send_json_error( [ 'message' => $res->get_error_message() ] );
     return;
@@ -1603,7 +1606,7 @@ function ikan_handle_ajax_partner_register() {
 
   wp_send_json_success( [
     'message'  => 'Partner account created! Opening your application...',
-    'redirect' => home_url( '/join/partner/' ),
+    'redirect' => home_url( '/partner/onboarding/' ),
   ] );
 }
 add_action( 'wp_ajax_ikan_partner_register', 'ikan_handle_ajax_partner_register' );
@@ -2165,7 +2168,7 @@ add_action( 'rest_api_init', function() {
       if ( ! is_array( $data ) || strlen( (string) wp_json_encode( $data ) ) > 200000 ) {
         return new WP_Error( 'invalid_body', 'Expected an application.', [ 'status' => 400 ] );
       }
-      $res = Ikan_Partner_CRM::save( $data, home_url( '/join/partner/' ) );
+      $res = Ikan_Partner_CRM::save( $data, home_url( '/partner/onboarding/' ) );
       if ( is_wp_error( $res ) ) {
         return $res;
       }
@@ -2707,7 +2710,7 @@ function ikan_handle_oauth_callback(): void {
       $has_partner_app = $c && ! empty( $c->custom_fields()['partner_status'] );
     }
     $dash_url = $user ? home_url( '/partner/@' . $user->user_nicename ) : home_url( '/partner/login/' );
-    wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/join/partner/' ) );
+    wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/partner/onboarding/' ) );
     exit;
   }
   if ( 'org' === $role ) {

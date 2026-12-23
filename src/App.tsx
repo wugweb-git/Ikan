@@ -197,7 +197,7 @@ const SITE_FOOTER_ROUTES = new Set([
   '/privacy', '/privacy-policy', '/terms', '/return-policy', '/cancellation-policy',
   '/assessment', '/assessment-detail',
   '/equip', '/equip-detail',
-  '/consultation', '/join/partner', '/join/professional', '/professional-application', '/partner',
+  '/consultation', '/partner/onboarding', '/join/partner', '/join/professional', '/professional-application', '/partner',
   '/resource', '/resource-detail',
   '/workplace-privacy',
   '/burnout-cost-calculator',
@@ -310,16 +310,19 @@ function AppContent() {
       // the page reads its step from the URL itself.
       const norm = path.replace(/\/+$/, '');
       if (
+        norm === '/partner/onboarding' ||
+        norm.startsWith('/partner/onboarding/') ||
         norm === '/join/partner' ||
         norm.startsWith('/join/partner/') ||
         norm === '/join/professional' ||
         norm.startsWith('/join/professional/') ||
         norm === '/professional-application' ||
-        norm.startsWith('/professional-application/') ||
-        norm === '/partner' ||
-        norm.startsWith('/partner/')
+        norm.startsWith('/professional-application/')
       ) {
-        return '/join/partner';
+        return '/partner/onboarding';
+      }
+      if (norm === '/partner') {
+        return '/partner';
       }
       /* A programme's own pages live under it — /equip/<slug>/result and
          /equip/<slug>/diary. Checked BEFORE the bare slug, or `sleep-tight/diary`
@@ -400,6 +403,7 @@ function AppContent() {
         '/consultation', '/resource', '/resource-detail', '/account', 
         '/about', '/service', '/services', '/faq', '/privacy', '/privacy-policy', '/terms', '/contact', '/contact-us', '/return-policy', '/cancellation-policy', '/login', '/signup', '/register', '/reset-password',
         '/admin', '/admin/login',
+        '/partner/onboarding',
         '/join/partner',
         '/join/professional',
         '/professional-application',
@@ -415,16 +419,16 @@ function AppContent() {
       
       const normPath = path.replace(/\/+$/, '');
       if (
+        normPath === '/partner/onboarding' ||
+        normPath.startsWith('/partner/onboarding/') ||
         normPath === '/join/partner' ||
         normPath.startsWith('/join/partner/') ||
         normPath === '/join/professional' ||
         normPath.startsWith('/join/professional/') ||
         normPath === '/professional-application' ||
-        normPath.startsWith('/professional-application/') ||
-        normPath === '/partner' ||
-        normPath.startsWith('/partner/')
+        normPath.startsWith('/professional-application/')
       ) {
-        startTransition(() => setCurrentRoute('/join/partner'));
+        startTransition(() => setCurrentRoute('/partner/onboarding'));
         if (typeof window !== 'undefined') window.history.pushState({}, '', route);
         return;
       }
@@ -571,18 +575,18 @@ function AppContent() {
       const path = window.location.pathname;
       const norm = path.replace(/\/+$/, '');
       if (
+        norm === '/partner/onboarding' ||
+        norm.startsWith('/partner/onboarding/') ||
         norm === '/join/partner' ||
         norm.startsWith('/join/partner/') ||
         norm === '/join/professional' ||
         norm.startsWith('/join/professional/') ||
         norm === '/professional-application' ||
-        norm.startsWith('/professional-application/') ||
-        norm === '/partner' ||
-        norm.startsWith('/partner/')
+        norm.startsWith('/professional-application/')
       ) {
         // The wizard follows its own steps on popstate; leave the page mounted
         // and do not scroll, or Back between steps would jump to the top.
-        startTransition(() => setCurrentRoute('/join/partner'));
+        startTransition(() => setCurrentRoute('/partner/onboarding'));
         return;
       } else if (path.startsWith('/assessment/') && path !== '/assessment/') {
         setAssessmentSlug(path.split('/assessment/')[1]);
@@ -753,6 +757,7 @@ function AppContent() {
           return withSuspense(<AuthRedirect path="/signup" />);
         case '/reset-password':
           return withSuspense(<ResetPassword onNavigate={handleNavigate} />);
+        case '/partner/onboarding':
         case '/join/partner':
         case '/join/professional':
         case '/professional-application':

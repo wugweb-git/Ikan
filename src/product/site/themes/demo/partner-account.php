@@ -53,7 +53,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
           $has_app = $c && ! empty( $c->custom_fields()['partner_status'] );
         } catch ( Throwable $e ) {}
       }
-      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename ) : home_url( '/join/partner/basic-information' ) );
+      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename ) : home_url( '/partner/onboarding/basic-information' ) );
       exit;
     }
   } else {
@@ -144,7 +144,7 @@ get_header(); ?>
                 <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-700 shrink-0"></i>
                 <span>No partner application found for <strong><?php echo esc_html( $current_user->user_email ); ?></strong> yet.</span>
               </div>
-              <a href="<?php echo esc_url( home_url( '/join/partner/basic-information' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Profile &rarr;</a>
+              <a href="<?php echo esc_url( home_url( '/partner/onboarding/basic-information' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Profile &rarr;</a>
             </div>
           <?php endif; ?>
 
@@ -186,7 +186,7 @@ get_header(); ?>
             <div class="p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs mt-6">
               <h3 class="text-sm font-bold text-gray-900">Not yet an iKAN Provider?</h3>
               <p class="text-xs text-gray-600 mt-1 mb-3">Join verified therapists and psychologists across India. 90/10 split, zero listing fees.</p>
-              <a href="<?php echo esc_url( home_url( '/join/partner/basic-information' ) ); ?>" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 underline">
+              <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950 underline">
                 <span>Apply to join the network &rarr;</span>
               </a>
             </div>
@@ -310,7 +310,7 @@ get_header(); ?>
                     if (data && data.success) {
                       al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
                       al.textContent = data.data.message || 'Account created!';
-                      window.location.href = (data.data && data.data.redirect) ? data.data.redirect : '/join/partner/';
+                      window.location.href = (data.data && data.data.redirect) ? data.data.redirect : '/partner/onboarding/';
                     } else {
                       al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-red-50 border border-red-200 text-red-800';
                       al.textContent = (data && data.data && data.data.message) ? data.data.message : 'Unable to create account.';

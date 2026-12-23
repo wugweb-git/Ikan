@@ -50,7 +50,7 @@ const STEPS = [
    step title ("Availability & Fees" → availability-and-fees). /join/partner is
    the intro and /join/partner/submitted the confirmation. Back and Forward walk
    the steps; a link to a step not reached yet lands on the furthest reached. */
-const BASE_PATH = '/join/partner';
+const BASE_PATH = '/partner/onboarding';
 const stepSlug = (title: string) =>
   title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const STEP_SLUGS = STEPS.map((s) => stepSlug(s.title));
@@ -59,7 +59,7 @@ const stepPath = (i: number) => `${BASE_PATH}/${STEP_SLUGS[i]}`;
 /** The step a path names: a step index, 'intro', or 'submitted'. Unknown slugs read as the intro. */
 function stepFromPath(pathname: string): number | 'intro' | 'submitted' {
   const norm = pathname.replace(/\/+$/, '');
-  const prefix = ['/join/partner', '/join/professional', '/professional-application', '/partner'].find((p) => norm.startsWith(p)) || BASE_PATH;
+  const prefix = ['/partner/onboarding', '/join/partner', '/join/professional', '/professional-application', '/partner'].find((p) => norm.startsWith(p)) || BASE_PATH;
   const rest = norm.slice(prefix.length).replace(/^\//, '');
   if (!rest) return 'intro';
   if (rest === 'submitted') return 'submitted';
