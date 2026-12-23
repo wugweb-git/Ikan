@@ -11,6 +11,8 @@ $vite_css = $assets['css'] ?? '/assets/index-ioCBHsFn.css';
 
 $is_logged_in = is_user_logged_in();
 $current_user = $is_logged_in ? wp_get_current_user() : null;
+$req_uri_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+$force_auth_view = in_array( $req_uri_path, [ 'partner/login', 'partner/signup', 'partner/register' ], true ) || ! empty( $_GET['auth'] );
 
 $partner_crm_status = '';
 $partner_crm_category = '';
@@ -53,11 +55,11 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
 get_header(); ?>
 
 <main id="main-content" tabindex="-1" class="flex-1 w-full relative outline-none p-0" role="main" aria-label="Partner Account Portal">
-  <div class="ikan2-theme ikan2-type accent-calm site-page-below-nav min-h-[calc(100vh-112px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8" style="font-family: var(--font-sans); background: #FAF9F6; color: #151515;">
+  <div class="ikan2-theme info-page site-page-below-nav" style="min-height: calc(100vh - 112px); display: flex; align-items: center; padding: 48px 16px; background: var(--canvas); color: var(--foreground);">
     
-    <div class="site-container w-full max-w-4xl mx-auto">
+    <div class="site-container" style="width: 100%; max-width: 980px; margin: 0 auto;">
       
-      <?php if ( $is_logged_in ) : ?>
+      <?php if ( $is_logged_in && ! $force_auth_view ) : ?>
         <!-- ── Logged In Clinician Account Dashboard ── -->
         <div class="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-lg">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-gray-100 gap-4">
@@ -145,17 +147,14 @@ get_header(); ?>
           
           <!-- Left Column: Trust & Portal Context -->
           <div class="order-2 lg:order-1 lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold tracking-wider uppercase">
-              <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i>
-              <span>Provider Network Portal</span>
-            </div>
+            <p class="info-eyebrow" style="margin:0;">Provider Network Portal</p>
 
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight" style="font-family: var(--font-display);">
+            <h1 class="info-title" style="margin:0;">
               Sign in to your<br>
-              <span class="text-teal-800 italic font-serif">Practitioner Account</span>
+              <span style="color: var(--brand-teal-ink); font-style: italic;">Practitioner Account</span>
             </h1>
 
-            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+            <p class="info-subtitle" style="margin:0;">
               Access your consultation appointments, pre-screened client intake context, daily payout statements, and practice schedule.
             </p>
 
@@ -186,9 +185,9 @@ get_header(); ?>
 
           <!-- Right Column: Sign In Card -->
           <div class="order-1 lg:order-2 lg:col-span-6">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200/90 shadow-xl max-w-md mx-auto">
+            <div class="rounded-3xl p-6 sm:p-8 md:p-10 max-w-md mx-auto" style="background: var(--card); border: 1px solid var(--border); box-shadow: 0 20px 45px rgba(21,21,21,0.06);">
               
-              <div class="flex rounded-xl bg-gray-100 p-1 mb-5" role="tablist">
+              <div class="flex rounded-xl p-1 mb-5" role="tablist" style="background: var(--secondary);">
                 <button type="button" id="partner-tab-signin" role="tab" aria-selected="true" onclick="switchPartnerTab('signin')" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all">Sign In</button>
                 <button type="button" id="partner-tab-signup" role="tab" aria-selected="false" onclick="switchPartnerTab('signup')" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all">Create Account</button>
               </div>
@@ -241,7 +240,7 @@ get_header(); ?>
                   <label for="remember-me" class="text-xs text-gray-600">Keep me signed in on this device</label>
                 </div>
 
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-semibold text-sm shadow-md transition-colors mt-2">
+                <button type="submit" class="info-button w-full justify-center mt-2">
                   <span>Sign In</span>
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -274,7 +273,7 @@ get_header(); ?>
                     <label for="partner-reg-pass" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Password * (min 8 chars)</label>
                     <input type="password" id="partner-reg-pass" name="password" required minlength="8" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:border-gray-900 focus:bg-white focus:outline-none">
                   </div>
-                  <button type="submit" id="partner-reg-btn" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-semibold text-sm shadow-md transition-colors">
+                  <button type="submit" id="partner-reg-btn" class="info-button w-full justify-center">
                     <span>Create Account &amp; Continue Profile &rarr;</span>
                   </button>
                 </form>
@@ -289,10 +288,12 @@ get_header(); ?>
                 var bUp = document.getElementById('partner-tab-signup');
                 if (tab === 'signup') {
                   sIn.classList.add('hidden'); sUp.classList.remove('hidden');
+                  bUp.setAttribute('aria-selected', 'true'); bIn.setAttribute('aria-selected', 'false');
                   bUp.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all';
                   bIn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all';
                 } else {
                   sUp.classList.add('hidden'); sIn.classList.remove('hidden');
+                  bIn.setAttribute('aria-selected', 'true'); bUp.setAttribute('aria-selected', 'false');
                   bIn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all';
                   bUp.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all';
                 }
