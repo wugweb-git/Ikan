@@ -3526,7 +3526,7 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
         }
       }
     }
-    $sub->updateCustomFieldValues( $meta_updates, false );
+    $sub->syncCustomFieldValues( $meta_updates, false );
     $summary['contacts_tagged']++;
   }
 
