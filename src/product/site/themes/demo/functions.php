@@ -413,8 +413,8 @@ add_filter( 'redirect_canonical', function( $redirect_url, $requested_url ) {
     'article', 'articles', 'assessment', 'assessments', 'equip', 'equip-programs',
     'program', 'programs', 'consult', 'consultation', 'lets-talk',
     'burnout-cost-calculator', 'calculator', 'faq', 'faqs', 'org', 'organisation',
-    'partner', 'professional-application', 'join/professional',
-    'partner/account', 'corporate', 'corporate/join', 'corporate/portal',
+    'partner', 'partner/signup', 'partner/login', 'partner/onboarding',
+    'corporate', 'corporate/signup', 'corporate/login',
     'login', 'signup', 'register', 'forgot-password', 'phone-login', 'join'
   ];
   if (
@@ -2489,8 +2489,8 @@ function ikan_render_social_auth_buttons( string $role = 'member' ): void {
 
 function ikan_oauth_redirect_back( string $role, string $error = '' ): void {
   $map = [
-    'partner' => home_url( '/partner/account/' ),
-    'org'     => home_url( '/corporate/portal/' ),
+    'partner' => home_url( '/partner/login/' ),
+    'org'     => home_url( '/corporate/login/' ),
     'member'  => home_url( '/login/' ),
   ];
   $dest = $map[ $role ] ?? home_url( '/login/' );
@@ -2694,7 +2694,7 @@ add_action( 'admin_menu', function() {
       ?>
       <div class="wrap">
         <h1>iKAN Social Auth (Google &amp; LinkedIn)</h1>
-        <p>Used on Member Sign In/Up (<code>/login/</code>, <code>/signup/</code>), Partner Portal (<code>/partner/account/</code>), and Organisation Portal (<code>/corporate/portal/</code>).</p>
+        <p>Used on Member Sign In/Up (<code>/login/</code>, <code>/signup/</code>), Partner Portal (<code>/partner/login/</code>, <code>/partner/signup/</code>), and Corporate Portal (<code>/corporate/login/</code>, <code>/corporate/signup/</code>).</p>
         <form method="post">
           <?php wp_nonce_field( 'ikan_social_auth_save' ); ?>
           <table class="form-table">
