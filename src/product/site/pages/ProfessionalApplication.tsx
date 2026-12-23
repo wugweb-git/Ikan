@@ -806,29 +806,15 @@ export function ProfessionalApplication({ onNavigate }: ProfessionalApplicationP
     setSubmitting(true);
     setSubmitError(null);
     try {
-      // Its own route, not the old `/public/professional-application`: a server
-      // that predates this form would accept the old path and store contact and
-      // verification where the public directory reads. An old server 404s here.
-      const res = await fetch(`${API}/public/partner-application`, {
+      const payload = toPayload(form);
+      const wpRes = await fetch('/wp-json/ikan/v1/partner-application', {
         method: 'POST',
-        headers: await getAuthHeaders(true),
-        body: JSON.stringify(toPayload(form)),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, source: 'website' }),
       });
-      if (res.status === 404) throw new Error("We can't receive applications just yet. Your answers are saved on this device, so please try again later.");
-      const result = await res.json().catch(() => ({}));
-      if (!res.ok || !result.success) throw new Error(result.error || 'Failed to submit application');
-
-      // The same application to WordPress, where it is kept in Fluent Forms (form 4) and as a
-      // FluentCRM contact with the partner fields, list and tags (see the theme's
-      // includes/class-ikan-partner-crm.php). It never blocks the applicant.
-      try {
-        await fetch('/wp-json/ikan/v1/partner-application', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...toPayload(form), application_id: result.applicationId ?? '', source: 'website' }),
-        });
-      } catch (crmErr) {
-        console.warn('Partner application to WordPress:', crmErr);
+      const wpResult = await wpRes.json().catch(() => ({}));
+      if (!wpRes.ok || wpResult?.success === false) {
+        throw new Error(wpResult?.message || 'Failed to submit application. Please try again.');
       }
 
       clearDraft();
