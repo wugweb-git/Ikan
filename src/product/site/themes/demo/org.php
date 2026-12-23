@@ -2,8 +2,29 @@
 /**
  * Template Name: Organization Portal
  * Template Post Type: page
- * Description: Authentic iKAN for Organisations Portal — 1:1 match with OrgPortal.tsx, Insights.tsx, People.tsx, Settings.tsx
+ * Description: Authentic iKAN for Organisations Dashboard (/corporate/@<company>/dashboard)
  */
+
+if ( ! is_user_logged_in() ) {
+  wp_safe_redirect( home_url( '/corporate/login/' ) );
+  exit;
+}
+
+$cu          = wp_get_current_user();
+$org_company = trim( (string) get_user_meta( $cu->ID, 'org_company', true ) );
+if ( ! $org_company && function_exists( 'FluentCrmApi' ) ) {
+  try {
+    $crm = FluentCrmApi( 'contacts' )->getContact( $cu->user_email );
+    if ( $crm ) {
+      $org_company = trim( (string) ( $crm->custom_fields()['org_company'] ?? '' ) );
+    }
+  } catch ( Throwable $e ) {}
+}
+if ( ! $org_company ) {
+  $org_company = 'Wugweb';
+}
+$org_slug    = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $org_company ), '-' ) ) ?: 'wugweb';
+$org_initial = strtoupper( substr( $org_company, 0, 1 ) );
 
 $assets = ikan_get_vite_assets();
 $vite_js = $assets['js'];
@@ -356,21 +377,20 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
 </head>
 <body class="ikan2-theme">
 
-<?php $org_logged_in = is_user_logged_in(); ?>
 <div id="root">
-  <!-- Portal Dashboard (shown when authenticated or via Interactive Demo) -->
-  <div id="org-app" class="ikan2-theme org-portal" style="display: <?php echo $org_logged_in ? 'block' : 'none'; ?>;">
+  <!-- Authenticated Corporate Dashboard -->
+  <div id="org-app" class="ikan2-theme org-portal" style="display: block;">
 
     <!-- Sticky Navigation Bar -->
     <header class="org-bar">
       <div class="org-bar__inner">
-        <a class="org-bar__brand" href="<?php echo esc_url( home_url( '/org' ) ); ?>">
+        <a class="org-bar__brand" href="<?php echo esc_url( home_url( '/corporate/@' . $org_slug . '/dashboard' ) ); ?>">
           <img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) ); ?>" alt="iKAN" width="32" height="32">
           iKAN
         </a>
         <span class="org-bar__org">
-          <span class="org-bar__initial">W</span>
-          Wugweb (Demo)
+          <span class="org-bar__initial"><?php echo esc_html( $org_initial ); ?></span>
+          <?php echo esc_html( $org_company ); ?>
         </span>
 
         <span class="org-bar__spacer"></span>
@@ -381,13 +401,13 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
           <button type="button" class="org-tab" data-target="tab-settings">Settings</button>
         </nav>
 
-        <a href="<?php echo esc_url( home_url( '/corporate/join' ) ); ?>" class="org-button" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
+        <a href="<?php echo esc_url( home_url( '/corporate/' ) ); ?>" class="org-button" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
           Request Pilot
         </a>
 
-        <button type="button" id="btn-toggle-login-view" class="org-button org-button--quiet" style="height: 36px; padding: 0 14px; font-size: 13px;">
-          Sign in
-        </button>
+        <a href="<?php echo esc_url( wp_logout_url( home_url( '/corporate/login/' ) ) ); ?>" class="org-button org-button--quiet" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
+          Sign out
+        </a>
       </div>
     </header>
 
@@ -395,7 +415,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
     <section id="tab-overview" class="org-page org-tab-content">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div>
-          <h1 class="org-page__title">Wugweb Technologies</h1>
+          <h1 class="org-page__title"><?php echo esc_html( $org_company ); ?></h1>
           <p class="org-page__lede">Aggregate wellbeing insight across 240 eligible members. Privacy threshold k &ge; 5 strictly enforced.</p>
         </div>
         <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="org-button org-button--quiet" style="font-size: 13px;">
@@ -635,152 +655,13 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
 
   </div><!-- /#org-app -->
 
-  <!-- Organisation Sign In / Sign Up Screen (.org-login) -->
-  <div id="org-login-view" class="ikan2-theme org-portal org-login" style="display: <?php echo $org_logged_in ? 'none' : 'grid'; ?>;">
-    <aside class="org-login__art" aria-hidden="true">
-      <img src="<?php echo esc_url( $hero_img ); ?>" alt="Calm lake">
-      <div class="org-login__scrim"></div>
-      <div class="org-login__words">
-        <h2>Wellbeing your people can use, and you can measure.</h2>
-        <p>Aggregate insight into how your organisation is doing — never a window into any one person.</p>
-      </div>
-    </aside>
-
-    <div class="org-login__form">
-      <a class="org-bar__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" style="margin-bottom: 24px;">
-        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) ); ?>" alt="iKAN Health logo" width="32" height="32">
-        iKAN
-      </a>
-
-      <div class="org-login__card">
-        <div style="display:flex; gap:6px; background:#f3f4f6; padding:4px; border-radius:12px; margin-bottom:16px;">
-          <button type="button" id="org-auth-tab-in" onclick="switchOrgAuthTab('in')" style="flex:1; padding:8px 12px; border-radius:9px; font-size:13px; font-weight:600; border:none; cursor:pointer; background:#fff; color:#151515;">Sign in</button>
-          <button type="button" id="org-auth-tab-up" onclick="switchOrgAuthTab('up')" style="flex:1; padding:8px 12px; border-radius:9px; font-size:13px; font-weight:600; border:none; cursor:pointer; background:transparent; color:#6b7280;">Create account</button>
-        </div>
-
-        <div id="org-auth-pane-in">
-        <h1 class="org-page__title" style="font-size: 24px; line-height: 32px;">
-          Organisation sign in
-        </h1>
-        <p class="org-page__lede" style="font-size: 14px; margin-bottom: 20px;">
-          For administrators of an organisation that uses iKAN. Looking for your own member account? That lives in the app.
-        </p>
-
-        <form onsubmit="event.preventDefault(); document.getElementById('org-login-view').style.display='none'; document.getElementById('org-app').style.display='block';">
-          <label class="org-field">
-            <span>Work email</span>
-            <input type="email" id="org-login-email" required placeholder="you@yourcompany.com" value="admin@wugweb.com">
-          </label>
-          <label class="org-field">
-            <span>Password</span>
-            <input type="password" id="org-login-password" required value="WugWeb123@">
-          </label>
-
-          <div style="margin-top: 10px; text-align: center;">
-            <button type="button" onclick="document.getElementById('org-login-email').value='admin@wugweb.com'; document.getElementById('org-login-password').value='WugWeb123@';" style="background: none; border: none; font-size: 12px; color: var(--brand-teal-ink); font-weight: 600; cursor: pointer; text-decoration: underline;">
-              Fill Demo Credentials: admin@wugweb.com / WugWeb123@
-            </button>
-          </div>
-
-          <div style="margin-top: 20px;">
-            <button type="submit" class="org-button" style="width: 100%; justify-content: center;">
-              Sign in
-            </button>
-          </div>
-          <div style="margin-top: 10px;">
-            <button type="button" id="btn-back-to-demo" class="org-button org-button--quiet" style="width: 100%; justify-content: center;">
-              Explore Interactive Demo
-            </button>
-          </div>
-        </form>
-
-        <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'org' ); ?>
-        </div>
-
-        <div id="org-auth-pane-up" style="display:none;">
-          <h2 class="org-page__title" style="font-size: 24px; line-height: 32px;">Create organisation account</h2>
-          <p class="org-page__lede" style="font-size: 14px; margin-bottom: 16px;">Register your work account to open the Organisation Portal or complete a pilot request.</p>
-          <div id="org-reg-alert" style="display:none; padding:10px 12px; border-radius:10px; font-size:12px; margin-bottom:12px;" role="alert"></div>
-          <form id="form-org-register">
-            <?php wp_nonce_field( 'ikan_form_nonce', 'nonce' ); ?>
-            <label class="org-field"><span>Full name *</span><input type="text" name="full_name" required placeholder="Priya Sharma"></label>
-            <label class="org-field"><span>Work email *</span><input type="email" name="email" required placeholder="priya@company.com"></label>
-            <label class="org-field"><span>Organisation name *</span><input type="text" name="company" required placeholder="Company Pvt Ltd"></label>
-            <label class="org-field"><span>Password * (min 8 chars)</span><input type="password" name="password" required minlength="8" placeholder="••••••••••••"></label>
-            <div style="margin-top: 16px;">
-              <button type="submit" id="org-reg-btn" class="org-button" style="width: 100%; justify-content: center;">Create account &amp; open portal</button>
-            </div>
-          </form>
-          <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'org' ); ?>
-        </div>
-
-        <script>
-        function switchOrgAuthTab(t) {
-          var pIn = document.getElementById('org-auth-pane-in'), pUp = document.getElementById('org-auth-pane-up');
-          var bIn = document.getElementById('org-auth-tab-in'), bUp = document.getElementById('org-auth-tab-up');
-          if (t === 'up') {
-            pIn.style.display = 'none'; pUp.style.display = 'block';
-            bUp.style.background = '#fff'; bUp.style.color = '#151515';
-            bIn.style.background = 'transparent'; bIn.style.color = '#6b7280';
-          } else {
-            pUp.style.display = 'none'; pIn.style.display = 'block';
-            bIn.style.background = '#fff'; bIn.style.color = '#151515';
-            bUp.style.background = 'transparent'; bUp.style.color = '#6b7280';
-          }
-        }
-        (function() {
-          var f = document.getElementById('form-org-register');
-          var al = document.getElementById('org-reg-alert');
-          var btn = document.getElementById('org-reg-btn');
-          if (!f) return;
-          f.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            al.style.display = 'none';
-            var fd = new FormData(f);
-            fd.append('action', 'ikan_org_register');
-            btn.disabled = true; btn.textContent = 'Creating account...';
-            try {
-              var res = await fetch('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: fd });
-              var data = await res.json();
-              if (data && data.success) {
-                document.getElementById('org-login-view').style.display = 'none';
-                document.getElementById('org-app').style.display = 'block';
-              } else {
-                al.style.display = 'block'; al.style.background = '#fef2f2'; al.style.color = '#991b1b';
-                al.textContent = (data && data.data && data.data.message) ? data.data.message : 'Unable to create account.';
-                btn.disabled = false; btn.textContent = 'Create account & open portal';
-              }
-            } catch (err) {
-              al.style.display = 'block'; al.style.background = '#fef2f2'; al.style.color = '#991b1b';
-              al.textContent = 'Network error. Please try again.';
-              btn.disabled = false; btn.textContent = 'Create account & open portal';
-            }
-          });
-        })();
-        </script>
-
-        <p style="margin-top: 24px; font-size: 13px; color: var(--muted-foreground); line-height: 20px;">
-          No access yet? Ask whoever set up iKAN at your organisation, or write to <a href="mailto:support@ikanhealth.in" style="color: var(--brand-teal-ink); font-weight: 600;">support@ikanhealth.in</a>.
-        </p>
-
-        <p style="margin-top: 12px; font-size: 13px; text-align: center;">
-          <a href="<?php echo esc_url( home_url( '/corporate/join' ) ); ?>" style="color: var(--brand-teal-ink); font-weight: 600; text-decoration: underline;">Looking to onboard your organisation? Request a pilot &rarr;</a>
-        </p>
-      </div>
-    </div>
-  </div><!-- /#org-login-view -->
-
 </div><!-- /#root -->
 
-<!-- Tab Switcher & Interactive Demo Logic -->
+<!-- Tab Switcher -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const tabs = document.querySelectorAll('.org-tab');
   const sections = document.querySelectorAll('.org-tab-content');
-  const toggleBtn = document.getElementById('btn-toggle-login-view');
-  const backDemoBtn = document.getElementById('btn-back-to-demo');
-  const orgApp = document.getElementById('org-app');
-  const loginView = document.getElementById('org-login-view');
 
   tabs.forEach(tab => {
     tab.addEventListener('click', function() {
@@ -797,20 +678,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
   });
-
-  if (toggleBtn && orgApp && loginView) {
-    toggleBtn.addEventListener('click', function() {
-      orgApp.style.display = 'none';
-      loginView.style.display = 'grid';
-    });
-  }
-
-  if (backDemoBtn && orgApp && loginView) {
-    backDemoBtn.addEventListener('click', function() {
-      loginView.style.display = 'none';
-      orgApp.style.display = 'block';
-    });
-  }
 });
 </script>
 

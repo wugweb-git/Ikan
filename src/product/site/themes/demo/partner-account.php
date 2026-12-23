@@ -74,7 +74,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
           $has_app = $c && ! empty( $c->custom_fields()['partner_status'] );
         } catch ( Throwable $e ) {}
       }
-      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename ) : home_url( '/partner/onboarding/' ) );
+      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename . '/dashboard' ) : home_url( '/partner/onboarding/' ) );
       exit;
     }
   } else {
