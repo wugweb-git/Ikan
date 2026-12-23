@@ -1171,9 +1171,10 @@ document.addEventListener('DOMContentLoaded', function() {
 // keeping the /partner/ landing & charter page intact.
 $ikan_req = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 if ( $ikan_req === 'partner/onboarding' || str_starts_with( $ikan_req, 'partner/onboarding/' ) ) :
-  if ( is_user_logged_in() ) :
-    $cu = wp_get_current_user();
-    $cu_phone = preg_replace( '/\D+/', '', (string) get_user_meta( $cu->ID, 'phone', true ) );
+  $psess = function_exists( 'ikan_get_portal_session' ) ? ikan_get_portal_session( 'partner' ) : null;
+  if ( $psess && ! empty( $psess['contact'] ) ) :
+    $pc = $psess['contact'];
+    $cu_phone = preg_replace( '/\D+/', '', (string) $pc->phone );
     if ( strlen( $cu_phone ) > 10 && str_starts_with( $cu_phone, '91' ) ) {
       $cu_phone = substr( $cu_phone, -10 );
     }
@@ -1184,8 +1185,8 @@ if ( $ikan_req === 'partner/onboarding' || str_starts_with( $ikan_req, 'partner/
     var k = 'ikan.partner-application.draft.v1';
     var existing = JSON.parse(localStorage.getItem(k) || '{}');
     var form = existing.form || {};
-    if (!form.fullName) form.fullName = <?php echo wp_json_encode( (string) ( $cu->display_name ?: $cu->first_name ) ); ?>;
-    if (!form.email) form.email = <?php echo wp_json_encode( (string) $cu->user_email ); ?>;
+    if (!form.fullName) form.fullName = <?php echo wp_json_encode( (string) ( $pc->full_name ?: $pc->first_name ) ); ?>;
+    if (!form.email) form.email = <?php echo wp_json_encode( (string) $pc->email ); ?>;
     if (!form.phone && <?php echo wp_json_encode( $cu_phone ); ?>) form.phone = <?php echo wp_json_encode( $cu_phone ); ?>;
     localStorage.setItem(k, JSON.stringify({ form: form, step: existing.step || 0, reached: existing.reached || 0 }));
   } catch (e) {}

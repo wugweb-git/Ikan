@@ -14,9 +14,13 @@ $cta_url     = ! empty( $attributes['ctaUrl'] ) ? home_url( $attributes['ctaUrl'
 $signin_url  = ! empty( $attributes['signInUrl'] ) ? $attributes['signInUrl'] : 'https://app.ikanhealth.in/login';
 $current_url = home_url( add_query_arg( [] ) );
 $req_path_hdr = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-$is_logged_in_user = is_user_logged_in();
+$portal_sess = function_exists( 'ikan_get_portal_session' ) ? ikan_get_portal_session() : null;
+$is_logged_in_user = (bool) $portal_sess || is_user_logged_in();
 if ( $is_logged_in_user ) {
-  if ( str_starts_with( $req_path_hdr, 'partner' ) ) {
+  if ( $portal_sess ) {
+    $logout_role = in_array( $portal_sess['role'] ?? '', [ 'partner', 'org', 'member' ], true ) ? $portal_sess['role'] : 'member';
+    $signout_url = add_query_arg( 'ikan_portal_logout', $logout_role, home_url( '/' ) );
+  } elseif ( str_starts_with( $req_path_hdr, 'partner' ) ) {
     $signout_url = wp_logout_url( home_url( '/partner/login/' ) );
   } elseif ( str_starts_with( $req_path_hdr, 'corporate' ) ) {
     $signout_url = wp_logout_url( home_url( '/corporate/login/' ) );
