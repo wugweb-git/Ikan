@@ -59,7 +59,7 @@ const stepPath = (i: number) => `${BASE_PATH}/${STEP_SLUGS[i]}`;
 /** The step a path names: a step index, 'intro', or 'submitted'. Unknown slugs read as the intro. */
 function stepFromPath(pathname: string): number | 'intro' | 'submitted' {
   const norm = pathname.replace(/\/+$/, '');
-  const prefix = ['/partner/onboarding', '/join/partner', '/join/professional', '/professional-application', '/partner'].find((p) => norm.startsWith(p)) || BASE_PATH;
+  const prefix = ['/partner/onboarding', '/join/professional', '/professional-application', '/partner'].find((p) => norm.startsWith(p)) || BASE_PATH;
   const rest = norm.slice(prefix.length).replace(/^\//, '');
   if (!rest) return 'intro';
   if (rest === 'submitted') return 'submitted';

@@ -786,7 +786,7 @@ class Ikan_FluentCRM_Templates
 						  </ol>
 						</div>',
 						'cta_label'    => 'Learn More About Our Clinical Protocol',
-						'cta_url'      => 'https://ikanhealth.in/join/partner/',
+						'cta_url'      => 'https://ikanhealth.in/partner/onboarding/',
 					)
 				),
 			),

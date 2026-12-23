@@ -53,7 +53,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
           $has_app = $c && ! empty( $c->custom_fields()['partner_status'] );
         } catch ( Throwable $e ) {}
       }
-      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename ) : home_url( '/partner/onboarding/basic-information' ) );
+      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename ) : home_url( '/partner/onboarding/' ) );
       exit;
     }
   } else {
@@ -144,7 +144,7 @@ get_header(); ?>
                 <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-700 shrink-0"></i>
                 <span>No partner application found for <strong><?php echo esc_html( $current_user->user_email ); ?></strong> yet.</span>
               </div>
-              <a href="<?php echo esc_url( home_url( '/partner/onboarding/basic-information' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Profile &rarr;</a>
+              <a href="<?php echo esc_url( home_url( '/partner/onboarding/' ) ); ?>" class="text-amber-900 hover:text-amber-950 font-semibold underline shrink-0 sm:ml-4">Complete Partner Profile &rarr;</a>
             </div>
           <?php endif; ?>
 

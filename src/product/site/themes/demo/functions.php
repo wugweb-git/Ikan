@@ -278,17 +278,7 @@ add_action( 'wp', function() {
     }
   }
 
-  // /partner/join/ and /join/partner/ -> 301 redirect to /partner/signup/
   if (
-    $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
-    $req_path === 'join/partner' || str_starts_with( $req_path, 'join/partner/' )
-  ) {
-    wp_redirect( home_url( '/partner/signup/' ), 301 );
-    exit;
-  }
-
-  if (
-    $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply/' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
     $req_path === 'professional-application' || str_starts_with( $req_path, 'professional-application/' )
@@ -465,14 +455,13 @@ add_filter( 'redirect_canonical', function( $redirect_url, $requested_url ) {
     'article', 'articles', 'assessment', 'assessments', 'equip', 'equip-programs',
     'program', 'programs', 'consult', 'consultation', 'lets-talk',
     'burnout-cost-calculator', 'calculator', 'faq', 'faqs', 'org', 'organisation',
-    'partner', 'professional-application', 'join/partner', 'join/professional',
-    'partner/join', 'partner/account', 'corporate', 'corporate/join', 'corporate/portal',
+    'partner', 'professional-application', 'join/professional',
+    'partner/account', 'corporate', 'corporate/join', 'corporate/portal',
     'login', 'signup', 'register', 'forgot-password', 'phone-login', 'join'
   ];
   if (
     in_array( $path, $prevent_redirect, true ) ||
     str_starts_with( $path, 'join/professional/' ) ||
-    str_starts_with( $path, 'join/partner/' ) ||
     str_starts_with( $path, 'partner/' ) ||
     str_starts_with( $path, 'corporate/' ) ||
     str_starts_with( $path, 'org/' ) ||
