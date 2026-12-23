@@ -2358,12 +2358,20 @@ function ikan_portal_cookie_name(): string {
   return 'ikan_portal_session';
 }
 
+function ikan_get_crm_meta( $contact, string $key ): string {
+  if ( ! $contact || ! method_exists( $contact, 'meta' ) ) {
+    return '';
+  }
+  $row = $contact->meta()->where( 'key', $key )->first();
+  return $row ? (string) $row->value : '';
+}
+
 function ikan_portal_has_password( string $email ): bool {
   if ( ! function_exists( 'FluentCrmApi' ) || ! is_email( $email ) ) {
     return false;
   }
   $c = FluentCrmApi( 'contacts' )->getContact( $email );
-  return $c && (bool) $c->getMeta( 'ikan_portal_pass_hash' );
+  return (bool) ikan_get_crm_meta( $c, 'ikan_portal_pass_hash' );
 }
 
 function ikan_set_portal_password( string $email, string $plain_password ): void {
@@ -2372,7 +2380,7 @@ function ikan_set_portal_password( string $email, string $plain_password ): void
   }
   $c = FluentCrmApi( 'contacts' )->getContact( $email );
   if ( $c ) {
-    $c->updateMeta( 'ikan_portal_pass_hash', wp_hash_password( $plain_password ) );
+    $c->updateMeta( 'ikan_portal_pass_hash', wp_hash_password( $plain_password ), 'ikan_portal' );
   }
 }
 
@@ -2384,7 +2392,7 @@ function ikan_verify_portal_password( string $email, string $plain_password ) {
   if ( ! $c ) {
     return null;
   }
-  $hash = (string) $c->getMeta( 'ikan_portal_pass_hash' );
+  $hash = ikan_get_crm_meta( $c, 'ikan_portal_pass_hash' );
   if ( ! $hash ) {
     return null;
   }

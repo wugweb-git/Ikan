@@ -64,7 +64,8 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
 
       $cf      = (array) $contact->custom_fields();
       $has_app = ! empty( $cf['partner_status'] );
-      $partner_handle = sanitize_title( (string) $contact->getMeta( 'ikan_partner_handle' ) ?: ( current( explode( '@', $email ) ) ?: 'partner' ) );
+      $handle_meta = function_exists( 'ikan_get_crm_meta' ) ? ikan_get_crm_meta( $contact, 'ikan_partner_handle' ) : '';
+      $partner_handle = sanitize_title( $handle_meta ?: ( current( explode( '@', $email ) ) ?: 'partner' ) );
       ikan_set_portal_session( $email, 'partner', $partner_handle, $remember );
       wp_safe_redirect( $has_app ? home_url( '/partner/@' . $partner_handle . '/dashboard' ) : home_url( '/partner/onboarding/' ) );
       exit;
