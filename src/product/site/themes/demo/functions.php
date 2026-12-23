@@ -2756,36 +2756,203 @@ add_action( 'wp_ajax_ikan_portal_save_profile', 'ikan_handle_ajax_portal_save_pr
 add_action( 'wp_ajax_nopriv_ikan_portal_save_profile', 'ikan_handle_ajax_portal_save_profile' );
 
 // ── Google & LinkedIn OAuth Sign-In / Sign-Up + Profile Completion ──────────
+function ikan_get_google_client_id(): string {
+  $id = trim( (string) get_option( 'ikan_google_client_id', '' ) );
+  if ( '' !== $id ) {
+    return $id;
+  }
+  $gsk = get_option( 'googlesitekit_sign-in-with-google_settings', [] );
+  if ( is_array( $gsk ) && ! empty( $gsk['clientID'] ) ) {
+    return trim( (string) $gsk['clientID'] );
+  }
+  return '';
+}
+
+function ikan_complete_social_signin( string $provider, string $role, string $email, string $name ): string {
+  $role         = in_array( $role, [ 'member', 'partner', 'org' ], true ) ? $role : 'member';
+  $crm_provider = ( 'google' === $provider ) ? 'google' : 'email';
+  $oauth_source = ( 'partner' === $role ) ? home_url( '/partner/signup/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/signup/' ) : home_url( '/signup/' ) );
+
+  if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
+    ikan_insert_fluentform_submission( 5, [
+      'full_name'   => $name ?: $email,
+      'email'       => $email,
+      'phone'       => '',
+      'focus_areas' => ucfirst( $role ) . ' ' . ucfirst( $provider ) . ' OAuth',
+    ], $oauth_source );
+  }
+  ikan_record_lead_in_fluentcrm( [
+    'email'         => $email,
+    'name'          => $name ?: $email,
+    'user_type'     => ( 'org' === $role ) ? 'org_user' : $role,
+    'list_slug'     => ( 'partner' === $role ) ? 'partner-applicants' : ( ( 'org' === $role ) ? 'org-leads' : 'members' ),
+    'list_title'    => ( 'partner' === $role ) ? 'Partner Applicants' : ( ( 'org' === $role ) ? 'Workplace & Org Leads' : 'iKAN Members' ),
+    'tag_slug'      => $provider . '-oauth',
+    'tag_title'     => ucfirst( $provider ) . ' OAuth',
+    'custom_values' => [
+      'auth_provider' => $crm_provider,
+      'member_since'  => current_time( 'Y-m-d' ),
+      'last_seen_at'  => current_time( 'mysql' ),
+    ],
+  ] );
+
+  $contact = function_exists( 'FluentCrmApi' ) ? FluentCrmApi( 'contacts' )->getContact( $email ) : null;
+  $cf      = $contact ? (array) $contact->custom_fields() : [];
+
+  if ( 'partner' === $role ) {
+    $has_partner_app = ! empty( $cf['partner_status'] );
+    $partner_handle  = sanitize_title( current( explode( '@', $email ) ) ?: 'partner' );
+    ikan_set_portal_session( $email, 'partner', $partner_handle, true );
+    $dash_url = home_url( '/partner/@' . $partner_handle . '/dashboard' );
+    return $has_partner_app ? $dash_url : home_url( '/partner/onboarding/' );
+  }
+  if ( 'org' === $role ) {
+    $org_company  = (string) ( $cf['org_company'] ?? '' );
+    $company_slug = $org_company ? strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $org_company ), '-' ) ) : '';
+    ikan_set_portal_session( $email, 'org', $company_slug, true );
+    return $company_slug ? home_url( '/corporate/@' . $company_slug . '/dashboard' ) : home_url( '/corporate/onboarding/' );
+  }
+
+  ikan_set_portal_session( $email, 'member', '', true );
+  return home_url( '/assessments/' );
+}
+
 function ikan_render_social_auth_buttons( string $role = 'member' ): void {
-  $role = in_array( $role, [ 'member', 'partner', 'org' ], true ) ? $role : 'member';
-  $google_url   = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'google', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
-  $linkedin_url = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'linkedin', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
-  $oauth_err    = sanitize_text_field( wp_unslash( $_GET['oauth_error'] ?? '' ) );
+  $role             = in_array( $role, [ 'member', 'partner', 'org' ], true ) ? $role : 'member';
+  $google_client_id = ikan_get_google_client_id();
+  $google_secret    = trim( (string) get_option( 'ikan_google_client_secret', '' ) );
+  $use_gsi          = ( '' !== $google_client_id && '' === $google_secret );
+  $google_url       = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'google', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
+  $linkedin_url     = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'linkedin', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
+  $oauth_err        = sanitize_text_field( wp_unslash( $_GET['oauth_error'] ?? '' ) );
+  $ajax_url         = admin_url( 'admin-ajax.php' );
+  $nonce            = wp_create_nonce( 'ikan_form_nonce' );
   ?>
   <?php if ( $oauth_err ) : ?>
     <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium" role="alert">
       <?php echo esc_html( $oauth_err ); ?>
     </div>
   <?php endif; ?>
+  <div id="ikan-social-error-<?php echo esc_attr( $role ); ?>" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium" role="alert"></div>
   <div class="mt-5">
     <div class="relative flex py-2 items-center">
       <div class="flex-grow border-t border-gray-200"></div>
       <span class="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Or continue with</span>
       <div class="flex-grow border-t border-gray-200"></div>
     </div>
-    <div class="grid grid-cols-2 gap-3 mt-2">
-      <a href="<?php echo esc_url( $google_url ); ?>" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 no-underline transition-colors">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-        <span>Google</span>
-      </a>
+    <div class="grid grid-cols-2 gap-3 mt-2 items-center">
+      <?php if ( $use_gsi ) : ?>
+        <div id="ikan-gsi-btn-<?php echo esc_attr( $role ); ?>" class="min-h-[40px] flex items-center justify-center rounded-xl overflow-hidden">
+          <button type="button" onclick="window.ikanTriggerGsiPrompt && window.ikanTriggerGsiPrompt()" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 transition-colors cursor-pointer">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+            <span>Google</span>
+          </button>
+        </div>
+      <?php else : ?>
+        <a href="<?php echo esc_url( $google_url ); ?>" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 no-underline transition-colors">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+          <span>Google</span>
+        </a>
+      <?php endif; ?>
       <a href="<?php echo esc_url( $linkedin_url ); ?>" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 no-underline transition-colors">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         <span>LinkedIn</span>
       </a>
     </div>
   </div>
+  <?php if ( $use_gsi ) : ?>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+  (function(){
+    var role = <?php echo wp_json_encode( $role ); ?>;
+    var clientId = <?php echo wp_json_encode( $google_client_id ); ?>;
+    var ajaxUrl = <?php echo wp_json_encode( $ajax_url ); ?>;
+    var nonce = <?php echo wp_json_encode( $nonce ); ?>;
+    var errEl = document.getElementById('ikan-social-error-' + role);
+    function showErr(msg){
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+    function handleCredential(resp){
+      if (!resp || !resp.credential) { showErr('Google sign-in returned no credential.'); return; }
+      var fd = new FormData();
+      fd.append('action', 'ikan_google_gsi');
+      fd.append('nonce', nonce);
+      fd.append('role', role);
+      fd.append('credential', resp.credential);
+      fetch(ajaxUrl, { method: 'POST', credentials: 'same-origin', body: fd })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if (data && data.success && data.data && data.data.redirect) {
+            window.location.href = data.data.redirect;
+          } else {
+            showErr((data && data.data && data.data.message) || 'Google sign-in failed. Please try again.');
+          }
+        })
+        .catch(function(){ showErr('Network error during Google sign-in.'); });
+    }
+    window.ikanTriggerGsiPrompt = function(){
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.prompt();
+      } else {
+        showErr('Google Sign-In script is still loading. Please try again in a moment.');
+      }
+    };
+    function initGsi(){
+      if (!(window.google && google.accounts && google.accounts.id)) return false;
+      google.accounts.id.initialize({ client_id: clientId, callback: handleCredential });
+      var slot = document.getElementById('ikan-gsi-btn-' + role);
+      if (slot) {
+        var w = Math.max(150, Math.min(240, slot.offsetWidth || 180));
+        slot.innerHTML = '';
+        google.accounts.id.renderButton(slot, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', width: w });
+      }
+      return true;
+    }
+    var tries = 0;
+    var timer = setInterval(function(){
+      if (initGsi() || ++tries > 40) clearInterval(timer);
+    }, 150);
+  })();
+  </script>
+  <?php endif; ?>
   <?php
 }
+
+function ikan_handle_ajax_google_gsi(): void {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $credential = sanitize_text_field( wp_unslash( $_POST['credential'] ?? '' ) );
+  $role       = sanitize_key( wp_unslash( $_POST['role'] ?? 'member' ) );
+  $client_id  = ikan_get_google_client_id();
+
+  if ( '' === $client_id || '' === $credential ) {
+    wp_send_json_error( [ 'message' => 'Google sign-in is not available right now.' ] );
+    return;
+  }
+
+  $res = wp_remote_get( 'https://oauth2.googleapis.com/tokeninfo?id_token=' . rawurlencode( $credential ), [ 'timeout' => 15 ] );
+  if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+    wp_send_json_error( [ 'message' => 'Could not verify Google token. Please try again.' ] );
+    return;
+  }
+
+  $info  = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+  $aud   = (string) ( $info['aud'] ?? '' );
+  $email = sanitize_email( (string) ( $info['email'] ?? '' ) );
+  $name  = sanitize_text_field( (string) ( $info['name'] ?? '' ) );
+  $ver   = (string) ( $info['email_verified'] ?? '' );
+
+  if ( $aud !== $client_id || ! is_email( $email ) || ( 'true' !== $ver && '1' !== $ver ) ) {
+    wp_send_json_error( [ 'message' => 'Google account verification failed.' ] );
+    return;
+  }
+
+  $redirect = ikan_complete_social_signin( 'google', $role, $email, $name );
+  wp_send_json_success( [ 'redirect' => $redirect ] );
+}
+add_action( 'wp_ajax_ikan_google_gsi', 'ikan_handle_ajax_google_gsi' );
+add_action( 'wp_ajax_nopriv_ikan_google_gsi', 'ikan_handle_ajax_google_gsi' );
 
 function ikan_oauth_redirect_back( string $role, string $error = '' ): void {
   $map = [
@@ -2811,7 +2978,9 @@ function ikan_handle_oauth_start(): void {
     $role = 'member';
   }
 
-  $client_id = (string) get_option( "ikan_{$provider}_client_id", '' );
+  $client_id = ( 'google' === $provider )
+    ? ikan_get_google_client_id()
+    : (string) get_option( "ikan_{$provider}_client_id", '' );
   if ( '' === trim( $client_id ) ) {
     $label = ucfirst( $provider );
     ikan_oauth_redirect_back( $role, "{$label} sign-in is not configured yet in WP-Admin (Settings → iKAN Social Auth)." );
@@ -2858,7 +3027,9 @@ function ikan_handle_oauth_callback(): void {
     ikan_oauth_redirect_back( $role, 'Social sign-in was cancelled or expired. Please try again.' );
   }
 
-  $client_id     = (string) get_option( "ikan_{$provider}_client_id", '' );
+  $client_id     = ( 'google' === $provider )
+    ? ikan_get_google_client_id()
+    : (string) get_option( "ikan_{$provider}_client_id", '' );
   $client_secret = (string) get_option( "ikan_{$provider}_client_secret", '' );
   $callback      = add_query_arg( [ 'action' => 'ikan_oauth_callback', 'provider' => $provider ], admin_url( 'admin-ajax.php' ) );
 
@@ -2896,53 +3067,8 @@ function ikan_handle_oauth_callback(): void {
     ikan_oauth_redirect_back( $role, 'No verified email address was returned by ' . ucfirst( $provider ) . '.' );
   }
 
-  // Sync to Fluent Forms + FluentCRM (no wp_users record created)
-  $crm_provider = ( 'google' === $provider ) ? 'google' : 'email';
-  $oauth_source = ( 'partner' === $role ) ? home_url( '/partner/signup/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/signup/' ) : home_url( '/signup/' ) );
-  if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
-    ikan_insert_fluentform_submission( 5, [
-      'full_name'   => $name ?: $email,
-      'email'       => $email,
-      'phone'       => '',
-      'focus_areas' => ucfirst( $role ) . ' ' . ucfirst( $provider ) . ' OAuth',
-    ], $oauth_source );
-  }
-  ikan_record_lead_in_fluentcrm( [
-    'email'         => $email,
-    'name'          => $name ?: $email,
-    'user_type'     => ( 'org' === $role ) ? 'org_user' : $role,
-    'list_slug'     => ( 'partner' === $role ) ? 'partner-applicants' : ( ( 'org' === $role ) ? 'org-leads' : 'members' ),
-    'list_title'    => ( 'partner' === $role ) ? 'Partner Applicants' : ( ( 'org' === $role ) ? 'Workplace & Org Leads' : 'iKAN Members' ),
-    'tag_slug'      => $provider . '-oauth',
-    'tag_title'     => ucfirst( $provider ) . ' OAuth',
-    'custom_values' => [
-      'auth_provider' => $crm_provider,
-      'member_since'  => current_time( 'Y-m-d' ),
-      'last_seen_at'  => current_time( 'mysql' ),
-    ],
-  ] );
-
-  $contact = function_exists( 'FluentCrmApi' ) ? FluentCrmApi( 'contacts' )->getContact( $email ) : null;
-  $cf      = $contact ? (array) $contact->custom_fields() : [];
-
-  if ( 'partner' === $role ) {
-    $has_partner_app = ! empty( $cf['partner_status'] );
-    $partner_handle  = sanitize_title( current( explode( '@', $email ) ) ?: 'partner' );
-    ikan_set_portal_session( $email, 'partner', $partner_handle, true );
-    $dash_url = home_url( '/partner/@' . $partner_handle . '/dashboard' );
-    wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/partner/onboarding/' ) );
-    exit;
-  }
-  if ( 'org' === $role ) {
-    $org_company  = (string) ( $cf['org_company'] ?? '' );
-    $company_slug = $org_company ? strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $org_company ), '-' ) ) : '';
-    ikan_set_portal_session( $email, 'org', $company_slug, true );
-    wp_safe_redirect( $company_slug ? home_url( '/corporate/@' . $company_slug . '/dashboard' ) : home_url( '/corporate/signup/' ) );
-    exit;
-  }
-
-  ikan_set_portal_session( $email, 'member', '', true );
-  wp_safe_redirect( home_url( '/assessments/' ) );
+  $redirect = ikan_complete_social_signin( $provider, $role, $email, $name );
+  wp_safe_redirect( $redirect );
   exit;
 }
 add_action( 'wp_ajax_ikan_oauth_callback', 'ikan_handle_oauth_callback' );
