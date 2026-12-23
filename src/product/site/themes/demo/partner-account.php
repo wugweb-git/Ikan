@@ -155,6 +155,62 @@ if ( $is_logged_in && ! $force_auth_view ) :
               <a href="<?php echo esc_url( home_url( '/partner/onboarding/' ) ); ?>" class="font-semibold underline shrink-0 sm:ml-4" style="color: #78350f;">Complete Partner Profile &rarr;</a>
             </div>
           <?php endif; ?>
+
+          <!-- Editable Partner Profile (syncs to FluentCRM & Fluent Forms Form 4) -->
+          <div class="mt-8 pt-6" style="border-top: 1px solid var(--border);">
+            <h2 class="text-base font-bold mb-1" style="font-family: var(--font-display); color: var(--ink);">Practitioner Profile</h2>
+            <p class="text-xs mb-4" style="color: var(--muted-ink);">Updates sync directly to your FluentCRM partner record.</p>
+            <div id="partner-profile-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium" role="alert"></div>
+            <form id="form-partner-profile" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+              <?php wp_nonce_field( 'ikan_form_nonce', 'nonce' ); ?>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--muted-ink);">Full Name</label>
+                <input type="text" name="full_name" value="<?php echo esc_attr( trim( $portal_contact->full_name ?: ( $portal_contact->first_name . ' ' . $portal_contact->last_name ) ) ); ?>" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background: var(--card); border-color: var(--border); color: var(--ink);">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--muted-ink);">Phone</label>
+                <input type="tel" name="phone" value="<?php echo esc_attr( (string) $portal_contact->phone ); ?>" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background: var(--card); border-color: var(--border); color: var(--ink);">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--muted-ink);">City</label>
+                <input type="text" name="partner_city" value="<?php echo esc_attr( $partner_crm_city ?: (string) ( $cf['partner_location'] ?? '' ) ); ?>" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background: var(--card); border-color: var(--border); color: var(--ink);">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--muted-ink);">Session Fee (INR)</label>
+                <input type="number" name="partner_fee_individual" value="<?php echo esc_attr( (string) ( $cf['partner_fee_individual'] ?? '' ) ); ?>" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background: var(--card); border-color: var(--border); color: var(--ink);">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--muted-ink);">Languages</label>
+                <input type="text" name="partner_languages" value="<?php echo esc_attr( (string) ( $cf['partner_languages'] ?? '' ) ); ?>" placeholder="English, Hindi" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background: var(--card); border-color: var(--border); color: var(--ink);">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--muted-ink);">Clinical Bio</label>
+                <textarea name="bio" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" style="background: var(--card); border-color: var(--border); color: var(--ink);"><?php echo esc_textarea( (string) ( $cf['bio'] ?? '' ) ); ?></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" id="partner-profile-btn" class="info-button">Save Partner Profile</button>
+              </div>
+            </form>
+            <script>
+            (function(){
+              var f = document.getElementById('form-partner-profile'), al = document.getElementById('partner-profile-alert'), btn = document.getElementById('partner-profile-btn');
+              if (!f) return;
+              f.addEventListener('submit', async function(e){
+                e.preventDefault(); al.classList.add('hidden'); btn.disabled = true;
+                var fd = new FormData(f); fd.append('action', 'ikan_portal_save_profile');
+                try {
+                  var r = await fetch('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: fd });
+                  var d = await r.json();
+                  al.className = 'mb-4 p-3 rounded-xl text-xs font-medium ' + (d && d.success ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-red-50 border border-red-200 text-red-800');
+                  al.textContent = (d && d.data && d.data.message) ? d.data.message : 'Saved.';
+                } catch (err) {
+                  al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-red-50 border border-red-200 text-red-800'; al.textContent = 'Network error.';
+                }
+                btn.disabled = false;
+              });
+            })();
+            </script>
+          </div>
         </div>
       </div>
     </div>
@@ -313,6 +369,8 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
         })();
         </script>
 
+      <?php elseif ( ! empty( $_GET['forgot'] ) || ! empty( $_GET['reset_token'] ) ) : ?>
+        <?php $portal_role = 'partner'; $login_url = home_url( '/partner/login/' ); include get_template_directory() . '/includes/portal-forgot-password.php'; ?>
       <?php else : ?>
         <div id="partner-pane-signin">
           <h1 class="org-page__title">Provider sign in</h1>
@@ -333,7 +391,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
             <label class="org-field">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <span style="margin-bottom:0;">Password</span>
-                <a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" style="font-size:11px; color:var(--brand-teal-ink); text-decoration:none; font-weight:600;">Forgot password?</a>
+                <a href="<?php echo esc_url( home_url( '/partner/login/?forgot=1' ) ); ?>" style="font-size:11px; color:var(--brand-teal-ink); text-decoration:none; font-weight:600;">Forgot password?</a>
               </div>
               <input type="password" id="partner-password" name="password" required placeholder="••••••••••••">
             </label>

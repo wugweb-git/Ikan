@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.4.0'; // 1.4.0: User Type + IP, Clarity, GA, Landing Page, UTMs, IST Timestamp
+	const SCHEMA_VERSION = '1.5.0'; // 1.5.0: Partner city/state/pincode, Org domains/contact, Contact & Newsletter fields
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -125,6 +125,9 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'partner_session_modes', 'label' => 'Session Modes', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_fee_individual', 'label' => 'Fee per Session (INR)', 'type' => 'number', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_location', 'label' => 'Practice Location', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_city', 'label' => 'Partner City', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_state', 'label' => 'Partner State', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_pincode', 'label' => 'Partner PIN Code', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_credentials', 'label' => 'Credentials', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_supervised_hours', 'label' => 'Supervised Hours', 'type' => 'number', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_philosophy', 'label' => 'Therapeutic Philosophy', 'type' => 'textarea', 'group' => 'Partner Application' ),
@@ -135,9 +138,14 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'org_company', 'label' => 'Organisation / Company', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'org_team_size', 'label' => 'Organisation Team Size', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'org_role', 'label' => 'Organisation Role', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_allowed_domains', 'label' => 'Organisation Allowed Domains', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_primary_contact', 'label' => 'Organisation Primary Contact', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'burnout_estimated_cost', 'label' => 'Burnout Estimated Cost', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'burnout_lost_days', 'label' => 'Burnout Lost Days', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'burnout_sector', 'label' => 'Burnout Sector', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'contact_subject', 'label' => 'Last Contact Subject', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'contact_message', 'label' => 'Last Contact Message', 'type' => 'textarea', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'newsletter_subscribed_at', 'label' => 'Newsletter Subscribed At', 'type' => 'date_time', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'focus_areas', 'label' => 'Onboarding Focus Areas', 'type' => 'textarea', 'group' => 'Identity & Auth' ),
 		);
 	}

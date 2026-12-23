@@ -216,6 +216,8 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
         })();
         </script>
 
+      <?php elseif ( ! empty( $_GET['forgot'] ) || ! empty( $_GET['reset_token'] ) ) : ?>
+        <?php $portal_role = 'org'; $login_url = home_url( '/corporate/login/' ); include get_template_directory() . '/includes/portal-forgot-password.php'; ?>
       <?php else : ?>
         <div id="corporate-pane-signin">
           <h1 class="org-page__title">Organisation sign in</h1>
@@ -236,7 +238,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
             <label class="org-field">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <span style="margin-bottom:0;">Password</span>
-                <a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" style="font-size:11px; color:var(--brand-teal-ink); text-decoration:none; font-weight:600;">Forgot password?</a>
+                <a href="<?php echo esc_url( home_url( '/corporate/login/?forgot=1' ) ); ?>" style="font-size:11px; color:var(--brand-teal-ink); text-decoration:none; font-weight:600;">Forgot password?</a>
               </div>
               <input type="password" id="corp-password" name="password" required placeholder="••••••••••••">
             </label>

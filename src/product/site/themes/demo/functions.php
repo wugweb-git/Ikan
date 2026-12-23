@@ -1154,14 +1154,19 @@ function ikan_handle_ajax_contact() {
   $is_pilot = ( str_starts_with( $subject, 'Pilot enquiry' ) || str_starts_with( $subject, 'Pilot' ) );
 
   $recorded = ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'name'       => $name,
-    'list_slug'  => $is_pilot ? 'pilot-leads' : ( $is_consultation ? 'consultation-waitlist' : 'contact-enquiries' ),
-    'list_title' => $is_pilot ? 'Workplace Pilot Enquiries' : ( $is_consultation ? 'Consultation Waitlist' : 'Website Contact Enquiries' ),
-    'tag_slug'   => $is_pilot ? 'pilot-enquiry' : ( $is_consultation ? 'consultation-waitlist' : 'contact-form' ),
-    'tag_title'  => $is_pilot ? 'Pilot Enquiry' : ( $is_consultation ? 'Consultation Waitlist' : 'Contact Form' ),
-    'note_title' => ( $is_pilot ? 'Workplace Pilot Lead: ' : ( $is_consultation ? 'Consultation Interest: ' : 'Website Message: ' ) ) . $subject,
-    'note_desc'  => $note_desc,
+    'email'         => $email,
+    'name'          => $name,
+    'user_type'     => $is_pilot ? 'org_user' : 'customer',
+    'list_slug'     => $is_pilot ? 'pilot-leads' : ( $is_consultation ? 'consultation-waitlist' : 'contact-enquiries' ),
+    'list_title'    => $is_pilot ? 'Workplace Pilot Enquiries' : ( $is_consultation ? 'Consultation Waitlist' : 'Website Contact Enquiries' ),
+    'tag_slug'      => $is_pilot ? 'pilot-enquiry' : ( $is_consultation ? 'consultation-waitlist' : 'contact-form' ),
+    'tag_title'     => $is_pilot ? 'Pilot Enquiry' : ( $is_consultation ? 'Consultation Waitlist' : 'Contact Form' ),
+    'note_title'    => ( $is_pilot ? 'Workplace Pilot Lead: ' : ( $is_consultation ? 'Consultation Interest: ' : 'Website Message: ' ) ) . $subject,
+    'note_desc'     => $note_desc,
+    'custom_values' => [
+      'contact_subject' => $subject,
+      'contact_message' => $message,
+    ],
   ] );
 
   // 3. Post to Supabase ikan2_contact_messages table (triggers team email alert)
@@ -1287,13 +1292,16 @@ function ikan_handle_ajax_newsletter() {
   ikan_insert_fluentform_submission( 2, [ 'email' => $email ], home_url( '/' ) );
 
   ikan_record_lead_in_fluentcrm( [
-    'email'      => $email,
-    'list_slug'  => 'newsletter-subscribers',
-    'list_title' => 'Newsletter Subscribers',
-    'tag_slug'   => 'newsletter',
-    'tag_title'  => 'Newsletter',
-    'note_title' => 'Newsletter Opt-in',
-    'note_desc'  => 'User subscribed to iKAN mental wellness insights on ' . current_time( 'mysql' ),
+    'email'         => $email,
+    'list_slug'     => 'newsletter-subscribers',
+    'list_title'    => 'Newsletter Subscribers',
+    'tag_slug'      => 'newsletter',
+    'tag_title'     => 'Newsletter',
+    'note_title'    => 'Newsletter Opt-in',
+    'note_desc'     => 'User subscribed to iKAN mental wellness insights on ' . current_time( 'mysql' ),
+    'custom_values' => [
+      'newsletter_subscribed_at' => current_time( 'mysql' ),
+    ],
   ] );
 
   wp_send_json_success( [
@@ -2484,6 +2492,120 @@ add_action( 'init', function() {
     exit;
   }
 }, 1 );
+
+// ── Recyclable FluentCRM Portal Forgot Password & Profile Save Handlers ─────
+function ikan_handle_ajax_portal_forgot_password() {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+  $role  = sanitize_key( wp_unslash( $_POST['role'] ?? 'member' ) );
+  if ( ! is_email( $email ) ) {
+    wp_send_json_error( [ 'message' => 'Please enter a valid email address.' ] );
+    return;
+  }
+  $c = function_exists( 'FluentCrmApi' ) ? FluentCrmApi( 'contacts' )->getContact( $email ) : null;
+  if ( $c ) {
+    $exp     = time() + HOUR_IN_SECONDS;
+    $payload = rtrim( strtr( base64_encode( (string) wp_json_encode( [ 'email' => $email, 'role' => $role, 'exp' => $exp ] ) ), '+/', '-_' ), '=' );
+    $token   = $payload . '.' . hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) );
+    $base    = ( 'partner' === $role ) ? home_url( '/partner/login/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/login/' ) : home_url( '/login/' ) );
+    $link    = add_query_arg( 'reset_token', rawurlencode( $token ), $base );
+    wp_mail(
+      $email,
+      'Reset your iKAN password',
+      "Hello,\n\nUse the link below to set a new password for your iKAN account (valid for 1 hour):\n\n" . $link . "\n\nIf you did not request this, you can safely ignore this email."
+    );
+    ikan_insert_fluentform_submission( 1, [ 'full_name' => $c->full_name ?: $email, 'email' => $email, 'subject' => 'Password Reset Requested (' . $role . ')', 'message' => 'Reset link emailed.' ], $base );
+    ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'tag_slug' => 'password-reset-requested', 'tag_title' => 'Password Reset Requested' ] );
+  }
+  wp_send_json_success( [ 'message' => 'If an account exists for ' . esc_html( $email ) . ', a password reset link has been sent.' ] );
+}
+add_action( 'wp_ajax_ikan_portal_forgot_password', 'ikan_handle_ajax_portal_forgot_password' );
+add_action( 'wp_ajax_nopriv_ikan_portal_forgot_password', 'ikan_handle_ajax_portal_forgot_password' );
+
+function ikan_handle_ajax_portal_reset_password() {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $token = sanitize_text_field( wp_unslash( $_POST['reset_token'] ?? '' ) );
+  $pass  = $_POST['password'] ?? '';
+  if ( strlen( $pass ) < 8 ) {
+    wp_send_json_error( [ 'message' => 'Password must be at least 8 characters long.' ] );
+    return;
+  }
+  if ( strpos( $token, '.' ) === false ) {
+    wp_send_json_error( [ 'message' => 'Invalid or expired reset link.' ] );
+    return;
+  }
+  [ $b64, $sig ] = explode( '.', $token, 2 );
+  if ( ! hash_equals( hash_hmac( 'sha256', $b64, wp_salt( 'auth' ) ), $sig ) ) {
+    wp_send_json_error( [ 'message' => 'Invalid reset link signature.' ] );
+    return;
+  }
+  $data = json_decode( (string) base64_decode( strtr( $b64, '-_', '+/' ), true ), true );
+  if ( ! is_array( $data ) || empty( $data['email'] ) || empty( $data['exp'] ) || (int) $data['exp'] < time() ) {
+    wp_send_json_error( [ 'message' => 'This reset link has expired. Please request a new one.' ] );
+    return;
+  }
+  ikan_set_portal_password( (string) $data['email'], $pass );
+  ikan_record_lead_in_fluentcrm( [ 'email' => (string) $data['email'], 'tag_slug' => 'password-reset-completed', 'tag_title' => 'Password Reset Completed' ] );
+  $role = (string) ( $data['role'] ?? 'member' );
+  $dest = ( 'partner' === $role ) ? home_url( '/partner/login/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/login/' ) : home_url( '/login/' ) );
+  wp_send_json_success( [ 'message' => 'Password updated! Redirecting to sign in...', 'redirect' => $dest ] );
+}
+add_action( 'wp_ajax_ikan_portal_reset_password', 'ikan_handle_ajax_portal_reset_password' );
+add_action( 'wp_ajax_nopriv_ikan_portal_reset_password', 'ikan_handle_ajax_portal_reset_password' );
+
+function ikan_handle_ajax_portal_save_profile() {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $sess = ikan_get_portal_session();
+  if ( ! $sess || empty( $sess['email'] ) ) {
+    wp_send_json_error( [ 'message' => 'Session expired. Please sign in again.' ] );
+    return;
+  }
+  $email = (string) $sess['email'];
+  $role  = (string) ( $sess['role'] ?? 'member' );
+  $name  = sanitize_text_field( wp_unslash( $_POST['full_name'] ?? '' ) );
+  $phone = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
+
+  if ( 'partner' === $role ) {
+    $city = sanitize_text_field( wp_unslash( $_POST['partner_city'] ?? '' ) );
+    $fee  = is_numeric( $_POST['partner_fee_individual'] ?? '' ) ? (float) $_POST['partner_fee_individual'] : '';
+    $bio  = sanitize_textarea_field( wp_unslash( $_POST['bio'] ?? '' ) );
+    $langs = sanitize_text_field( wp_unslash( $_POST['partner_languages'] ?? '' ) );
+    $cv = array_filter( [
+      'partner_city'           => $city,
+      'partner_location'       => $city,
+      'partner_fee_individual' => $fee,
+      'partner_languages'      => $langs,
+      'bio'                    => $bio,
+    ], fn( $v ) => '' !== $v );
+    ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'name' => $name, 'phone' => $phone, 'user_type' => 'partner', 'custom_values' => $cv ] );
+    ikan_insert_fluentform_submission( 4, array_merge( [ 'full_name' => $name, 'email' => $email, 'phone' => $phone ], $cv ), home_url( '/partner/@' . ( $sess['handle'] ?: 'partner' ) . '/dashboard' ) );
+    wp_send_json_success( [ 'message' => 'Partner profile saved to FluentCRM & Fluent Forms.' ] );
+    return;
+  }
+
+  if ( 'org' === $role ) {
+    $company = sanitize_text_field( wp_unslash( $_POST['org_company'] ?? '' ) );
+    $team    = sanitize_text_field( wp_unslash( $_POST['org_team_size'] ?? '' ) );
+    $domains = sanitize_text_field( wp_unslash( $_POST['org_allowed_domains'] ?? '' ) );
+    $primary = sanitize_text_field( wp_unslash( $_POST['org_primary_contact'] ?? $name ) );
+    $cv = array_filter( [
+      'org_company'         => $company,
+      'org_team_size'       => $team,
+      'org_allowed_domains' => $domains,
+      'org_primary_contact' => $primary,
+    ], fn( $v ) => '' !== $v );
+    ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'name' => $name, 'user_type' => 'org_user', 'custom_values' => $cv ] );
+    $org_form_id = ( function_exists( 'wpFluent' ) && wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first() ) ? 6 : 1;
+    ikan_insert_fluentform_submission( $org_form_id, [ 'full_name' => $primary, 'email' => $email, 'company_name' => $company, 'team_size' => $team, 'message' => 'Corporate settings updated' ], home_url( '/corporate/@' . ( $sess['handle'] ?: 'wugweb' ) . '/dashboard' ) );
+    wp_send_json_success( [ 'message' => 'Corporate profile saved to FluentCRM & Fluent Forms.' ] );
+    return;
+  }
+
+  ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'name' => $name, 'phone' => $phone, 'user_type' => 'customer' ] );
+  wp_send_json_success( [ 'message' => 'Profile saved.' ] );
+}
+add_action( 'wp_ajax_ikan_portal_save_profile', 'ikan_handle_ajax_portal_save_profile' );
+add_action( 'wp_ajax_nopriv_ikan_portal_save_profile', 'ikan_handle_ajax_portal_save_profile' );
 
 // ── Google & LinkedIn OAuth Sign-In / Sign-Up + Profile Completion ──────────
 function ikan_render_social_auth_buttons( string $role = 'member' ): void {
