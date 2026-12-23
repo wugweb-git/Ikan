@@ -77,11 +77,21 @@ type SetForm = (patch: Partial<Form>) => void;
 
 function loadDraft(): { form: Form; step: number; reached: number } | null {
   try {
+    const prefill = (typeof window !== 'undefined' && (window as unknown as { __IKAN_PARTNER_PREFILL__?: Partial<Form> }).__IKAN_PARTNER_PREFILL__) || {};
     const raw = window.localStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
+    if (!raw) {
+      if (prefill.fullName || prefill.email || prefill.phone) {
+        return { form: { ...emptyPartnerForm(), ...prefill }, step: 0, reached: 0 };
+      }
+      return null;
+    }
     const saved = JSON.parse(raw);
     const clamp = (n: unknown) => Math.min(Math.max(0, Number(n) | 0), STEPS.length - 1);
-    return { form: { ...emptyPartnerForm(), ...saved.form }, step: clamp(saved.step), reached: clamp(saved.reached ?? saved.step) };
+    const merged = { ...emptyPartnerForm(), ...prefill, ...(saved.form || {}) };
+    if (!merged.fullName && prefill.fullName) merged.fullName = prefill.fullName;
+    if (!merged.email && prefill.email) merged.email = prefill.email;
+    if (!merged.phone && prefill.phone) merged.phone = prefill.phone;
+    return { form: merged, step: clamp(saved.step), reached: clamp(saved.reached ?? saved.step) };
   } catch {
     return null;
   }
