@@ -1181,7 +1181,7 @@ if ( $ikan_req === 'partner/onboarding' || str_starts_with( $ikan_req, 'partner/
 ?>
 <script>
 window.__IKAN_PARTNER_PREFILL__ = {
-  fullName: <?php echo wp_json_encode( (string) ( $pc->full_name ?: $pc->first_name ) ); ?>,
+  fullName: <?php echo wp_json_encode( trim( (string) ( $pc->full_name ?: ( $pc->first_name . ' ' . $pc->last_name ) ) ) ); ?>,
   email: <?php echo wp_json_encode( (string) $pc->email ); ?>,
   phone: <?php echo wp_json_encode( $cu_phone ); ?>
 };
