@@ -11,22 +11,22 @@ $is_signup_mode = in_array( $req_uri_path, [ 'corporate/signup', 'corporate/regi
 $login_error = '';
 if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['corporate_login_nonce'] ) ) {
   if ( wp_verify_nonce( $_POST['corporate_login_nonce'], 'corporate_login_action' ) ) {
-    $creds = [
-      'user_login'    => sanitize_text_field( wp_unslash( $_POST['email'] ?? '' ) ),
-      'user_password' => $_POST['password'] ?? '',
-      'remember'      => ! empty( $_POST['remember'] ),
-    ];
-    $signon = wp_signon( $creds, is_ssl() );
-    if ( is_wp_error( $signon ) ) {
-      $login_error = $signon->get_error_message();
+    $email    = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+    $password = $_POST['password'] ?? '';
+    $remember = ! empty( $_POST['remember'] );
+    $contact  = function_exists( 'ikan_verify_portal_password' ) ? ikan_verify_portal_password( $email, $password ) : null;
+    if ( ! $contact ) {
+      $login_error = 'Invalid work email or password. Please try again.';
     } else {
-      $company   = (string) get_user_meta( $signon->ID, 'org_company', true );
-      $team_size = (string) get_user_meta( $signon->ID, 'org_team_size', true );
+      $cf        = (array) $contact->custom_fields();
+      $company   = (string) ( $cf['org_company'] ?? '' );
+      $team_size = (string) ( $cf['org_team_size'] ?? '' );
+      $full_name = trim( $contact->full_name ?: ( $contact->first_name . ' ' . $contact->last_name ) ) ?: $email;
       $org_form_id = ( function_exists( 'wpFluent' ) && wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first() ) ? 6 : 1;
       if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
         ikan_insert_fluentform_submission( $org_form_id, [
-          'full_name'    => $signon->display_name ?: $signon->user_login,
-          'email'        => $signon->user_email,
+          'full_name'    => $full_name,
+          'email'        => $email,
           'company_name' => $company,
           'team_size'    => $team_size,
           'message'      => 'Corporate Portal Sign In',
@@ -34,8 +34,8 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['corporate_login_non
       }
       if ( function_exists( 'ikan_record_lead_in_fluentcrm' ) ) {
         ikan_record_lead_in_fluentcrm( [
-          'email'         => $signon->user_email,
-          'name'          => $signon->display_name ?: $signon->user_login,
+          'email'         => $email,
+          'name'          => $full_name,
           'user_type'     => 'org_user',
           'list_slug'     => 'org-leads',
           'list_title'    => 'Workplace & Org Leads',
@@ -50,6 +50,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['corporate_login_non
         ] );
       }
       $company_slug = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $company ?: 'wugweb' ), '-' ) ) ?: 'wugweb';
+      ikan_set_portal_session( $email, 'org', $company_slug, $remember );
       wp_safe_redirect( home_url( '/corporate/@' . $company_slug . '/dashboard' ) );
       exit;
     }

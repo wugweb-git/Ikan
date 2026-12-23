@@ -227,9 +227,9 @@ add_action( 'wp', function() {
   }
 
   // Partner Dashboard by username (/partner/@username)
-  // Partner Dashboard (/partner/@<username>/dashboard) — logged-out users redirect to /partner/login/
+  // Partner Dashboard (/partner/@<username>/dashboard) — authenticated via FluentCRM portal session
   if ( preg_match( '#^partner/@([a-zA-Z0-9._-]+)/dashboard/?$#', $req_path ) ) {
-    if ( ! is_user_logged_in() ) {
+    if ( ! ikan_get_portal_session( 'partner' ) ) {
       wp_safe_redirect( home_url( '/partner/login/' ) );
       exit;
     }
@@ -309,9 +309,9 @@ add_action( 'wp', function() {
     }
   }
 
-  // Corporate Dashboard (/corporate/@<company>/dashboard) — logged-out users redirect to /corporate/login/
+  // Corporate Dashboard (/corporate/@<company>/dashboard) — authenticated via FluentCRM portal session
   if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/dashboard/?$#', $req_path ) ) {
-    if ( ! is_user_logged_in() ) {
+    if ( ! ikan_get_portal_session( 'org' ) ) {
       wp_safe_redirect( home_url( '/corporate/login/' ) );
       exit;
     }
@@ -1391,35 +1391,12 @@ function ikan_handle_ajax_user_register() {
     return;
   }
 
-  if ( email_exists( $email ) || username_exists( $email ) ) {
+  if ( ikan_portal_has_password( $email ) ) {
     wp_send_json_error( [ 'message' => 'An account with this email already exists. Please sign in.' ] );
     return;
   }
 
-  // 1. Create WordPress User
-  $username = sanitize_user( current( explode( '@', $email ) ) );
-  if ( username_exists( $username ) ) {
-    $username .= '_' . wp_rand( 100, 999 );
-  }
-
-  $user_id = wp_create_user( $username, $password, $email );
-  if ( is_wp_error( $user_id ) ) {
-    wp_send_json_error( [ 'message' => $user_id->get_error_message() ] );
-    return;
-  }
-
-  // Update display name and metadata
-  $parts = explode( ' ', $name, 2 );
-  wp_update_user([
-    'ID'           => $user_id,
-    'display_name' => $name,
-    'first_name'   => $parts[0] ?? $name,
-    'last_name'    => $parts[1] ?? '',
-  ]);
-  if ( ! empty( $phone ) ) update_user_meta( $user_id, 'phone', $phone );
-  if ( ! empty( $focus_areas ) ) update_user_meta( $user_id, 'focus_areas', $focus_areas );
-
-  // 2. Insert into Fluent Forms Submissions + Entry Details (Form ID 5)
+  // 1. Insert into Fluent Forms Submissions + Entry Details (Form ID 5)
   $focus_str = implode( ', ', $focus_areas );
   $payload = [
     'full_name'   => $name,
@@ -1430,7 +1407,7 @@ function ikan_handle_ajax_user_register() {
 
   ikan_insert_fluentform_submission( 5, $payload, home_url( '/signup/' ) );
 
-  // 3. Insert / Update into FluentCRM
+  // 2. Insert / Update into FluentCRM (no wp_users record created)
   ikan_record_lead_in_fluentcrm( [
     'email'         => $email,
     'name'          => $name,
@@ -1449,15 +1426,14 @@ function ikan_handle_ajax_user_register() {
       'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
+  ikan_set_portal_password( $email, $password );
 
-  // 4. Log in the new user automatically
-  wp_set_current_user( $user_id );
-  wp_set_auth_cookie( $user_id, true );
+  // 3. Issue signed FluentCRM portal session cookie
+  ikan_set_portal_session( $email, 'member', '', true );
 
   wp_send_json_success([
     'message'  => 'Account created successfully! Welcome to iKAN.',
     'redirect' => home_url( '/assessments/' ),
-    'user_id'  => $user_id,
   ]);
 }
 add_action( 'wp_ajax_ikan_user_register', 'ikan_handle_ajax_user_register' );
@@ -1483,30 +1459,10 @@ function ikan_handle_ajax_partner_register() {
     wp_send_json_error( [ 'message' => 'Password must be at least 8 characters long.' ] );
     return;
   }
-  if ( email_exists( $email ) ) {
+  if ( ikan_portal_has_password( $email ) ) {
     wp_send_json_error( [ 'message' => 'A partner account with this email already exists. Please sign in.' ] );
     return;
   }
-
-  $username = sanitize_user( current( explode( '@', $email ) ) );
-  if ( username_exists( $username ) ) {
-    $username .= '_' . wp_rand( 100, 999 );
-  }
-  $user_id = wp_create_user( $username, $password, $email );
-  if ( is_wp_error( $user_id ) ) {
-    wp_send_json_error( [ 'message' => $user_id->get_error_message() ] );
-    return;
-  }
-
-  $parts = explode( ' ', $name, 2 );
-  wp_update_user( [
-    'ID'           => $user_id,
-    'display_name' => $name,
-    'first_name'   => $parts[0] ?? $name,
-    'last_name'    => $parts[1] ?? '',
-  ] );
-  update_user_meta( $user_id, 'ikan_account_type', 'partner' );
-  if ( $phone ) update_user_meta( $user_id, 'phone', $phone );
 
   ikan_insert_fluentform_submission( 5, [
     'full_name'   => $name,
@@ -1532,9 +1488,10 @@ function ikan_handle_ajax_partner_register() {
       'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
+  ikan_set_portal_password( $email, $password );
 
-  wp_set_current_user( $user_id );
-  wp_set_auth_cookie( $user_id, true );
+  $partner_handle = sanitize_title( current( explode( '@', $email ) ) ?: $name );
+  ikan_set_portal_session( $email, 'partner', $partner_handle, true );
 
   wp_send_json_success( [
     'message'  => 'Partner account created! Opening your application...',
@@ -1569,31 +1526,10 @@ function ikan_handle_ajax_org_register() {
     wp_send_json_error( [ 'message' => 'Password must be at least 8 characters long.' ] );
     return;
   }
-  if ( email_exists( $email ) ) {
+  if ( ikan_portal_has_password( $email ) ) {
     wp_send_json_error( [ 'message' => 'An account with this work email already exists. Please sign in.' ] );
     return;
   }
-
-  $username = sanitize_user( current( explode( '@', $email ) ) );
-  if ( username_exists( $username ) ) {
-    $username .= '_' . wp_rand( 100, 999 );
-  }
-  $user_id = wp_create_user( $username, $password, $email );
-  if ( is_wp_error( $user_id ) ) {
-    wp_send_json_error( [ 'message' => $user_id->get_error_message() ] );
-    return;
-  }
-
-  $parts = explode( ' ', $name, 2 );
-  wp_update_user( [
-    'ID'           => $user_id,
-    'display_name' => $name,
-    'first_name'   => $parts[0] ?? $name,
-    'last_name'    => $parts[1] ?? '',
-  ] );
-  update_user_meta( $user_id, 'ikan_account_type', 'org_user' );
-  update_user_meta( $user_id, 'org_company', $company );
-  update_user_meta( $user_id, 'org_team_size', $team );
 
   $company_slug = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $company ), '-' ) ) ?: 'company';
   $dash_url = home_url( '/corporate/@' . $company_slug . '/dashboard' );
@@ -1625,9 +1561,8 @@ function ikan_handle_ajax_org_register() {
       'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
-
-  wp_set_current_user( $user_id );
-  wp_set_auth_cookie( $user_id, true );
+  ikan_set_portal_password( $email, $password );
+  ikan_set_portal_session( $email, 'org', $company_slug, true );
 
   wp_send_json_success( [
     'message'  => 'Organisation account created! Opening your dashboard...',
@@ -1652,58 +1587,21 @@ function ikan_handle_ajax_user_login() {
     return;
   }
 
-  // Hardcoded demo credentials for instant evaluation & testing
-  $is_demo = (
-    in_array( strtolower( $email ), [ 'admin@wugweb.com', 'demo@wugweb.com', 'demo@ikanhealth.in' ], true ) &&
-    in_array( $password, [ 'WugWeb123@', 'password123', 'wugweb123', 'demo123' ], true )
-  );
-  if ( $is_demo ) {
-    $user = get_user_by( 'email', $email );
-    if ( ! $user ) {
-      $user_id = wp_create_user( 'wugweb_demo', $password, $email );
-      $user = get_user_by( 'id', $user_id );
-      if ( $user ) {
-        wp_update_user([
-          'ID'           => $user_id,
-          'display_name' => 'Wugweb Demo User',
-          'first_name'   => 'Wugweb',
-          'last_name'    => 'Demo',
-        ]);
-      }
-    }
-    if ( $user ) {
-      wp_set_current_user( $user->ID, $user->user_login );
-      wp_set_auth_cookie( $user->ID, true );
-      do_action( 'wp_login', $user->user_login, $user );
-    }
-    wp_send_json_success([
-      'message'  => 'Welcome back, Wugweb Demo!',
-      'redirect' => home_url( '/org/' ),
-    ]);
+  $contact = ikan_verify_portal_password( $email, $password );
+  if ( ! $contact ) {
+    wp_send_json_error( [ 'message' => 'Invalid email or password. Please try again or reset your password.' ] );
     return;
   }
 
-  $user = get_user_by( 'email', $email );
-  if ( ! $user ) {
-    wp_send_json_error( [ 'message' => 'No account found with this email address.' ] );
-    return;
-  }
-
-  $creds = [
-    'user_login'    => $user->user_login,
-    'user_password' => $password,
-    'remember'      => $remember,
-  ];
-
-  $signon = wp_signon( $creds, is_ssl() );
-
-  if ( is_wp_error( $signon ) ) {
-    wp_send_json_error( [ 'message' => 'Incorrect password. Please try again or reset your password.' ] );
-    return;
-  }
+  ikan_record_lead_in_fluentcrm( [
+    'email'         => $email,
+    'name'          => $contact->full_name ?: $email,
+    'custom_values' => [ 'last_seen_at' => current_time( 'mysql' ) ],
+  ] );
+  ikan_set_portal_session( $email, 'member', '', $remember );
 
   wp_send_json_success([
-    'message'  => 'Welcome back, ' . esc_html( $signon->first_name ?: $signon->display_name ) . '!',
+    'message'  => 'Welcome back, ' . esc_html( $contact->first_name ?: $contact->full_name ?: 'Member' ) . '!',
     'redirect' => home_url( '/assessments/' ),
   ]);
 }
@@ -2455,6 +2353,117 @@ function ikan_insert_fluentform_submission( int $form_id, array $flat_fields, st
   }
 }
 
+// ── FluentCRM-Only Portal Auth & Signed Session Cookie (Zero wp_users) ────
+function ikan_portal_cookie_name(): string {
+  return 'ikan_portal_session';
+}
+
+function ikan_portal_has_password( string $email ): bool {
+  if ( ! function_exists( 'FluentCrmApi' ) || ! is_email( $email ) ) {
+    return false;
+  }
+  $c = FluentCrmApi( 'contacts' )->getContact( $email );
+  return $c && (bool) $c->getMeta( 'ikan_portal_pass_hash' );
+}
+
+function ikan_set_portal_password( string $email, string $plain_password ): void {
+  if ( ! function_exists( 'FluentCrmApi' ) || ! is_email( $email ) || '' === $plain_password ) {
+    return;
+  }
+  $c = FluentCrmApi( 'contacts' )->getContact( $email );
+  if ( $c ) {
+    $c->updateMeta( 'ikan_portal_pass_hash', wp_hash_password( $plain_password ) );
+  }
+}
+
+function ikan_verify_portal_password( string $email, string $plain_password ) {
+  if ( ! function_exists( 'FluentCrmApi' ) || ! is_email( $email ) || '' === $plain_password ) {
+    return null;
+  }
+  $c = FluentCrmApi( 'contacts' )->getContact( $email );
+  if ( ! $c ) {
+    return null;
+  }
+  $hash = (string) $c->getMeta( 'ikan_portal_pass_hash' );
+  if ( ! $hash ) {
+    return null;
+  }
+  return wp_check_password( $plain_password, $hash ) ? $c : null;
+}
+
+function ikan_set_portal_session( string $email, string $role, string $handle = '', bool $remember = false ): void {
+  $ttl     = $remember ? ( 30 * DAY_IN_SECONDS ) : ( 7 * DAY_IN_SECONDS );
+  $payload = wp_json_encode( [
+    'email'  => sanitize_email( $email ),
+    'role'   => sanitize_key( $role ),
+    'handle' => sanitize_title( $handle ),
+    'exp'    => time() + $ttl,
+  ] );
+  $b64 = rtrim( strtr( base64_encode( (string) $payload ), '+/', '-_' ), '=' );
+  $sig = hash_hmac( 'sha256', $b64, wp_salt( 'auth' ) );
+  $val = $b64 . '.' . $sig;
+  $_COOKIE[ ikan_portal_cookie_name() ] = $val;
+  if ( ! headers_sent() ) {
+    setcookie( ikan_portal_cookie_name(), $val, [
+      'expires'  => time() + $ttl,
+      'path'     => '/',
+      'secure'   => is_ssl(),
+      'httponly' => true,
+      'samesite' => 'Lax',
+    ] );
+  }
+}
+
+function ikan_clear_portal_session(): void {
+  unset( $_COOKIE[ ikan_portal_cookie_name() ] );
+  if ( ! headers_sent() ) {
+    setcookie( ikan_portal_cookie_name(), '', [
+      'expires'  => time() - 3600,
+      'path'     => '/',
+      'secure'   => is_ssl(),
+      'httponly' => true,
+      'samesite' => 'Lax',
+    ] );
+  }
+}
+
+function ikan_get_portal_session( string $expected_role = '' ): ?array {
+  $raw = $_COOKIE[ ikan_portal_cookie_name() ] ?? '';
+  if ( ! is_string( $raw ) || strpos( $raw, '.' ) === false ) {
+    return null;
+  }
+  [ $b64, $sig ] = explode( '.', $raw, 2 );
+  $expected_sig = hash_hmac( 'sha256', $b64, wp_salt( 'auth' ) );
+  if ( ! hash_equals( $expected_sig, $sig ) ) {
+    return null;
+  }
+  $json = base64_decode( strtr( $b64, '-_', '+/' ), true );
+  $data = json_decode( (string) $json, true );
+  if ( ! is_array( $data ) || empty( $data['email'] ) || empty( $data['exp'] ) || (int) $data['exp'] < time() ) {
+    return null;
+  }
+  $role = (string) ( $data['role'] ?? '' );
+  if ( $expected_role && $role !== $expected_role ) {
+    return null;
+  }
+  $contact = function_exists( 'FluentCrmApi' ) ? FluentCrmApi( 'contacts' )->getContact( (string) $data['email'] ) : null;
+  if ( ! $contact ) {
+    return null;
+  }
+  $data['contact'] = $contact;
+  return $data;
+}
+
+add_action( 'init', function() {
+  if ( isset( $_GET['ikan_portal_logout'] ) ) {
+    $role = sanitize_key( wp_unslash( $_GET['ikan_portal_logout'] ) );
+    ikan_clear_portal_session();
+    $dest = ( 'partner' === $role ) ? home_url( '/partner/login/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/login/' ) : home_url( '/login/' ) );
+    wp_safe_redirect( $dest );
+    exit;
+  }
+}, 1 );
+
 // ── Google & LinkedIn OAuth Sign-In / Sign-Up + Profile Completion ──────────
 function ikan_render_social_auth_buttons( string $role = 'member' ): void {
   $role = in_array( $role, [ 'member', 'partner', 'org' ], true ) ? $role : 'member';
@@ -2596,34 +2605,7 @@ function ikan_handle_oauth_callback(): void {
     ikan_oauth_redirect_back( $role, 'No verified email address was returned by ' . ucfirst( $provider ) . '.' );
   }
 
-  $user = get_user_by( 'email', $email );
-  if ( ! $user ) {
-    $username = sanitize_user( current( explode( '@', $email ) ) );
-    if ( username_exists( $username ) ) {
-      $username .= '_' . wp_rand( 100, 999 );
-    }
-    $user_id = wp_create_user( $username, wp_generate_password( 20, true, true ), $email );
-    if ( is_wp_error( $user_id ) ) {
-      ikan_oauth_redirect_back( $role, $user_id->get_error_message() );
-    }
-    $parts = preg_split( '/\s+/', $name, 2 );
-    wp_update_user( [
-      'ID'           => $user_id,
-      'display_name' => $name ?: $username,
-      'first_name'   => $parts[0] ?? $username,
-      'last_name'    => $parts[1] ?? '',
-    ] );
-    update_user_meta( $user_id, 'ikan_account_type', $role );
-    $user = get_user_by( 'id', $user_id );
-  }
-
-  if ( $user ) {
-    wp_set_current_user( $user->ID, $user->user_login );
-    wp_set_auth_cookie( $user->ID, true );
-    do_action( 'wp_login', $user->user_login, $user );
-  }
-
-  // Sync to Fluent Forms + FluentCRM and route to profile completion if needed
+  // Sync to Fluent Forms + FluentCRM (no wp_users record created)
   $crm_provider = ( 'google' === $provider ) ? 'google' : 'email';
   $oauth_source = ( 'partner' === $role ) ? home_url( '/partner/signup/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/signup/' ) : home_url( '/signup/' ) );
   if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
@@ -2649,28 +2631,26 @@ function ikan_handle_oauth_callback(): void {
     ],
   ] );
 
+  $contact = function_exists( 'FluentCrmApi' ) ? FluentCrmApi( 'contacts' )->getContact( $email ) : null;
+  $cf      = $contact ? (array) $contact->custom_fields() : [];
+
   if ( 'partner' === $role ) {
-    $has_partner_app = false;
-    if ( function_exists( 'FluentCrmApi' ) ) {
-      $c = FluentCrmApi( 'contacts' )->getContact( $email );
-      $has_partner_app = $c && ! empty( $c->custom_fields()['partner_status'] );
-    }
-    $partner_handle = $user ? sanitize_title( (string) get_user_meta( $user->ID, 'ikan_partner_handle', true ) ?: ( current( explode( '@', $user->user_email ) ) ?: $user->user_nicename ) ) : '';
-    $dash_url = $partner_handle ? home_url( '/partner/@' . $partner_handle . '/dashboard' ) : home_url( '/partner/login/' );
+    $has_partner_app = ! empty( $cf['partner_status'] );
+    $partner_handle  = sanitize_title( current( explode( '@', $email ) ) ?: 'partner' );
+    ikan_set_portal_session( $email, 'partner', $partner_handle, true );
+    $dash_url = home_url( '/partner/@' . $partner_handle . '/dashboard' );
     wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/partner/onboarding/' ) );
     exit;
   }
   if ( 'org' === $role ) {
-    $org_company = $user ? (string) get_user_meta( $user->ID, 'org_company', true ) : '';
-    if ( ! $org_company && function_exists( 'FluentCrmApi' ) ) {
-      $c = FluentCrmApi( 'contacts' )->getContact( $email );
-      $org_company = $c ? (string) ( $c->custom_fields()['org_company'] ?? '' ) : '';
-    }
+    $org_company  = (string) ( $cf['org_company'] ?? '' );
     $company_slug = $org_company ? strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $org_company ), '-' ) ) : '';
+    ikan_set_portal_session( $email, 'org', $company_slug, true );
     wp_safe_redirect( $company_slug ? home_url( '/corporate/@' . $company_slug . '/dashboard' ) : home_url( '/corporate/signup/' ) );
     exit;
   }
 
+  ikan_set_portal_session( $email, 'member', '', true );
   wp_safe_redirect( home_url( '/assessments/' ) );
   exit;
 }

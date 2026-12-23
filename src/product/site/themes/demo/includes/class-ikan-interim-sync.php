@@ -999,36 +999,10 @@ class Ikan_Interim_Sync {
 		if ( ! empty( $meta_users ) ) {
 			$wp_user_id = $meta_users[0]->ID;
 		} elseif ( ! empty( $email ) ) {
+			// Only link an existing WP admin/staff user if one already exists; never create subscriber rows in wp_users.
 			$existing_user = get_user_by( 'email', $email );
 			if ( $existing_user ) {
 				$wp_user_id = $existing_user->ID;
-				update_user_meta( $wp_user_id, '_ikan_supabase_user_id', $supabase_uid );
-			} else {
-				// Auto-provision member user account in WordPress with subscriber role
-				$username = sanitize_user( current( explode( '@', $email ) ), true );
-				if ( username_exists( $username ) ) {
-					$username .= '_' . wp_rand( 100, 999 );
-				}
-				$random_pass = wp_generate_password( 24, true, true );
-				$new_id      = wp_create_user( $username, $random_pass, $email );
-				if ( ! is_wp_error( $new_id ) ) {
-					$wp_user_id = $new_id;
-					$u          = new WP_User( $wp_user_id );
-					$u->set_role( 'subscriber' );
-
-					if ( $name ) {
-						$parts = explode( ' ', $name, 2 );
-						wp_update_user( array(
-							'ID'           => $wp_user_id,
-							'display_name' => $name,
-							'first_name'   => $parts[0],
-							'last_name'    => isset( $parts[1] ) ? $parts[1] : '',
-						) );
-					}
-					update_user_meta( $wp_user_id, '_ikan_supabase_user_id', $supabase_uid );
-					update_user_meta( $wp_user_id, '_ikan_account_source', 'interim_db_sync' );
-					update_user_meta( $wp_user_id, '_ikan_synced_by_worker', self::get_ingest_user_id() );
-				}
 			}
 		}
 

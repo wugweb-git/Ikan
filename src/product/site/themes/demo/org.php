@@ -5,26 +5,22 @@
  * Description: Authentic iKAN for Organisations Dashboard (/corporate/@<company>/dashboard)
  */
 
-if ( ! is_user_logged_in() ) {
+$session = function_exists( 'ikan_get_portal_session' ) ? ikan_get_portal_session( 'org' ) : null;
+if ( ! $session || empty( $session['contact'] ) ) {
   wp_safe_redirect( home_url( '/corporate/login/' ) );
   exit;
 }
 
-$cu          = wp_get_current_user();
-$org_company = trim( (string) get_user_meta( $cu->ID, 'org_company', true ) );
-if ( ! $org_company && function_exists( 'FluentCrmApi' ) ) {
-  try {
-    $crm = FluentCrmApi( 'contacts' )->getContact( $cu->user_email );
-    if ( $crm ) {
-      $org_company = trim( (string) ( $crm->custom_fields()['org_company'] ?? '' ) );
-    }
-  } catch ( Throwable $e ) {}
-}
+$contact     = $session['contact'];
+$cf          = (array) $contact->custom_fields();
+$org_company = trim( (string) ( $cf['org_company'] ?? '' ) );
 if ( ! $org_company ) {
   $org_company = 'Wugweb';
 }
 $org_slug    = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $org_company ), '-' ) ) ?: 'wugweb';
 $org_initial = strtoupper( substr( $org_company, 0, 1 ) );
+$org_contact_name  = trim( $contact->full_name ?: ( $contact->first_name . ' ' . $contact->last_name ) ) ?: $org_company;
+$org_contact_email = (string) $contact->email;
 
 $assets = ikan_get_vite_assets();
 $vite_js = $assets['js'];
@@ -405,7 +401,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
           Request Pilot
         </a>
 
-        <a href="<?php echo esc_url( wp_logout_url( home_url( '/corporate/login/' ) ) ); ?>" class="org-button org-button--quiet" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
+        <a href="<?php echo esc_url( add_query_arg( 'ikan_portal_logout', 'org', home_url( '/' ) ) ); ?>" class="org-button org-button--quiet" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
           Sign out
         </a>
       </div>
@@ -648,7 +644,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
         </label>
         <label class="org-field">
           <span>Primary Contact</span>
-          <input type="text" value="<?php echo esc_attr( ( $cu->display_name ?: $org_company ) . ' (' . $cu->user_email . ')' ); ?>" readonly />
+          <input type="text" value="<?php echo esc_attr( $org_contact_name . ' (' . $org_contact_email . ')' ); ?>" readonly />
         </label>
       </div>
     </section>

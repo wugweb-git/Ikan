@@ -5,9 +5,10 @@
  * Description: Dedicated Sign In (.org-login split layout), Sign Up (.org-login split layout), and Partner Dashboard
  */
 
-$is_logged_in = is_user_logged_in();
-$current_user = $is_logged_in ? wp_get_current_user() : null;
-$req_uri_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+$portal_session = function_exists( 'ikan_get_portal_session' ) ? ikan_get_portal_session( 'partner' ) : null;
+$portal_contact = $portal_session ? ( $portal_session['contact'] ?? null ) : null;
+$is_logged_in   = (bool) $portal_contact;
+$req_uri_path   = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 $is_signup_mode = in_array( $req_uri_path, [ 'partner/signup', 'partner/register' ], true );
 $force_auth_view = in_array( $req_uri_path, [ 'partner/login', 'partner/signup', 'partner/register' ], true ) || ! empty( $_GET['auth'] );
 
@@ -15,45 +16,39 @@ $partner_crm_status = '';
 $partner_crm_category = '';
 $partner_crm_app_id = '';
 $partner_crm_city = '';
-if ( $is_logged_in && $current_user && function_exists( 'FluentCrmApi' ) ) {
-  try {
-    $crm_contact = FluentCrmApi( 'contacts' )->getContact( $current_user->user_email );
-    if ( $crm_contact ) {
-      $cf = (array) $crm_contact->custom_fields();
-      $partner_crm_status   = (string) ( $cf['partner_status'] ?? '' );
-      $partner_crm_category = (string) ( $cf['partner_category'] ?? '' );
-      $partner_crm_app_id   = (string) ( $cf['partner_application_id'] ?? '' );
-      $partner_crm_city     = (string) ( $cf['partner_city'] ?? '' );
-    }
-  } catch ( Throwable $e ) {}
+if ( $is_logged_in && $portal_contact ) {
+  $cf = (array) $portal_contact->custom_fields();
+  $partner_crm_status   = (string) ( $cf['partner_status'] ?? '' );
+  $partner_crm_category = (string) ( $cf['partner_category'] ?? '' );
+  $partner_crm_app_id   = (string) ( $cf['partner_application_id'] ?? '' );
+  $partner_crm_city     = (string) ( $cf['partner_city'] ?? '' );
 }
 
-// Handle login POST
+// Handle login POST against FluentCRM (no wp_users)
 $login_error = '';
 if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce'] ) ) {
   if ( wp_verify_nonce( $_POST['partner_login_nonce'], 'partner_login_action' ) ) {
-    $creds = [
-      'user_login'    => sanitize_text_field( wp_unslash( $_POST['email'] ?? '' ) ),
-      'user_password' => $_POST['password'] ?? '',
-      'remember'      => ! empty( $_POST['remember'] ),
-    ];
-    $signon = wp_signon( $creds, is_ssl() );
-    if ( is_wp_error( $signon ) ) {
-      $login_error = $signon->get_error_message();
+    $email    = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+    $password = $_POST['password'] ?? '';
+    $remember = ! empty( $_POST['remember'] );
+    $contact  = function_exists( 'ikan_verify_portal_password' ) ? ikan_verify_portal_password( $email, $password ) : null;
+    if ( ! $contact ) {
+      $login_error = 'Invalid email or password. Please check your credentials and try again.';
     } else {
-      $phone = (string) get_user_meta( $signon->ID, 'phone', true );
+      $full_name = trim( $contact->full_name ?: ( $contact->first_name . ' ' . $contact->last_name ) ) ?: $email;
+      $phone     = (string) $contact->phone;
       if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
         ikan_insert_fluentform_submission( 5, [
-          'full_name'   => $signon->display_name ?: $signon->user_login,
-          'email'       => $signon->user_email,
+          'full_name'   => $full_name,
+          'email'       => $email,
           'phone'       => $phone,
           'focus_areas' => 'Partner Sign In',
         ], home_url( '/partner/login/' ) );
       }
       if ( function_exists( 'ikan_record_lead_in_fluentcrm' ) ) {
         ikan_record_lead_in_fluentcrm( [
-          'email'         => $signon->user_email,
-          'name'          => $signon->display_name ?: $signon->user_login,
+          'email'         => $email,
+          'name'          => $full_name,
           'phone'         => $phone,
           'user_type'     => 'partner',
           'list_slug'     => 'partner-applicants',
@@ -67,14 +62,10 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
         ] );
       }
 
-      $has_app = false;
-      if ( function_exists( 'FluentCrmApi' ) ) {
-        try {
-          $c = FluentCrmApi( 'contacts' )->getContact( $signon->user_email );
-          $has_app = $c && ! empty( $c->custom_fields()['partner_status'] );
-        } catch ( Throwable $e ) {}
-      }
-      $partner_handle = sanitize_title( (string) get_user_meta( $signon->ID, 'ikan_partner_handle', true ) ?: ( current( explode( '@', $signon->user_email ) ) ?: $signon->user_nicename ) );
+      $cf      = (array) $contact->custom_fields();
+      $has_app = ! empty( $cf['partner_status'] );
+      $partner_handle = sanitize_title( (string) $contact->getMeta( 'ikan_partner_handle' ) ?: ( current( explode( '@', $email ) ) ?: 'partner' ) );
+      ikan_set_portal_session( $email, 'partner', $partner_handle, $remember );
       wp_safe_redirect( $has_app ? home_url( '/partner/@' . $partner_handle . '/dashboard' ) : home_url( '/partner/onboarding/' ) );
       exit;
     }
@@ -92,7 +83,7 @@ if ( $is_logged_in && ! $force_auth_view ) :
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 gap-4" style="border-bottom: 1px solid var(--border);">
             <div class="flex items-center gap-4">
               <div class="w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-xl" style="background: rgba(101, 184, 176, 0.18); color: var(--brand-teal-ink); font-family: var(--font-display);">
-                <?php echo esc_html( strtoupper( substr( $current_user->display_name ?: 'Clinician', 0, 1 ) ) ); ?>
+                <?php echo esc_html( strtoupper( substr( $portal_contact->full_name ?: $portal_contact->first_name ?: 'P', 0, 1 ) ) ); ?>
               </div>
               <div>
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-1" style="background: rgba(101, 184, 176, 0.15); color: var(--brand-teal-ink); border: 1px solid rgba(101, 184, 176, 0.35);">
@@ -100,15 +91,15 @@ if ( $is_logged_in && ! $force_auth_view ) :
                   Verified Provider
                 </div>
                 <h1 class="text-2xl font-bold" style="font-family: var(--font-display); color: var(--ink);">
-                  Welcome, <?php echo esc_html( $current_user->display_name ?: $current_user->user_email ); ?>
+                  Welcome, <?php echo esc_html( $portal_contact->full_name ?: $portal_contact->first_name ?: $portal_contact->email ); ?>
                 </h1>
                 <p class="text-xs mt-0.5" style="color: var(--muted-ink);">
-                  Provider ID: #<?php echo esc_html( $current_user->ID ); ?> &bull; <?php echo esc_html( $current_user->user_email ); ?>
+                  CRM ID: #<?php echo esc_html( $portal_contact->id ); ?> &bull; <?php echo esc_html( $portal_contact->email ); ?>
                 </p>
               </div>
             </div>
 
-            <a href="<?php echo esc_url( wp_logout_url( home_url( '/partner/login/' ) ) ); ?>" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold no-underline" style="background: var(--card); color: var(--ink); border: 1px solid var(--border);">
+            <a href="<?php echo esc_url( add_query_arg( 'ikan_portal_logout', 'partner', home_url( '/' ) ) ); ?>" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold no-underline" style="background: var(--card); color: var(--ink); border: 1px solid var(--border);">
               <i data-lucide="log-out" class="w-4 h-4"></i>
               <span>Sign out</span>
             </a>
@@ -145,11 +136,11 @@ if ( $is_logged_in && ! $force_auth_view ) :
               <div class="flex items-center gap-2">
                 <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
                 <span>
-                  Application <strong><?php echo esc_html( $partner_crm_app_id ?: '#' . $current_user->ID ); ?></strong>
+                  Application <strong><?php echo esc_html( $partner_crm_app_id ?: '#' . $portal_contact->id ); ?></strong>
                   <?php if ( $partner_crm_category ) : ?>(<?php echo esc_html( ucwords( str_replace( '-', ' ', $partner_crm_category ) ) ); ?>)<?php endif; ?>
                   <?php if ( $partner_crm_city ) : ?> &bull; <?php echo esc_html( $partner_crm_city ); ?><?php endif; ?>
                   &mdash; Status: <strong class="uppercase"><?php echo esc_html( str_replace( '_', ' ', $partner_crm_status ) ); ?></strong>.
-                  Updates are sent to <strong><?php echo esc_html( $current_user->user_email ); ?></strong>.
+                  Updates are sent to <strong><?php echo esc_html( $portal_contact->email ); ?></strong>.
                 </span>
               </div>
               <a href="mailto:partner@ikanhealth.in" class="font-semibold underline shrink-0 sm:ml-4" style="color: var(--brand-teal-ink);">Support</a>
@@ -158,7 +149,7 @@ if ( $is_logged_in && ! $force_auth_view ) :
             <div class="p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="background: #fffbeb; border: 1px solid #fde68a; color: #78350f;">
               <div class="flex items-center gap-2">
                 <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
-                <span>No partner application found for <strong><?php echo esc_html( $current_user->user_email ); ?></strong> yet.</span>
+                <span>No partner application found for <strong><?php echo esc_html( $portal_contact->email ); ?></strong> yet.</span>
               </div>
               <a href="<?php echo esc_url( home_url( '/partner/onboarding/' ) ); ?>" class="font-semibold underline shrink-0 sm:ml-4" style="color: #78350f;">Complete Partner Profile &rarr;</a>
             </div>
