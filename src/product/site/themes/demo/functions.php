@@ -904,17 +904,13 @@ function ikan_get_resource_extra_meta( $post_id ) {
  * Get or create a FluentCRM list ID
  */
 function ikan_fluentcrm_get_list_id( $title, $slug ) {
-  if ( ! function_exists( 'FluentCrmApi' ) ) return null;
+  if ( ! class_exists( '\FluentCrm\App\Models\Lists' ) ) return null;
   try {
-    $api = FluentCrmApi( 'lists' );
-    $all = $api->all();
-    foreach ( $all as $item ) {
-      if ( $item->slug === $slug || strcasecmp( $item->title, $title ) === 0 ) {
-        return $item->id;
-      }
+    $item = \FluentCrm\App\Models\Lists::where( 'slug', $slug )->orWhere( 'title', $title )->first();
+    if ( ! $item ) {
+      $item = \FluentCrm\App\Models\Lists::create( [ 'title' => $title, 'slug' => $slug ] );
     }
-    $created = $api->create( [ 'title' => $title, 'slug' => $slug ] );
-    return is_object( $created ) ? $created->id : ( $created['id'] ?? null );
+    return $item ? (int) $item->id : null;
   } catch ( Throwable $e ) {
     return null;
   }
@@ -924,17 +920,13 @@ function ikan_fluentcrm_get_list_id( $title, $slug ) {
  * Get or create a FluentCRM tag ID
  */
 function ikan_fluentcrm_get_tag_id( $title, $slug ) {
-  if ( ! function_exists( 'FluentCrmApi' ) ) return null;
+  if ( ! class_exists( '\FluentCrm\App\Models\Tag' ) ) return null;
   try {
-    $api = FluentCrmApi( 'tags' );
-    $all = $api->all();
-    foreach ( $all as $item ) {
-      if ( $item->slug === $slug || strcasecmp( $item->title, $title ) === 0 ) {
-        return $item->id;
-      }
+    $item = \FluentCrm\App\Models\Tag::where( 'slug', $slug )->orWhere( 'title', $title )->first();
+    if ( ! $item ) {
+      $item = \FluentCrm\App\Models\Tag::create( [ 'title' => $title, 'slug' => $slug ] );
     }
-    $created = $api->create( [ 'title' => $title, 'slug' => $slug ] );
-    return is_object( $created ) ? $created->id : ( $created['id'] ?? null );
+    return $item ? (int) $item->id : null;
   } catch ( Throwable $e ) {
     return null;
   }
@@ -3534,11 +3526,11 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
 }
 
 add_action( 'admin_init', function() {
-  if ( '3.0.0' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
+  if ( '3.0.1' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
     return;
   }
   ikan_sync_all_fluent_forms_and_crm_feeds();
-  update_option( 'ikan_all_forms_crm_sync_v', '3.0.0' );
+  update_option( 'ikan_all_forms_crm_sync_v', '3.0.1' );
 }, 35 );
 
 
