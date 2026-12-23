@@ -226,9 +226,14 @@ add_action( 'wp', function() {
     }
   }
 
-  // Intercept Partner paths (/partner, /partner/join, /partner/account)
+  // Redirect /partner/join/ to the 11-step Become an iKAN Partner application
+  if ( $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ) {
+    wp_redirect( home_url( '/join/partner/basic-information' ), 301 );
+    exit;
+  }
+
+  // Intercept Partner paths (/partner, /partner/account)
   if (
-    $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
     $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply/' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
