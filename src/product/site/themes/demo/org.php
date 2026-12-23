@@ -628,14 +628,20 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
       <h1 class="org-page__title">Organisation Settings</h1>
       <p class="org-page__lede">Manage your organization profile, authentication domains, and privacy thresholds.</p>
 
-      <div class="org-card" style="max-width: 600px;">
+      <form id="form-org-profile" class="org-card" style="max-width: 600px;" novalidate>
+        <?php wp_nonce_field( 'ikan_form_nonce', 'nonce' ); ?>
+        <div id="org-profile-alert" style="display:none; padding:10px 12px; border-radius:10px; font-size:12px; margin-bottom:14px;" role="alert"></div>
         <label class="org-field">
           <span>Organisation Legal Name</span>
-          <input type="text" value="<?php echo esc_attr( $org_company ); ?>" readonly />
+          <input type="text" name="org_company" value="<?php echo esc_attr( $org_company ); ?>" required />
+        </label>
+        <label class="org-field">
+          <span>Team Size</span>
+          <input type="text" name="org_team_size" value="<?php echo esc_attr( (string) ( $cf['org_team_size'] ?? '51-200' ) ); ?>" />
         </label>
         <label class="org-field">
           <span>Allowed Work Email Domains</span>
-          <input type="text" value="wugweb.com, wugweb.in" readonly />
+          <input type="text" name="org_allowed_domains" value="<?php echo esc_attr( (string) ( $cf['org_allowed_domains'] ?? 'wugweb.com, wugweb.in' ) ); ?>" />
         </label>
         <label class="org-field">
           <span>Strict k-Anonymity Threshold</span>
@@ -644,9 +650,31 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
         </label>
         <label class="org-field">
           <span>Primary Contact</span>
-          <input type="text" value="<?php echo esc_attr( $org_contact_name . ' (' . $org_contact_email . ')' ); ?>" readonly />
+          <input type="text" name="org_primary_contact" value="<?php echo esc_attr( (string) ( $cf['org_primary_contact'] ?? $org_contact_name ) ); ?>" />
         </label>
-      </div>
+        <button type="submit" id="org-profile-btn" class="org-button" style="margin-top: 8px;">Save Organisation Settings</button>
+      </form>
+      <script>
+      (function(){
+        var f = document.getElementById('form-org-profile'), al = document.getElementById('org-profile-alert'), btn = document.getElementById('org-profile-btn');
+        if (!f) return;
+        f.addEventListener('submit', async function(e){
+          e.preventDefault(); al.style.display = 'none'; btn.disabled = true;
+          var fd = new FormData(f); fd.append('action', 'ikan_portal_save_profile');
+          try {
+            var r = await fetch('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: fd });
+            var d = await r.json();
+            al.style.display = 'block';
+            al.style.background = (d && d.success) ? '#ecfdf5' : '#fef2f2';
+            al.style.color = (d && d.success) ? '#065f46' : '#991b1b';
+            al.textContent = (d && d.data && d.data.message) ? d.data.message : 'Saved.';
+          } catch (err) {
+            al.style.display = 'block'; al.style.background = '#fef2f2'; al.style.color = '#991b1b'; al.textContent = 'Network error.';
+          }
+          btn.disabled = false;
+        });
+      })();
+      </script>
     </section>
 
   </div><!-- /#org-app -->
