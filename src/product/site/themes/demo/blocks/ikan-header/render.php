@@ -13,6 +13,17 @@ $cta_text    = ! empty( $attributes['ctaText'] ) ? $attributes['ctaText'] : "Let
 $cta_url     = ! empty( $attributes['ctaUrl'] ) ? home_url( $attributes['ctaUrl'] ) : home_url( '/lets-talk' );
 $signin_url  = ! empty( $attributes['signInUrl'] ) ? $attributes['signInUrl'] : 'https://app.ikanhealth.in/login';
 $current_url = home_url( add_query_arg( [] ) );
+$req_path_hdr = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+$is_logged_in_user = is_user_logged_in();
+if ( $is_logged_in_user ) {
+  if ( str_starts_with( $req_path_hdr, 'partner' ) ) {
+    $signout_url = wp_logout_url( home_url( '/partner/login/' ) );
+  } elseif ( str_starts_with( $req_path_hdr, 'corporate' ) ) {
+    $signout_url = wp_logout_url( home_url( '/corporate/login/' ) );
+  } else {
+    $signout_url = wp_logout_url( home_url( '/' ) );
+  }
+}
 
 $primary_items  = [];
 $menu_locations = get_nav_menu_locations();
@@ -58,10 +69,17 @@ if ( isset( $menu_locations['primary'] ) ) {
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
           <?php echo esc_html( $cta_text ); ?>
         </a>
-        <a href="<?php echo esc_url( $signin_url ); ?>" class="btn-nav-primary gap-2 no-underline text-xs xl:text-sm">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
-          Sign in
-        </a>
+        <?php if ( $is_logged_in_user ) : ?>
+          <a href="<?php echo esc_url( $signout_url ); ?>" class="btn-nav-primary gap-2 no-underline text-xs xl:text-sm">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+            Sign out
+          </a>
+        <?php else : ?>
+          <a href="<?php echo esc_url( $signin_url ); ?>" class="btn-nav-primary gap-2 no-underline text-xs xl:text-sm">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
+            Sign in
+          </a>
+        <?php endif; ?>
       </div>
     </nav>
   </header>
@@ -136,10 +154,17 @@ if ( isset( $menu_locations['primary'] ) ) {
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
           <?php echo esc_html( $cta_text ); ?>
         </a>
-        <a href="<?php echo esc_url( $signin_url ); ?>" class="mnav__signin type-label-lg no-underline">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
-          Sign in
-        </a>
+        <?php if ( $is_logged_in_user ) : ?>
+          <a href="<?php echo esc_url( $signout_url ); ?>" class="mnav__signin type-label-lg no-underline">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+            Sign out
+          </a>
+        <?php else : ?>
+          <a href="<?php echo esc_url( $signin_url ); ?>" class="mnav__signin type-label-lg no-underline">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
+            Sign in
+          </a>
+        <?php endif; ?>
       </div>
     </div>
   </nav>
