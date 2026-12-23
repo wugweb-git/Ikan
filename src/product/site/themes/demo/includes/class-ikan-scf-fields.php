@@ -19,9 +19,9 @@ class Ikan_SCF_Fields {
 	 * Boot hooks.
 	 */
 	public static function init() {
-		add_action( 'acf/init', array( __CLASS__, 'register_member_clinical_fields' ) );
-		// Fallback in case acf/init already fired
-		add_action( 'init', array( __CLASS__, 'maybe_register_fields' ), 20 );
+		// Clinical & member data lives exclusively in FluentCRM for app users;
+		// WordPress system users (wp-admin/users.php) must stay strictly native.
+		return;
 	}
 
 	/**
