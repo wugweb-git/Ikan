@@ -840,7 +840,7 @@ class Ikan_Interim_Sync {
 					array(
 						'form_id'    => 4,
 						'response'   => wp_json_encode( $formData ),
-						'source_url' => home_url( '/join/partner/' ),
+						'source_url' => home_url( '/partner/onboarding/' ),
 						'status'     => ( isset( $rec['status'] ) && 'approved' === $rec['status'] ) ? 'read' : 'unread',
 						'created_at' => $created,
 					)

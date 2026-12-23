@@ -197,7 +197,7 @@ const SITE_FOOTER_ROUTES = new Set([
   '/privacy', '/privacy-policy', '/terms', '/return-policy', '/cancellation-policy',
   '/assessment', '/assessment-detail',
   '/equip', '/equip-detail',
-  '/consultation', '/partner/onboarding', '/join/partner', '/join/professional', '/professional-application', '/partner',
+  '/consultation', '/partner/onboarding', '/join/professional', '/professional-application', '/partner',
   '/resource', '/resource-detail',
   '/workplace-privacy',
   '/burnout-cost-calculator',
@@ -312,8 +312,6 @@ function AppContent() {
       if (
         norm === '/partner/onboarding' ||
         norm.startsWith('/partner/onboarding/') ||
-        norm === '/join/partner' ||
-        norm.startsWith('/join/partner/') ||
         norm === '/join/professional' ||
         norm.startsWith('/join/professional/') ||
         norm === '/professional-application' ||
@@ -404,7 +402,6 @@ function AppContent() {
         '/about', '/service', '/services', '/faq', '/privacy', '/privacy-policy', '/terms', '/contact', '/contact-us', '/return-policy', '/cancellation-policy', '/login', '/signup', '/register', '/reset-password',
         '/admin', '/admin/login',
         '/partner/onboarding',
-        '/join/partner',
         '/join/professional',
         '/professional-application',
         '/partner',
@@ -421,8 +418,6 @@ function AppContent() {
       if (
         normPath === '/partner/onboarding' ||
         normPath.startsWith('/partner/onboarding/') ||
-        normPath === '/join/partner' ||
-        normPath.startsWith('/join/partner/') ||
         normPath === '/join/professional' ||
         normPath.startsWith('/join/professional/') ||
         normPath === '/professional-application' ||
@@ -577,8 +572,6 @@ function AppContent() {
       if (
         norm === '/partner/onboarding' ||
         norm.startsWith('/partner/onboarding/') ||
-        norm === '/join/partner' ||
-        norm.startsWith('/join/partner/') ||
         norm === '/join/professional' ||
         norm.startsWith('/join/professional/') ||
         norm === '/professional-application' ||
@@ -758,7 +751,6 @@ function AppContent() {
         case '/reset-password':
           return withSuspense(<ResetPassword onNavigate={handleNavigate} />);
         case '/partner/onboarding':
-        case '/join/partner':
         case '/join/professional':
         case '/professional-application':
         case '/partner/join':

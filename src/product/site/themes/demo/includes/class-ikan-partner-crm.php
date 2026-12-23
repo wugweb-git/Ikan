@@ -401,7 +401,7 @@ class Ikan_Partner_CRM {
 				array(
 					'form_id'    => self::FORM_ID,
 					'response'   => wp_json_encode( $flat ),
-					'source_url' => $source_url ?: home_url( '/join/partner/' ),
+					'source_url' => $source_url ?: home_url( '/partner/onboarding/' ),
 					'status'     => 'unread',
 					'created_at' => $now,
 					'updated_at' => $now,

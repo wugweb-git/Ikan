@@ -47,7 +47,7 @@ const LINKS = {
   equip: { label: 'Equip Programs', to: '/equip', icon: 'book-open', description: 'Self-paced CBT-based wellness programs', badge: 'beta' },
   consultation: { label: 'Consultation', to: '/consultation', icon: 'stethoscope', description: 'Book sessions with licensed professionals', badge: 'coming soon' },
   costCalculator: { label: 'Burnout cost calculator', to: '/burnout-cost-calculator', icon: 'calculator', description: 'What burnout costs your team each year, in rupees' },
-  joinPartner: { label: 'Become a Partner', to: '/join/partner', icon: 'stethoscope', description: 'Apply to join iKAN as a therapist or other practitioner' },
+  joinPartner: { label: 'Become a Partner', to: '/partner/', icon: 'stethoscope', description: 'Apply to join iKAN as a therapist or other practitioner' },
   about: MENU_ABOUT,
   faq: MENU_FAQ,
   contact: MENU_CONTACT,
