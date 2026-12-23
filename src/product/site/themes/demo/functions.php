@@ -227,8 +227,8 @@ add_action( 'wp', function() {
   }
 
   // Partner Dashboard by username (/partner/@username)
-  // Partner Dashboard (/partner/@<username>/dashboard) — authenticated via FluentCRM portal session
-  if ( preg_match( '#^partner/@([a-zA-Z0-9._-]+)/dashboard/?$#', $req_path ) ) {
+  // Partner Dashboard (/partner/@<username>/dashboard or /profile) — authenticated via FluentCRM portal session
+  if ( preg_match( '#^partner/@([a-zA-Z0-9._-]+)/(dashboard|profile)/?$#', $req_path ) ) {
     if ( ! ikan_get_portal_session( 'partner' ) ) {
       wp_safe_redirect( home_url( '/partner/login/' ) );
       exit;
@@ -309,8 +309,8 @@ add_action( 'wp', function() {
     }
   }
 
-  // Corporate Dashboard (/corporate/@<company>/dashboard) — authenticated via FluentCRM portal session
-  if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/dashboard/?$#', $req_path ) ) {
+  // Corporate Dashboard (/corporate/@<company>/dashboard, /people, /profile, /settings) — authenticated via FluentCRM portal session
+  if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/(dashboard|people|profile|settings)/?$#', $req_path ) ) {
     if ( ! ikan_get_portal_session( 'org' ) ) {
       wp_safe_redirect( home_url( '/corporate/login/' ) );
       exit;
@@ -496,7 +496,7 @@ add_filter( 'template_include', function( $template ) {
   if ( $req_path === 'corporate' ) {
     return get_template_directory() . '/corporate-join.php';
   }
-  if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/dashboard/?$#', $req_path ) ) {
+  if ( preg_match( '#^corporate/@([a-zA-Z0-9._-]+)/(dashboard|people|profile|settings)/?$#', $req_path ) ) {
     return get_template_directory() . '/org.php';
   }
 
@@ -2505,6 +2505,9 @@ function ikan_sync_fluentcrm_company( string $company_name, $contact = null, arr
     $attrs   = array_filter( [
       'name'             => $company_name,
       'email'            => sanitize_email( $extra['email'] ?? '' ),
+      'industry'         => sanitize_text_field( $extra['industry'] ?? '' ),
+      'website'          => esc_url_raw( $extra['website'] ?? '' ),
+      'city'             => sanitize_text_field( $extra['city'] ?? '' ),
       'employees_number' => is_numeric( $extra['employees_number'] ?? '' ) ? (int) $extra['employees_number'] : null,
       'type'             => 'Corporate',
       'country'          => 'IN',
@@ -2616,10 +2619,13 @@ function ikan_handle_ajax_portal_save_profile() {
   }
 
   if ( 'org' === $role ) {
-    $company = sanitize_text_field( wp_unslash( $_POST['org_company'] ?? '' ) );
-    $team    = sanitize_text_field( wp_unslash( $_POST['org_team_size'] ?? '' ) );
-    $domains = sanitize_text_field( wp_unslash( $_POST['org_allowed_domains'] ?? '' ) );
-    $primary = sanitize_text_field( wp_unslash( $_POST['org_primary_contact'] ?? $name ) );
+    $company  = sanitize_text_field( wp_unslash( $_POST['org_company'] ?? '' ) );
+    $team     = sanitize_text_field( wp_unslash( $_POST['org_team_size'] ?? '' ) );
+    $domains  = sanitize_text_field( wp_unslash( $_POST['org_allowed_domains'] ?? '' ) );
+    $primary  = sanitize_text_field( wp_unslash( $_POST['org_primary_contact'] ?? $name ) );
+    $industry = sanitize_text_field( wp_unslash( $_POST['org_industry'] ?? '' ) );
+    $website  = esc_url_raw( wp_unslash( $_POST['org_website'] ?? '' ) );
+    $city     = sanitize_text_field( wp_unslash( $_POST['org_city'] ?? '' ) );
     $cv = array_filter( [
       'org_company'         => $company,
       'org_team_size'       => $team,
@@ -2627,10 +2633,18 @@ function ikan_handle_ajax_portal_save_profile() {
       'org_primary_contact' => $primary,
     ], fn( $v ) => '' !== $v );
     $org_contact = ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'name' => $name, 'user_type' => 'org_user', 'custom_values' => $cv ] );
-    ikan_sync_fluentcrm_company( $company, $org_contact, [ 'email' => $email, 'employees_number' => $team ] );
+    ikan_sync_fluentcrm_company( $company, $org_contact, [
+      'email'            => $email,
+      'employees_number' => $team,
+      'industry'         => $industry,
+      'website'          => $website,
+      'city'             => $city,
+    ] );
+    $new_slug = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $company ?: 'wugweb' ), '-' ) ) ?: 'wugweb';
+    ikan_set_portal_session( $email, 'org', $new_slug, true );
     $org_form_id = ( function_exists( 'wpFluent' ) && wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first() ) ? 6 : 1;
-    ikan_insert_fluentform_submission( $org_form_id, [ 'full_name' => $primary, 'email' => $email, 'company_name' => $company, 'team_size' => $team, 'message' => 'Corporate settings updated' ], home_url( '/corporate/@' . ( $sess['handle'] ?: 'wugweb' ) . '/dashboard' ) );
-    wp_send_json_success( [ 'message' => 'Corporate profile saved to FluentCRM & Fluent Forms.' ] );
+    ikan_insert_fluentform_submission( $org_form_id, [ 'full_name' => $primary, 'email' => $email, 'company_name' => $company, 'team_size' => $team, 'message' => 'Company profile updated' ], home_url( '/corporate/@' . $new_slug . '/profile' ) );
+    wp_send_json_success( [ 'message' => 'Company profile saved to FluentCRM Companies & Contacts.', 'slug' => $new_slug ] );
     return;
   }
 
