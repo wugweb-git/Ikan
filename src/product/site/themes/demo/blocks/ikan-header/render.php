@@ -47,7 +47,7 @@ if ( isset( $menu_locations['primary'] ) ) {
           <a href="<?php echo esc_url( home_url( '/assessments' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'assessments' ) || is_page( 'assessment' ) ) ? 'active' : ''; ?>">Assessments</a>
           <a href="<?php echo esc_url( home_url( '/equip-programs' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'equip-programs' ) || is_page( 'equip' ) || is_page( 'program' ) ) ? 'active' : ''; ?>">Equip Programs</a>
           <a href="<?php echo esc_url( home_url( '/resources' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'resources' ) || is_page( 'resource' ) || is_home() ) ? 'active' : ''; ?>">Resources</a>
-          <a href="<?php echo esc_url( home_url( '/org' ) ); ?>" class="nav-link no-underline <?php echo is_page( 'org' ) ? 'active' : ''; ?>">For Organisations</a>
+          <a href="<?php echo esc_url( home_url( '/corporate/' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'org' ) || is_page( 'corporate' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'corporate' ) ) ? 'active' : ''; ?>">For Organisations</a>
           <a href="<?php echo esc_url( home_url( '/partner/' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'partner' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'partner' ) ) ? 'active' : ''; ?>">Join as Partner</a>
           <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="nav-link no-underline <?php echo is_page( 'burnout-cost-calculator' ) ? 'active' : ''; ?>">Calculator</a>
           <a href="<?php echo esc_url( home_url( '/faq' ) ); ?>" class="nav-link no-underline <?php echo is_page( 'faq' ) ? 'active' : ''; ?>">FAQ</a>
@@ -118,7 +118,7 @@ if ( isset( $menu_locations['primary'] ) ) {
         <a href="<?php echo esc_url( home_url( '/resources' ) ); ?>" class="mnav__item type-label-lg <?php echo ( is_page( 'resources' ) || is_home() ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
           <i data-lucide="book-open" class="w-4 h-4"></i> Resources
         </a>
-        <a href="<?php echo esc_url( home_url( '/org' ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( 'org' ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
+        <a href="<?php echo esc_url( home_url( '/corporate/' ) ); ?>" class="mnav__item type-label-lg <?php echo ( is_page( 'org' ) || is_page( 'corporate' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'corporate' ) ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
           <i data-lucide="building" class="w-4 h-4"></i> For Organisations
         </a>
         <a href="<?php echo esc_url( home_url( '/partner/' ) ); ?>" class="mnav__item type-label-lg <?php echo ( is_page( 'partner' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'partner' ) ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
