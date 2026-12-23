@@ -21,24 +21,11 @@ $org_slug    = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $org_c
 $org_initial = strtoupper( substr( $org_company, 0, 1 ) );
 $org_contact_name  = trim( $contact->full_name ?: ( $contact->first_name . ' ' . $contact->last_name ) ) ?: $org_company;
 $org_contact_email = (string) $contact->email;
+$company_model = class_exists( '\FluentCrm\App\Models\Company' ) ? \FluentCrm\App\Models\Company::where( 'name', $org_company )->first() : null;
+$req_tail = basename( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) );
+$active_tab = ( 'people' === $req_tail ) ? 'tab-people' : ( ( 'profile' === $req_tail || 'settings' === $req_tail ) ? 'tab-settings' : 'tab-overview' );
 
-$assets = ikan_get_vite_assets();
-$vite_js = $assets['js'];
-$vite_css = $assets['css'];
-$hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYWxtJTIwc3Vuc2V0JTIwbGFrZSUyMG5hdHVyZSUyMG1pbmRmdWxuZXNzJTIwcGVhY2VmdWx8ZW58MXx8fHwxNzczNjY4MjU5fDA&ixlib=rb-4.1.0&q=80&w=1080';
-?><!DOCTYPE html>
-<html <?php language_attributes(); ?>>
-<head>
-  <meta charset="<?php bloginfo( 'charset' ); ?>">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) ); ?>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" crossorigin href="<?php echo esc_url( $vite_css ); ?>">
-  <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'assets/css/tailwind.css' ) ); ?>">
-  <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'assets/css/app.css' ) ); ?>">
-  <link rel="stylesheet" href="<?php echo esc_url( get_stylesheet_uri() ); ?>">
+get_header(); ?>
   <style>
     /* Critical Org Portal Tokens & Layout from org.css */
     :root, .ikan2-theme {
@@ -60,24 +47,18 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
       --brand-coral-ink: #e11d48;
       --brand-slate: #64748b;
     }
-    body.ikan2-theme, .ikan2-theme.org-portal, .ikan2-theme .org-portal {
-      min-height: 100vh;
+    .ikan2-theme.org-portal, .ikan2-theme .org-portal {
+      min-height: calc(100vh - 112px);
       background: var(--canvas);
       color: var(--foreground);
       font-family: var(--font-sans);
-      margin: 0;
-      padding: 0;
     }
     .org-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
       display: flex;
       align-items: center;
-      min-height: 64px;
-      padding-block: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      min-height: 60px;
+      padding-block: 10px;
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
     }
     .org-bar__inner {
@@ -369,46 +350,35 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
       background: #ffffff;
     }
   </style>
-  <?php wp_head(); ?>
-</head>
-<body class="ikan2-theme">
-
-<div id="root">
+<main id="main-content" tabindex="-1" class="flex-1 w-full relative outline-none p-0" role="main" aria-label="Corporate Dashboard">
   <!-- Authenticated Corporate Dashboard -->
-  <div id="org-app" class="ikan2-theme org-portal" style="display: block;">
+  <div id="org-app" class="ikan2-theme org-portal site-page-below-nav" style="display: block;">
 
-    <!-- Sticky Navigation Bar -->
-    <header class="org-bar">
+    <!-- Corporate Sub-Nav Bar (below site header) -->
+    <div class="org-bar">
       <div class="org-bar__inner">
-        <a class="org-bar__brand" href="<?php echo esc_url( home_url( '/corporate/@' . $org_slug . '/dashboard' ) ); ?>">
-          <img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) ); ?>" alt="iKAN" width="32" height="32">
-          iKAN
-        </a>
-        <span class="org-bar__org">
+        <span class="org-bar__org" style="padding-left:0; border-left:0; color:var(--foreground);">
           <span class="org-bar__initial"><?php echo esc_html( $org_initial ); ?></span>
-          <?php echo esc_html( $org_company ); ?>
+          <span>
+            <strong><?php echo esc_html( $org_company ); ?></strong>
+            <span style="font-size:12px; font-weight:500; color:var(--muted-foreground); margin-left:6px;">
+              &bull; <?php echo esc_html( $org_contact_name . ' (' . $org_contact_email . ')' ); ?>
+            </span>
+          </span>
         </span>
 
         <span class="org-bar__spacer"></span>
 
-        <nav class="org-tabs" aria-label="Sections">
-          <button type="button" class="org-tab is-active" aria-current="page" data-target="tab-overview">Overview</button>
-          <button type="button" class="org-tab" data-target="tab-people">People</button>
-          <button type="button" class="org-tab" data-target="tab-settings">Settings</button>
+        <nav class="org-tabs" aria-label="Corporate Dashboard Sections">
+          <button type="button" class="org-tab <?php echo 'tab-overview' === $active_tab ? 'is-active' : ''; ?>" data-target="tab-overview" data-path="/corporate/@<?php echo esc_attr( $org_slug ); ?>/dashboard">Overview</button>
+          <button type="button" class="org-tab <?php echo 'tab-people' === $active_tab ? 'is-active' : ''; ?>" data-target="tab-people" data-path="/corporate/@<?php echo esc_attr( $org_slug ); ?>/people">People</button>
+          <button type="button" class="org-tab <?php echo 'tab-settings' === $active_tab ? 'is-active' : ''; ?>" data-target="tab-settings" data-path="/corporate/@<?php echo esc_attr( $org_slug ); ?>/profile">Company Profile</button>
         </nav>
-
-        <a href="<?php echo esc_url( home_url( '/corporate/' ) ); ?>" class="org-button" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
-          Request Pilot
-        </a>
-
-        <a href="<?php echo esc_url( add_query_arg( 'ikan_portal_logout', 'org', home_url( '/' ) ) ); ?>" class="org-button org-button--quiet" style="height: 36px; padding: 0 14px; font-size: 13px; text-decoration: none;">
-          Sign out
-        </a>
       </div>
-    </header>
+    </div>
 
     <!-- TAB 1: OVERVIEW (Insights.tsx) -->
-    <section id="tab-overview" class="org-page org-tab-content">
+    <section id="tab-overview" class="org-page org-tab-content" style="display: <?php echo 'tab-overview' === $active_tab ? 'block' : 'none'; ?>;">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h1 class="org-page__title"><?php echo esc_html( $org_company ); ?></h1>
@@ -560,7 +530,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
     </section>
 
     <!-- TAB 2: PEOPLE (People.tsx) -->
-    <section id="tab-people" class="org-page org-tab-content" style="display: none;">
+    <section id="tab-people" class="org-page org-tab-content" style="display: <?php echo 'tab-people' === $active_tab ? 'block' : 'none'; ?>;">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h1 class="org-page__title">Team Roster</h1>
@@ -623,36 +593,50 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
       </div>
     </section>
 
-    <!-- TAB 3: SETTINGS (Settings.tsx) -->
-    <section id="tab-settings" class="org-page org-tab-content" style="display: none;">
-      <h1 class="org-page__title">Organisation Settings</h1>
-      <p class="org-page__lede">Manage your organization profile, authentication domains, and privacy thresholds.</p>
+    <!-- TAB 3: COMPANY PROFILE (Settings.tsx) -->
+    <section id="tab-settings" class="org-page org-tab-content" style="display: <?php echo 'tab-settings' === $active_tab ? 'block' : 'none'; ?>;">
+      <h1 class="org-page__title">Company Profile</h1>
+      <p class="org-page__lede">Manage <?php echo esc_html( $org_company ); ?>&rsquo;s profile in FluentCRM Companies, authentication domains, and privacy thresholds. Signed in as <?php echo esc_html( $org_contact_name . ' (' . $org_contact_email . ')' ); ?>.</p>
 
-      <form id="form-org-profile" class="org-card" style="max-width: 600px;" novalidate>
+      <form id="form-org-profile" class="org-card" style="max-width: 640px;" novalidate>
         <?php wp_nonce_field( 'ikan_form_nonce', 'nonce' ); ?>
         <div id="org-profile-alert" style="display:none; padding:10px 12px; border-radius:10px; font-size:12px; margin-bottom:14px;" role="alert"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="org-field">
+            <span>Organisation Name *</span>
+            <input type="text" name="org_company" value="<?php echo esc_attr( $org_company ); ?>" required />
+          </label>
+          <label class="org-field">
+            <span>Team Size</span>
+            <input type="text" name="org_team_size" value="<?php echo esc_attr( (string) ( $cf['org_team_size'] ?? ( $company_model ? $company_model->employees_number : '51-200' ) ) ); ?>" />
+          </label>
+          <label class="org-field">
+            <span>Industry</span>
+            <input type="text" name="org_industry" value="<?php echo esc_attr( (string) ( $company_model ? $company_model->industry : '' ) ); ?>" placeholder="Technology / Healthcare" />
+          </label>
+          <label class="org-field">
+            <span>City</span>
+            <input type="text" name="org_city" value="<?php echo esc_attr( (string) ( $company_model ? $company_model->city : '' ) ); ?>" placeholder="Bengaluru" />
+          </label>
+          <label class="org-field">
+            <span>Website</span>
+            <input type="url" name="org_website" value="<?php echo esc_attr( (string) ( $company_model ? $company_model->website : '' ) ); ?>" placeholder="https://wugweb.com" />
+          </label>
+          <label class="org-field">
+            <span>Allowed Work Email Domains</span>
+            <input type="text" name="org_allowed_domains" value="<?php echo esc_attr( (string) ( $cf['org_allowed_domains'] ?? 'wugweb.com, wugweb.in' ) ); ?>" />
+          </label>
+        </div>
         <label class="org-field">
-          <span>Organisation Legal Name</span>
-          <input type="text" name="org_company" value="<?php echo esc_attr( $org_company ); ?>" required />
-        </label>
-        <label class="org-field">
-          <span>Team Size</span>
-          <input type="text" name="org_team_size" value="<?php echo esc_attr( (string) ( $cf['org_team_size'] ?? '51-200' ) ); ?>" />
-        </label>
-        <label class="org-field">
-          <span>Allowed Work Email Domains</span>
-          <input type="text" name="org_allowed_domains" value="<?php echo esc_attr( (string) ( $cf['org_allowed_domains'] ?? 'wugweb.com, wugweb.in' ) ); ?>" />
+          <span>Representing User / Primary Contact</span>
+          <input type="text" name="org_primary_contact" value="<?php echo esc_attr( (string) ( $cf['org_primary_contact'] ?? $org_contact_name ) ); ?>" />
         </label>
         <label class="org-field">
           <span>Strict k-Anonymity Threshold</span>
           <input type="number" value="5" readonly />
           <small style="color: var(--muted-foreground); margin-top: 4px;">Minimum group size required before aggregate metrics are computed. Cannot be set lower than 5.</small>
         </label>
-        <label class="org-field">
-          <span>Primary Contact</span>
-          <input type="text" name="org_primary_contact" value="<?php echo esc_attr( (string) ( $cf['org_primary_contact'] ?? $org_contact_name ) ); ?>" />
-        </label>
-        <button type="submit" id="org-profile-btn" class="org-button" style="margin-top: 8px;">Save Organisation Settings</button>
+        <button type="submit" id="org-profile-btn" class="org-button" style="margin-top: 8px;">Save Company Profile</button>
       </form>
       <script>
       (function(){
@@ -668,6 +652,9 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
             al.style.background = (d && d.success) ? '#ecfdf5' : '#fef2f2';
             al.style.color = (d && d.success) ? '#065f46' : '#991b1b';
             al.textContent = (d && d.data && d.data.message) ? d.data.message : 'Saved.';
+            if (d && d.success && d.data && d.data.slug && window.location.pathname.indexOf('/@' + d.data.slug + '/') === -1) {
+              window.location.href = '/corporate/@' + d.data.slug + '/profile';
+            }
           } catch (err) {
             al.style.display = 'block'; al.style.background = '#fef2f2'; al.style.color = '#991b1b'; al.textContent = 'Network error.';
           }
@@ -679,9 +666,9 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
 
   </div><!-- /#org-app -->
 
-</div><!-- /#root -->
+</main>
 
-<!-- Tab Switcher -->
+<!-- Tab Switcher + Clean URL Sync -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const tabs = document.querySelectorAll('.org-tab');
@@ -690,6 +677,7 @@ document.addEventListener('DOMContentLoaded', function() {
   tabs.forEach(tab => {
     tab.addEventListener('click', function() {
       const targetId = this.getAttribute('data-target');
+      const nextPath = this.getAttribute('data-path');
       tabs.forEach(t => {
         t.classList.remove('is-active');
         t.removeAttribute('aria-current');
@@ -700,11 +688,12 @@ document.addEventListener('DOMContentLoaded', function() {
       sections.forEach(sec => {
         sec.style.display = (sec.id === targetId) ? 'block' : 'none';
       });
+      if (nextPath && window.history && window.history.pushState) {
+        window.history.pushState({}, '', nextPath);
+      }
     });
   });
 });
 </script>
 
-<?php wp_footer(); ?>
-</body>
-</html>
+<?php get_footer(); ?>
