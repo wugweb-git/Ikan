@@ -1252,7 +1252,7 @@ function ikan_handle_ajax_org_inquiry() {
   ] : $org_flat;
   ikan_insert_fluentform_submission( $org_form_id, $org_flat, home_url( '/corporate/join/' ), $ff_override );
 
-  ikan_record_lead_in_fluentcrm( [
+  $contact = ikan_record_lead_in_fluentcrm( [
     'email'         => $email,
     'name'          => $name,
     'phone'         => $phone,
@@ -1269,6 +1269,7 @@ function ikan_handle_ajax_org_inquiry() {
       'org_role'      => $role,
     ],
   ] );
+  ikan_sync_fluentcrm_company( $company, $contact, [ 'email' => $email, 'employees_number' => $team_size ] );
 
   wp_send_json_success( [
     'message' => 'Thank you! Our workplace mental health lead will reach out to ' . esc_html( $email ) . ' to tailor your demo and pilot.',
@@ -1564,7 +1565,7 @@ function ikan_handle_ajax_org_register() {
     'message'      => 'Organisation portal account created.',
   ], home_url( '/corporate/signup/' ) );
 
-  ikan_record_lead_in_fluentcrm( [
+  $org_contact = ikan_record_lead_in_fluentcrm( [
     'email'         => $email,
     'name'          => $name,
     'user_type'     => 'org_user',
@@ -1582,6 +1583,7 @@ function ikan_handle_ajax_org_register() {
       'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
+  ikan_sync_fluentcrm_company( $company, $org_contact, [ 'email' => $email, 'employees_number' => $team ] );
   ikan_set_portal_password( $email, $password );
   ikan_set_portal_session( $email, 'org', $company_slug, true );
 
@@ -2493,6 +2495,36 @@ add_action( 'init', function() {
   }
 }, 1 );
 
+function ikan_sync_fluentcrm_company( string $company_name, $contact = null, array $extra = [] ) {
+  $company_name = trim( sanitize_text_field( $company_name ) );
+  if ( '' === $company_name || ! class_exists( '\FluentCrm\App\Models\Company' ) ) {
+    return null;
+  }
+  try {
+    $company = \FluentCrm\App\Models\Company::where( 'name', $company_name )->first();
+    $attrs   = array_filter( [
+      'name'             => $company_name,
+      'email'            => sanitize_email( $extra['email'] ?? '' ),
+      'employees_number' => is_numeric( $extra['employees_number'] ?? '' ) ? (int) $extra['employees_number'] : null,
+      'type'             => 'Corporate',
+      'country'          => 'IN',
+    ], fn( $v ) => null !== $v && '' !== $v );
+
+    if ( $company ) {
+      $company->fill( $attrs )->save();
+    } else {
+      $company = \FluentCrm\App\Models\Company::create( $attrs );
+    }
+    if ( $company && $contact && method_exists( $contact, 'attachCompanies' ) ) {
+      $contact->attachCompanies( [ $company->id ] );
+    }
+    return $company;
+  } catch ( Throwable $e ) {
+    error_log( 'iKAN FluentCRM company sync error: ' . $e->getMessage() );
+    return null;
+  }
+}
+
 // ── Recyclable FluentCRM Portal Forgot Password & Profile Save Handlers ─────
 function ikan_handle_ajax_portal_forgot_password() {
   check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
@@ -2594,7 +2626,8 @@ function ikan_handle_ajax_portal_save_profile() {
       'org_allowed_domains' => $domains,
       'org_primary_contact' => $primary,
     ], fn( $v ) => '' !== $v );
-    ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'name' => $name, 'user_type' => 'org_user', 'custom_values' => $cv ] );
+    $org_contact = ikan_record_lead_in_fluentcrm( [ 'email' => $email, 'name' => $name, 'user_type' => 'org_user', 'custom_values' => $cv ] );
+    ikan_sync_fluentcrm_company( $company, $org_contact, [ 'email' => $email, 'employees_number' => $team ] );
     $org_form_id = ( function_exists( 'wpFluent' ) && wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->first() ) ? 6 : 1;
     ikan_insert_fluentform_submission( $org_form_id, [ 'full_name' => $primary, 'email' => $email, 'company_name' => $company, 'team_size' => $team, 'message' => 'Corporate settings updated' ], home_url( '/corporate/@' . ( $sess['handle'] ?: 'wugweb' ) . '/dashboard' ) );
     wp_send_json_success( [ 'message' => 'Corporate profile saved to FluentCRM & Fluent Forms.' ] );
