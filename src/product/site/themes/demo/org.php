@@ -635,7 +635,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
       <div class="org-card" style="max-width: 600px;">
         <label class="org-field">
           <span>Organisation Legal Name</span>
-          <input type="text" value="Wugweb Technologies India Pvt. Ltd." readonly />
+          <input type="text" value="<?php echo esc_attr( $org_company ); ?>" readonly />
         </label>
         <label class="org-field">
           <span>Allowed Work Email Domains</span>
@@ -648,7 +648,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
         </label>
         <label class="org-field">
           <span>Primary Contact</span>
-          <input type="text" value="Vedanshu (Founder &amp; CEO)" readonly />
+          <input type="text" value="<?php echo esc_attr( ( $cu->display_name ?: $org_company ) . ' (' . $cu->user_email . ')' ); ?>" readonly />
         </label>
       </div>
     </section>

@@ -143,8 +143,8 @@ get_header(); ?>
                 <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator/' ) ); ?>" class="text-xs text-blue-800 hover:text-blue-950 font-medium inline-flex items-center gap-1">
                   <span>Calculate burnout cost &rarr;</span>
                 </a>
-                <a href="<?php echo esc_url( home_url( '/corporate/portal/' ) ); ?>" class="text-xs text-gray-800 hover:text-black font-semibold underline inline-flex items-center gap-1">
-                  <span>Organisation Sign In / Sign Up &rarr;</span>
+                <a href="<?php echo esc_url( home_url( '/corporate/login/' ) ); ?>" class="text-xs text-gray-800 hover:text-black font-semibold underline inline-flex items-center gap-1">
+                  <span>Corporate Sign In &rarr;</span>
                 </a>
               </div>
 
@@ -220,8 +220,8 @@ get_header(); ?>
             <span>Book Your Pilot Walkthrough</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="<?php echo esc_url( home_url( '/corporate/portal/' ) ); ?>" class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-base transition-all">
-            <span>Open Interactive Dashboard</span>
+          <a href="<?php echo esc_url( home_url( '/corporate/login/' ) ); ?>" class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-base transition-all no-underline">
+            <span>Open Corporate Dashboard</span>
           </a>
         </div>
       </div>
