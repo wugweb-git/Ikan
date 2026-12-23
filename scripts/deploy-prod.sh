@@ -88,7 +88,7 @@ URLS=(
   "https://ikanhealth.in/partner/login/"
   "https://ikanhealth.in/partner/onboarding/"
   "https://ikanhealth.in/partner/@admin/dashboard"
-  "https://ikanhealth.in/burnout-cost-calculator/"
+  "https://ikanhealth.in/corporate/burnout-cost-calculator/"
   "https://ikanhealth.in/corporate/"
   "https://ikanhealth.in/corporate/signup/"
   "https://ikanhealth.in/corporate/login/"

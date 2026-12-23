@@ -64,7 +64,7 @@ if ( isset( $menu_locations['primary'] ) ) {
           <a href="<?php echo esc_url( home_url( '/resources' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'resources' ) || is_page( 'resource' ) || is_home() ) ? 'active' : ''; ?>">Resources</a>
           <a href="<?php echo esc_url( home_url( '/corporate/' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'org' ) || is_page( 'corporate' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'corporate' ) ) ? 'active' : ''; ?>">For Organisations</a>
           <a href="<?php echo esc_url( home_url( '/partner/' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'partner' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'partner' ) ) ? 'active' : ''; ?>">Join as Partner</a>
-          <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="nav-link no-underline <?php echo is_page( 'burnout-cost-calculator' ) ? 'active' : ''; ?>">Calculator</a>
+          <a href="<?php echo esc_url( home_url( '/corporate/burnout-cost-calculator/' ) ); ?>" class="nav-link no-underline <?php echo ( is_page( 'burnout-cost-calculator' ) || $req_path_hdr === 'corporate/burnout-cost-calculator' ) ? 'active' : ''; ?>">Calculator</a>
           <a href="<?php echo esc_url( home_url( '/faq' ) ); ?>" class="nav-link no-underline <?php echo is_page( 'faq' ) ? 'active' : ''; ?>">FAQ</a>
         <?php endif; ?>
       </div>
@@ -146,7 +146,7 @@ if ( isset( $menu_locations['primary'] ) ) {
         <a href="<?php echo esc_url( home_url( '/partner/' ) ); ?>" class="mnav__item type-label-lg <?php echo ( is_page( 'partner' ) || str_starts_with( trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ), 'partner' ) ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
           <i data-lucide="user-plus" class="w-4 h-4"></i> Join as Partner
         </a>
-        <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( 'burnout-cost-calculator' ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
+        <a href="<?php echo esc_url( home_url( '/corporate/burnout-cost-calculator/' ) ); ?>" class="mnav__item type-label-lg <?php echo ( is_page( 'burnout-cost-calculator' ) || $req_path_hdr === 'corporate/burnout-cost-calculator' ) ? 'is-active' : ''; ?>" style="text-decoration:none;">
           <i data-lucide="calculator" class="w-4 h-4"></i> Burnout Calculator
         </a>
         <a href="<?php echo esc_url( home_url( '/faq' ) ); ?>" class="mnav__item type-label-lg <?php echo is_page( 'faq' ) ? 'is-active' : ''; ?>" style="text-decoration:none;">

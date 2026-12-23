@@ -327,20 +327,34 @@ add_action( 'wp', function() {
     }
   }
 
+  if ( $req_path === 'corporate/burnout-cost-calculator' || str_starts_with( $req_path, 'corporate/burnout-cost-calculator/' ) ) {
+    status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Burnout Cost Calculator — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Burnout Cost Calculator — iKAN Health', 999 );
+    $tpl = locate_template( 'burnout-cost-calculator.php' );
+    if ( $tpl ) {
+      load_template( $tpl );
+      exit;
+    }
+  }
+
   // Canonical redirects for singular and shortcut aliases
   $canonical_aliases = [
-    'resource'   => '/resources/',
-    'article'    => '/resources/',
-    'articles'   => '/resources/',
-    'assessment' => '/assessments/',
-    'equip'      => '/equip-programs/',
-    'program'    => '/equip-programs/',
-    'programs'   => '/equip-programs/',
-    'consult'               => '/consultation/',
-    'contact'               => '/lets-talk/',
-    'contact-us'            => '/lets-talk/',
-    'calculator'            => '/burnout-cost-calculator/',
-    'faqs'                  => '/faq/',
+    'resource'                => '/resources/',
+    'article'                 => '/resources/',
+    'articles'                => '/resources/',
+    'assessment'              => '/assessments/',
+    'equip'                   => '/equip-programs/',
+    'program'                 => '/equip-programs/',
+    'programs'                => '/equip-programs/',
+    'consult'                 => '/consultation/',
+    'contact'                 => '/lets-talk/',
+    'contact-us'              => '/lets-talk/',
+    'calculator'              => '/corporate/burnout-cost-calculator/',
+    'burnout-cost-calculator' => '/corporate/burnout-cost-calculator/',
+    'faqs'                    => '/faq/',
   ];
   if ( isset( $canonical_aliases[ $req_path ] ) ) {
     wp_redirect( home_url( $canonical_aliases[ $req_path ] ), 301 );
@@ -366,8 +380,7 @@ add_action( 'wp', function() {
     'consult'                 => 'consultation.php',
     'consultation'            => 'consultation.php',
     'lets-talk'               => 'contact-us.php',
-    'burnout-cost-calculator' => 'burnout-cost-calculator.php',
-    'calculator'              => 'burnout-cost-calculator.php',
+    'corporate/burnout-cost-calculator' => 'burnout-cost-calculator.php',
     'faq'                     => 'faq.php',
     'faqs'                    => 'faq.php',
     'delete-account'          => 'delete-account.php',
@@ -477,6 +490,9 @@ add_filter( 'template_include', function( $template ) {
   ) {
     return get_template_directory() . '/corporate-account.php';
   }
+  if ( $req_path === 'corporate/burnout-cost-calculator' ) {
+    return get_template_directory() . '/burnout-cost-calculator.php';
+  }
   if ( $req_path === 'corporate' ) {
     return get_template_directory() . '/corporate-join.php';
   }
@@ -518,10 +534,7 @@ add_filter( 'template_include', function( $template ) {
     'equip-programs'           => 'equip-programs.php',
     'program'                  => 'equip-programs.php',
     'programs'                 => 'equip-programs.php',
-    'calculator'               => 'burnout-cost-calculator.php',
-    'calc'                     => 'burnout-cost-calculator.php',
-    'burnout-cost-calculator'  => 'burnout-cost-calculator.php',
-    'burnout-calculator'       => 'burnout-cost-calculator.php',
+    'corporate/burnout-cost-calculator' => 'burnout-cost-calculator.php',
     'lets-talk'                => 'contact-us.php',
     'faq'                      => 'faq.php',
     'faqs'                     => 'faq.php',
@@ -1321,7 +1334,7 @@ function ikan_handle_ajax_burnout_lead() {
     'note'            => $note,
   ];
 
-  ikan_insert_fluentform_submission( 3, $payload, home_url( '/burnout-cost-calculator/' ) );
+  ikan_insert_fluentform_submission( 3, $payload, home_url( '/corporate/burnout-cost-calculator/' ) );
 
   ikan_record_lead_in_fluentcrm( [
     'email'         => $email,

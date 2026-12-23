@@ -142,7 +142,7 @@ $is_journal = is_page( 'resources' ) || str_starts_with( $path, 'resource' ) || 
           <p class="font-semibold text-sm">Consultations</p>
           <p class="text-xs text-muted-foreground mt-0.5">Talk to specialists</p>
         </a>
-        <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="block rounded-[16px] bg-secondary p-3 text-foreground no-underline">
+        <a href="<?php echo esc_url( home_url( '/corporate/burnout-cost-calculator/' ) ); ?>" class="block rounded-[16px] bg-secondary p-3 text-foreground no-underline">
           <p class="font-semibold text-sm">Calculator</p>
           <p class="text-xs text-muted-foreground mt-0.5">Burnout risk check</p>
         </a>

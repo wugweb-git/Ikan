@@ -140,7 +140,7 @@ get_header(); ?>
               </form>
 
               <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
-                <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator/' ) ); ?>" class="text-xs text-blue-800 hover:text-blue-950 font-medium inline-flex items-center gap-1">
+                <a href="<?php echo esc_url( home_url( '/corporate/burnout-cost-calculator/' ) ); ?>" class="text-xs text-blue-800 hover:text-blue-950 font-medium inline-flex items-center gap-1">
                   <span>Calculate burnout cost &rarr;</span>
                 </a>
                 <a href="<?php echo esc_url( home_url( '/corporate/login/' ) ); ?>" class="text-xs text-gray-800 hover:text-black font-semibold underline inline-flex items-center gap-1">
@@ -203,6 +203,46 @@ get_header(); ?>
 
         </div>
 
+      </div>
+    </section>
+
+    <!-- ── 2.5 Burnout Cost Calculator Section ── -->
+    <section class="py-16 md:py-20 border-b border-gray-200/70" style="background: var(--canvas);">
+      <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white border border-gray-200/90 p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs font-semibold">
+              <i data-lucide="calculator" class="w-3.5 h-3.5 text-teal-700"></i>
+              <span>Workplace Burnout Cost Calculator</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight" style="font-family: var(--font-display);">
+              What Does Burnout Cost Your Organisation Each Year?
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+              Model your team&rsquo;s annual financial exposure across burnout-linked attrition, lost productivity (presenteeism), and extra sick days in under 60 seconds — benchmarked for Indian workplaces.
+            </p>
+            <div class="pt-2">
+              <a href="<?php echo esc_url( home_url( '/corporate/burnout-cost-calculator/' ) ); ?>" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-all no-underline">
+                <span>Calculate Your Burnout Cost</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/70">
+              <span class="block text-xs font-bold uppercase tracking-wider text-gray-500">Attrition &amp; Replacement</span>
+              <span class="block text-sm font-semibold text-gray-900 mt-1">Burnout-driven exits &amp; hiring overhead</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/70">
+              <span class="block text-xs font-bold uppercase tracking-wider text-gray-500">Presenteeism Loss</span>
+              <span class="block text-sm font-semibold text-gray-900 mt-1">46% of workplace burnout cost in India</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/70">
+              <span class="block text-xs font-bold uppercase tracking-wider text-gray-500">Extra Sick Days</span>
+              <span class="block text-sm font-semibold text-gray-900 mt-1">Unplanned absenteeism &amp; recovery</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -414,7 +414,7 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
           <h1 class="org-page__title"><?php echo esc_html( $org_company ); ?></h1>
           <p class="org-page__lede">Aggregate wellbeing insight across 240 eligible members. Privacy threshold k &ge; 5 strictly enforced.</p>
         </div>
-        <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>" class="org-button org-button--quiet" style="font-size: 13px;">
+        <a href="<?php echo esc_url( home_url( '/corporate/burnout-cost-calculator/' ) ); ?>" class="org-button org-button--quiet" style="font-size: 13px;">
           Open Calculator &rarr;
         </a>
       </div>
