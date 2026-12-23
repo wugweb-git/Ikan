@@ -49,7 +49,8 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['corporate_login_non
           ],
         ] );
       }
-      wp_safe_redirect( home_url( '/corporate/portal/' ) );
+      $company_slug = strtolower( trim( preg_replace( '/[^a-zA-Z0-9._-]+/', '-', $company ?: 'wugweb' ), '-' ) ) ?: 'wugweb';
+      wp_safe_redirect( home_url( '/corporate/@' . $company_slug . '/dashboard' ) );
       exit;
     }
   } else {
@@ -216,7 +217,7 @@ get_header(); ?>
                     if (data && data.success) {
                       al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
                       al.textContent = data.data.message || 'Account created!';
-                      window.location.href = (data.data && data.data.redirect) ? data.data.redirect : '/corporate/portal/';
+                      window.location.href = (data.data && data.data.redirect) ? data.data.redirect : '/corporate/';
                     } else {
                       al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-red-50 border border-red-200 text-red-800';
                       al.textContent = (data && data.data && data.data.message) ? data.data.message : 'Unable to create account.';
