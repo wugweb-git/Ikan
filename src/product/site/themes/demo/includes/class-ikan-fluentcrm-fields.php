@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.6.0'; // 1.6.0: Partner headshot & document upload URLs
+	const SCHEMA_VERSION = '1.7.0'; // 1.7.0: Full 11-step Partner schema, LinkedIn auth_provider, org details
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -35,7 +35,7 @@ class Ikan_FluentCRM_Fields {
 			// 1. Identity & Auth
 			array( 'slug' => 'user_type', 'label' => 'User Type', 'type' => 'select-one', 'options' => array( 'customer', 'partner', 'org_user', 'tester' ), 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'supabase_user_id', 'label' => 'Supabase User ID', 'type' => 'text', 'group' => 'Identity & Auth' ),
-			array( 'slug' => 'auth_provider', 'label' => 'Auth Provider', 'type' => 'select-one', 'options' => array( 'email', 'google', 'phone' ), 'group' => 'Identity & Auth' ),
+			array( 'slug' => 'auth_provider', 'label' => 'Auth Provider', 'type' => 'select-one', 'options' => array( 'email', 'google', 'linkedin', 'phone' ), 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'google_sub', 'label' => 'Google Subject ID', 'type' => 'text', 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'member_since', 'label' => 'Member Since', 'type' => 'date', 'group' => 'Identity & Auth' ),
 			array( 'slug' => 'onboarding_reason', 'label' => 'Onboarding Reason', 'type' => 'text', 'group' => 'Identity & Auth' ),
@@ -116,11 +116,14 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'partner_title', 'label' => 'Professional Title', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_category', 'label' => 'Partner Category', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_qualification', 'label' => 'Highest Qualification', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_institution', 'label' => 'Institution / University', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_registration', 'label' => 'Registration Body', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_registration_number', 'label' => 'Registration Number', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_years_experience', 'label' => 'Years in Practice', 'type' => 'number', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_practice_setting', 'label' => 'Practice Setting', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_languages', 'label' => 'Languages', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_expertise', 'label' => 'Expertise', 'type' => 'textarea', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_clients', 'label' => 'Client Preferences', 'type' => 'textarea', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_approaches', 'label' => 'Therapeutic Approaches', 'type' => 'textarea', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_session_modes', 'label' => 'Session Modes', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_fee_individual', 'label' => 'Fee per Session (INR)', 'type' => 'number', 'group' => 'Partner Application' ),
@@ -131,10 +134,14 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'partner_credentials', 'label' => 'Credentials', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_supervised_hours', 'label' => 'Supervised Hours', 'type' => 'number', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_philosophy', 'label' => 'Therapeutic Philosophy', 'type' => 'textarea', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_cultural_competence', 'label' => 'Cultural Competence', 'type' => 'textarea', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_availability_days', 'label' => 'Availability Days', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_weekly_hours', 'label' => 'Weekly Availability Hours', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_publications', 'label' => 'Publications & Contributions', 'type' => 'textarea', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_video_url', 'label' => 'Video Intro URL', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_headshot_url', 'label' => 'Headshot URL', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_document_urls', 'label' => 'Verification Document URLs', 'type' => 'textarea', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_consent', 'label' => 'Consent & Terms Accepted', 'type' => 'text', 'group' => 'Partner Application' ),
 
 			// 11. Organisation, Burnout & Onboarding
 			array( 'slug' => 'org_company', 'label' => 'Organisation / Company', 'type' => 'text', 'group' => 'Organisation & Leads' ),
@@ -142,6 +149,9 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'org_role', 'label' => 'Organisation Role', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'org_allowed_domains', 'label' => 'Organisation Allowed Domains', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'org_primary_contact', 'label' => 'Organisation Primary Contact', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_industry', 'label' => 'Organisation Industry', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_website', 'label' => 'Organisation Website', 'type' => 'text', 'group' => 'Organisation & Leads' ),
+			array( 'slug' => 'org_city', 'label' => 'Organisation City', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'burnout_estimated_cost', 'label' => 'Burnout Estimated Cost', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'burnout_lost_days', 'label' => 'Burnout Lost Days', 'type' => 'text', 'group' => 'Organisation & Leads' ),
 			array( 'slug' => 'burnout_sector', 'label' => 'Burnout Sector', 'type' => 'text', 'group' => 'Organisation & Leads' ),

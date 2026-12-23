@@ -3200,5 +3200,347 @@ add_action( 'admin_menu', function() {
   );
 } );
 
+// ── Sync All Fluent Forms Schemas, Labels, FluentCRM Feeds & Role Tags ──────
+function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
+  $summary = [ 'forms_updated' => 0, 'feeds_synced' => 0, 'contacts_tagged' => 0 ];
+  if ( ! function_exists( 'wpFluent' ) || ! function_exists( 'FluentCrmApi' ) ) {
+    return $summary;
+  }
+
+  // 1. Push latest FluentCRM custom field definitions (v1.7.0)
+  if ( class_exists( 'Ikan_FluentCRM_Fields' ) ) {
+    Ikan_FluentCRM_Fields::push_custom_fields();
+    update_option( Ikan_FluentCRM_Fields::OPTION_KEY, Ikan_FluentCRM_Fields::SCHEMA_VERSION );
+  }
+
+  // 2. Ensure Form 4 has full 11-step section-broken schema
+  if ( class_exists( 'Ikan_Partner_CRM' ) && Ikan_Partner_CRM::sync_fluent_form_schema() ) {
+    update_option( 'ikan_partner_ff_schema_v', '3.0.0' );
+    $summary['forms_updated']++;
+  }
+
+  // 3. Ensure Forms 2 (Newsletter email label) & 6 (Corporate Onboarding fields) are cleanly labelled
+  $build_ff_schema = static function( array $defs, string $btn_text ): string {
+    $fields = [];
+    foreach ( $defs as $idx => $d ) {
+      $attrs = [ 'name' => $d['name'] ];
+      if ( 'textarea' === $d['element'] ) {
+        $attrs['rows'] = 3;
+      } elseif ( isset( $d['type'] ) ) {
+        $attrs['type'] = $d['type'];
+      }
+      $fields[] = [
+        'index'      => $idx,
+        'element'    => $d['element'],
+        'attributes' => $attrs,
+        'settings'   => [
+          'label'             => $d['label'],
+          'admin_field_label' => $d['label'],
+        ],
+      ];
+    }
+    return (string) wp_json_encode( [
+      'fields'       => $fields,
+      'submitButton' => [
+        'element'  => 'button',
+        'settings' => [ 'button_ui' => [ 'text' => $btn_text, 'type' => 'default' ] ],
+      ],
+    ] );
+  };
+
+  $form2_schema = $build_ff_schema( [
+    [ 'name' => 'email', 'label' => 'Email Address', 'element' => 'input_email', 'type' => 'email' ],
+  ], 'Subscribe' );
+  wpFluent()->table( 'fluentform_forms' )->where( 'id', 2 )->update( [ 'form_fields' => $form2_schema, 'updated_at' => current_time( 'mysql' ) ] );
+  $summary['forms_updated']++;
+
+  $form6_schema = $build_ff_schema( [
+    [ 'name' => 'full_name',           'label' => 'Full Name',                  'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'email',               'label' => 'Work Email',                 'element' => 'input_email', 'type' => 'email' ],
+    [ 'name' => 'company_name',        'label' => 'Company Name',               'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'team_size',           'label' => 'Team Headcount',             'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'phone',               'label' => 'Phone Number',               'element' => 'input_text', 'type' => 'tel' ],
+    [ 'name' => 'role',                'label' => 'Role / Title',               'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'org_allowed_domains', 'label' => 'Allowed Email Domains',      'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'org_primary_contact', 'label' => 'Primary Contact Name',       'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'org_industry',        'label' => 'Industry',                   'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'org_website',         'label' => 'Company Website',            'element' => 'input_text', 'type' => 'url' ],
+    [ 'name' => 'org_city',            'label' => 'City',                       'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'message',             'label' => 'Goals / Requirements',       'element' => 'textarea' ],
+  ], 'Submit Organisation Details' );
+  wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->update( [ 'form_fields' => $form6_schema, 'updated_at' => current_time( 'mysql' ) ] );
+  $summary['forms_updated']++;
+
+  // 4. Ensure all 4 role tags & lists exist
+  $tag_app_user  = (int) ikan_fluentcrm_get_tag_id( 'App User', 'role-app-user' );
+  $tag_partner   = (int) ikan_fluentcrm_get_tag_id( 'Partner', 'role-partner' );
+  $tag_corporate = (int) ikan_fluentcrm_get_tag_id( 'Corporate', 'role-corporate' );
+  $tag_tester    = (int) ikan_fluentcrm_get_tag_id( 'Tester', 'role-tester' );
+
+  $list_contact  = (int) ikan_fluentcrm_get_list_id( 'Website Contact Enquiries', 'contact-enquiries' );
+  $list_news     = (int) ikan_fluentcrm_get_list_id( 'Newsletter Subscribers', 'newsletter' );
+  $list_org      = (int) ikan_fluentcrm_get_list_id( 'Workplace & Org Leads', 'org-leads' );
+  $list_partner  = (int) ikan_fluentcrm_get_list_id( 'Partner Applicants', 'partner-applicants' );
+  $list_members  = (int) ikan_fluentcrm_get_list_id( 'iKAN Members', 'members' );
+
+  $tag_contact   = (int) ikan_fluentcrm_get_tag_id( 'Contact Form', 'contact-form' );
+  $tag_news      = (int) ikan_fluentcrm_get_tag_id( 'Newsletter', 'newsletter' );
+  $tag_burnout   = (int) ikan_fluentcrm_get_tag_id( 'Burnout Calculator', 'burnout-calculator' );
+  $tag_p_applied = (int) ikan_fluentcrm_get_tag_id( 'partner:applied', 'partner-applied' );
+  $tag_app_reg   = (int) ikan_fluentcrm_get_tag_id( 'App Signup', 'app-signup' );
+  $tag_org_pilot = (int) ikan_fluentcrm_get_tag_id( 'Organisation Lead', 'org-lead' );
+
+  // 5. Upsert official FluentCRM integration feeds in wp_fluentform_form_meta (meta_key = fluentcrm_feeds)
+  $map_pairs = static function( array $pairs ): array {
+    $out = [];
+    foreach ( $pairs as $crm_key => $ff_input ) {
+      $out[] = [ 'label' => $crm_key, 'item_value' => '{inputs.' . $ff_input . '}' ];
+    }
+    return $out;
+  };
+
+  $feeds = [
+    1 => [
+      'name'           => 'Sync Let\'s Talk to FluentCRM',
+      'first_name'     => '{inputs.first_name}',
+      'last_name'      => '{inputs.last_name}',
+      'full_name'      => '',
+      'email'          => '{inputs.email}',
+      'other_fields'   => $map_pairs( [
+        'contact_subject' => 'subject',
+        'contact_message' => 'message',
+      ] ),
+      'company_fields' => [],
+      'list_id'        => (string) $list_contact,
+      'tag_ids'        => array_values( array_filter( [ $tag_app_user, $tag_contact ] ) ),
+    ],
+    2 => [
+      'name'           => 'Sync Newsletter to FluentCRM',
+      'first_name'     => '',
+      'last_name'      => '',
+      'full_name'      => '',
+      'email'          => '{inputs.email}',
+      'other_fields'   => [],
+      'company_fields' => [],
+      'list_id'        => (string) $list_news,
+      'tag_ids'        => array_values( array_filter( [ $tag_app_user, $tag_news ] ) ),
+    ],
+    3 => [
+      'name'           => 'Sync Burnout Cost Calculator to FluentCRM',
+      'first_name'     => '',
+      'last_name'      => '',
+      'full_name'      => '{inputs.full_name}',
+      'email'          => '{inputs.email}',
+      'other_fields'   => $map_pairs( [
+        'phone'                 => 'phone',
+        'org_company'           => 'company_name',
+        'org_team_size'         => 'team_size',
+        'org_role'              => 'role',
+        'burnout_sector'        => 'sector',
+        'burnout_estimated_cost'=> 'calculated_cost',
+        'burnout_lost_days'     => 'lost_days',
+        'contact_message'       => 'note',
+      ] ),
+      'company_fields' => $map_pairs( [
+        'name'             => 'company_name',
+        'email'            => 'email',
+        'employees_number' => 'team_size',
+        'industry'         => 'sector',
+      ] ),
+      'list_id'        => (string) $list_org,
+      'tag_ids'        => array_values( array_filter( [ $tag_corporate, $tag_burnout ] ) ),
+    ],
+    4 => [
+      'name'           => 'Sync 11-Step Partner Onboarding to FluentCRM',
+      'first_name'     => '',
+      'last_name'      => '',
+      'full_name'      => '{inputs.full_name}',
+      'email'          => '{inputs.email}',
+      'other_fields'   => $map_pairs( [
+        'phone'                       => 'phone',
+        'city'                        => 'city',
+        'state'                       => 'state',
+        'postal_code'                 => 'pincode',
+        'partner_title'               => 'professional_title',
+        'partner_category'            => 'category',
+        'partner_credentials'         => 'credentials',
+        'partner_city'                => 'city',
+        'partner_state'               => 'state',
+        'partner_pincode'             => 'pincode',
+        'partner_qualification'       => 'highest_qualification',
+        'partner_institution'         => 'institution',
+        'partner_registration'        => 'registration_body',
+        'partner_registration_number' => 'registration_number',
+        'partner_supervised_hours'    => 'supervised_hours',
+        'partner_document_urls'       => 'document_urls',
+        'partner_years_experience'    => 'years_experience',
+        'partner_practice_setting'    => 'practice_setting',
+        'partner_session_modes'       => 'session_modes',
+        'partner_expertise'           => 'expertise',
+        'partner_clients'             => 'client_preferences',
+        'partner_approaches'          => 'therapeutic_approaches',
+        'partner_philosophy'          => 'therapeutic_philosophy',
+        'bio'                         => 'bio',
+        'partner_languages'           => 'languages',
+        'partner_cultural_competence' => 'cultural_competence',
+        'partner_availability_days'   => 'availability_days',
+        'partner_weekly_hours'        => 'weekly_hours',
+        'partner_fee_individual'      => 'fee_individual',
+        'partner_publications'        => 'publications',
+        'partner_headshot_url'        => 'headshot_url',
+        'partner_video_url'           => 'video_intro_url',
+        'partner_application_id'      => 'application_id',
+        'partner_consent'             => 'consent_accepted',
+      ] ),
+      'company_fields' => [],
+      'list_id'        => (string) $list_partner,
+      'tag_ids'        => array_values( array_filter( [ $tag_partner, $tag_p_applied ] ) ),
+    ],
+    5 => [
+      'name'           => 'Sync App User Registration to FluentCRM',
+      'first_name'     => '',
+      'last_name'      => '',
+      'full_name'      => '{inputs.full_name}',
+      'email'          => '{inputs.email}',
+      'other_fields'   => $map_pairs( [
+        'phone'       => 'phone',
+        'focus_areas' => 'focus_areas',
+      ] ),
+      'company_fields' => [],
+      'list_id'        => (string) $list_members,
+      'tag_ids'        => array_values( array_filter( [ $tag_app_user, $tag_app_reg ] ) ),
+    ],
+    6 => [
+      'name'           => 'Sync Corporate Onboarding & Pilot to FluentCRM',
+      'first_name'     => '',
+      'last_name'      => '',
+      'full_name'      => '{inputs.full_name}',
+      'email'          => '{inputs.email}',
+      'other_fields'   => $map_pairs( [
+        'phone'               => 'phone',
+        'city'                => 'org_city',
+        'org_company'         => 'company_name',
+        'org_team_size'       => 'team_size',
+        'org_role'            => 'role',
+        'org_allowed_domains' => 'org_allowed_domains',
+        'org_primary_contact' => 'org_primary_contact',
+        'org_industry'        => 'org_industry',
+        'org_website'         => 'org_website',
+        'org_city'            => 'org_city',
+        'contact_message'     => 'message',
+      ] ),
+      'company_fields' => $map_pairs( [
+        'name'             => 'company_name',
+        'email'            => 'email',
+        'employees_number' => 'team_size',
+        'industry'         => 'org_industry',
+        'website'          => 'org_website',
+        'city'             => 'org_city',
+      ] ),
+      'list_id'        => (string) $list_org,
+      'tag_ids'        => array_values( array_filter( [ $tag_corporate, $tag_org_pilot ] ) ),
+    ],
+  ];
+
+  $feed_defaults = [
+    'tag_ids_selection_type' => 'simple',
+    'tag_routers'            => [],
+    'skip_if_exists'         => false,
+    'double_opt_in'          => false,
+    'force_subscribe'        => true,
+    'skip_primary_data'      => false,
+    'conditionals'           => [ 'conditions' => [], 'status' => false, 'type' => 'all' ],
+    'run_events_only'        => [],
+    'remove_tags'            => [],
+    'enabled'                => true,
+  ];
+
+  foreach ( $feeds as $fid => $feed_cfg ) {
+    $payload = wp_json_encode( array_merge( $feed_defaults, $feed_cfg ) );
+    $existing = wpFluent()->table( 'fluentform_form_meta' )
+      ->where( 'form_id', $fid )
+      ->where( 'meta_key', 'fluentcrm_feeds' )
+      ->first();
+    if ( $existing ) {
+      wpFluent()->table( 'fluentform_form_meta' )->where( 'id', $existing->id )->update( [ 'value' => $payload ] );
+    } else {
+      wpFluent()->table( 'fluentform_form_meta' )->insert( [
+        'form_id'  => $fid,
+        'meta_key' => 'fluentcrm_feeds',
+        'value'    => $payload,
+      ] );
+    }
+    $summary['feeds_synced']++;
+  }
+
+  // 6. Backfill every existing subscriber's role tag (App User / Partner / Corporate / Tester) & user_type
+  $partner_keys = [
+    'partner_status', 'partner_application_id', 'partner_applied_at', 'partner_title', 'partner_category',
+    'partner_qualification', 'partner_institution', 'partner_registration', 'partner_registration_number',
+    'partner_years_experience', 'partner_practice_setting', 'partner_languages', 'partner_expertise',
+    'partner_clients', 'partner_approaches', 'partner_session_modes', 'partner_fee_individual',
+    'partner_location', 'partner_city', 'partner_state', 'partner_pincode', 'partner_credentials',
+    'partner_supervised_hours', 'partner_philosophy', 'partner_cultural_competence',
+    'partner_availability_days', 'partner_weekly_hours', 'partner_publications', 'partner_video_url',
+    'partner_headshot_url', 'partner_document_urls', 'partner_consent',
+  ];
+
+  $subs = \FluentCrm\App\Models\Subscriber::with( [ 'tags', 'lists' ] )->get();
+  foreach ( $subs as $sub ) {
+    $cf       = (array) $sub->custom_fields();
+    $em_lower = strtolower( trim( (string) $sub->email ) );
+    $tag_slugs = $sub->tags->pluck( 'slug' )->toArray();
+    $list_slugs = $sub->lists->pluck( 'slug' )->toArray();
+
+    $is_tester = (
+      str_ends_with( $em_lower, '@wugweb.com' ) ||
+      in_array( $em_lower, [ 'demo@ikanhealth.in', 'test@ikanhealth.in' ], true ) ||
+      str_starts_with( $em_lower, 'qa-' ) ||
+      str_contains( $em_lower, '+test@' )
+    );
+    $is_partner = ! empty( $cf['partner_status'] ) || ! empty( $cf['partner_application_id'] ) || in_array( 'partner-applied', $tag_slugs, true ) || in_array( 'partner-applicants', $list_slugs, true );
+    $is_org     = ! empty( $cf['org_company'] ) || ! empty( $cf['org_role'] ) || in_array( 'org-leads', $list_slugs, true );
+
+    if ( $is_tester ) {
+      $role_type = 'tester';
+      $role_tag  = $tag_tester;
+    } elseif ( $is_partner ) {
+      $role_type = 'partner';
+      $role_tag  = $tag_partner;
+    } elseif ( $is_org ) {
+      $role_type = 'org_user';
+      $role_tag  = $tag_corporate;
+    } else {
+      $role_type = 'customer';
+      $role_tag  = $tag_app_user;
+    }
+
+    if ( $role_tag ) {
+      $sub->attachTags( [ $role_tag ] );
+    }
+    $meta_updates = [ 'user_type' => $role_type ];
+    if ( $is_partner ) {
+      foreach ( $partner_keys as $pk ) {
+        if ( ! array_key_exists( $pk, $cf ) ) {
+          $meta_updates[ $pk ] = '';
+        }
+      }
+    }
+    $sub->updateCustomFieldValues( $meta_updates, false );
+    $summary['contacts_tagged']++;
+  }
+
+  return $summary;
+}
+
+add_action( 'admin_init', function() {
+  if ( '3.0.0' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
+    return;
+  }
+  ikan_sync_all_fluent_forms_and_crm_feeds();
+  update_option( 'ikan_all_forms_crm_sync_v', '3.0.0' );
+}, 35 );
+
+
 
 

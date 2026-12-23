@@ -52,13 +52,13 @@ class Ikan_Partner_CRM {
 		}
 	}
 
-	/** Keep Fluent Form 4's field definitions 1:1 with the 11-step /join/partner/ wizard. */
+	/** Keep Fluent Form 4's field definitions 1:1 with the 11-step /partner/onboarding/ wizard. */
 	public static function maybe_sync_fluent_form() {
-		if ( get_option( 'ikan_partner_ff_schema_v' ) === '2.1.0' ) {
+		if ( get_option( 'ikan_partner_ff_schema_v' ) === '3.0.0' ) {
 			return;
 		}
 		if ( self::sync_fluent_form_schema() ) {
-			update_option( 'ikan_partner_ff_schema_v', '2.1.0' );
+			update_option( 'ikan_partner_ff_schema_v', '3.0.0' );
 		}
 	}
 
@@ -67,6 +67,7 @@ class Ikan_Partner_CRM {
 			return false;
 		}
 		$defs = array(
+			array( 'element' => 'section_break', 'name' => 'step_1_heading', 'label' => 'Step 1: Basic Information', 'description' => 'Identity, contact details, title, credentials, and practice location.' ),
 			array( 'name' => 'full_name', 'label' => 'Full Name', 'element' => 'input_text', 'type' => 'text' ),
 			array( 'name' => 'email', 'label' => 'Email Address', 'element' => 'input_email', 'type' => 'email' ),
 			array( 'name' => 'phone', 'label' => 'Phone Number', 'element' => 'input_text', 'type' => 'tel' ),
@@ -76,26 +77,66 @@ class Ikan_Partner_CRM {
 			array( 'name' => 'city', 'label' => 'City', 'element' => 'input_text', 'type' => 'text' ),
 			array( 'name' => 'state', 'label' => 'State', 'element' => 'input_text', 'type' => 'text' ),
 			array( 'name' => 'pincode', 'label' => 'PIN Code', 'element' => 'input_text', 'type' => 'text' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_2_heading', 'label' => 'Step 2: Qualifications & Verification', 'description' => 'Academic degree, institution, council registration, and verification documents.' ),
 			array( 'name' => 'highest_qualification', 'label' => 'Highest Qualification', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'institution', 'label' => 'Institution / University', 'element' => 'input_text', 'type' => 'text' ),
 			array( 'name' => 'registration_body', 'label' => 'Registration Body', 'element' => 'input_text', 'type' => 'text' ),
 			array( 'name' => 'registration_number', 'label' => 'License / Registration Number', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'years_experience', 'label' => 'Years of Experience', 'element' => 'input_text', 'type' => 'number' ),
 			array( 'name' => 'supervised_hours', 'label' => 'Supervised Hours', 'element' => 'input_text', 'type' => 'number' ),
-			array( 'name' => 'languages', 'label' => 'Languages', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'expertise', 'label' => 'Areas of Expertise', 'element' => 'textarea', 'type' => 'textarea' ),
-			array( 'name' => 'therapeutic_approaches', 'label' => 'Therapeutic Approaches', 'element' => 'textarea', 'type' => 'textarea' ),
-			array( 'name' => 'session_modes', 'label' => 'Session Modes', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'fee_individual', 'label' => 'Individual Session Fee (INR)', 'element' => 'input_text', 'type' => 'number' ),
-			array( 'name' => 'bio', 'label' => 'Bio', 'element' => 'textarea', 'type' => 'textarea' ),
-			array( 'name' => 'therapeutic_philosophy', 'label' => 'Therapeutic Philosophy', 'element' => 'textarea', 'type' => 'textarea' ),
-			array( 'name' => 'availability_days', 'label' => 'Days Available', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'video_intro_url', 'label' => 'Video Intro URL', 'element' => 'input_text', 'type' => 'url' ),
-			array( 'name' => 'headshot_url', 'label' => 'Headshot URL', 'element' => 'input_text', 'type' => 'url' ),
 			array( 'name' => 'document_urls', 'label' => 'Verification Document URLs', 'element' => 'textarea', 'type' => 'textarea' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_3_heading', 'label' => 'Step 3: Practice Information', 'description' => 'Years of practice, practice setting, and session modes.' ),
+			array( 'name' => 'years_experience', 'label' => 'Years of Experience', 'element' => 'input_text', 'type' => 'number' ),
+			array( 'name' => 'practice_setting', 'label' => 'Practice Setting', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'session_modes', 'label' => 'Session Modes', 'element' => 'input_text', 'type' => 'text' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_4_heading', 'label' => 'Step 4: Clinical Expertise', 'description' => 'Primary areas of clinical expertise and focus.' ),
+			array( 'name' => 'expertise', 'label' => 'Areas of Expertise', 'element' => 'textarea', 'type' => 'textarea' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_5_heading', 'label' => 'Step 5: Client Preferences', 'description' => 'Preferred client age groups and populations.' ),
+			array( 'name' => 'client_preferences', 'label' => 'Client Preferences', 'element' => 'textarea', 'type' => 'textarea' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_6_heading', 'label' => 'Step 6: Therapy Style', 'description' => 'Therapeutic approaches, philosophy, and clinician biography.' ),
+			array( 'name' => 'therapeutic_approaches', 'label' => 'Therapeutic Approaches', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'name' => 'therapeutic_philosophy', 'label' => 'Therapeutic Philosophy', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'name' => 'bio', 'label' => 'Bio', 'element' => 'textarea', 'type' => 'textarea' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_7_heading', 'label' => 'Step 7: Cultural Competence', 'description' => 'Languages spoken and cultural competence.' ),
+			array( 'name' => 'languages', 'label' => 'Languages', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'cultural_competence', 'label' => 'Cultural Competence', 'element' => 'textarea', 'type' => 'textarea' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_8_heading', 'label' => 'Step 8: Availability & Fees', 'description' => 'Available days, weekly hours, and individual session fee.' ),
+			array( 'name' => 'availability_days', 'label' => 'Days Available', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'weekly_hours', 'label' => 'Weekly Availability Hours', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'fee_individual', 'label' => 'Individual Session Fee (INR)', 'element' => 'input_text', 'type' => 'number' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_9_heading', 'label' => 'Step 9: Publications & Professional Contributions', 'description' => 'Publications, research, or clinical talks.' ),
+			array( 'name' => 'publications', 'label' => 'Publications & Contributions', 'element' => 'textarea', 'type' => 'textarea' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_10_heading', 'label' => 'Step 10: Media', 'description' => 'Public profile headshot and introductory video.' ),
+			array( 'name' => 'headshot_url', 'label' => 'Headshot URL', 'element' => 'input_text', 'type' => 'url' ),
+			array( 'name' => 'video_intro_url', 'label' => 'Video Intro URL', 'element' => 'input_text', 'type' => 'url' ),
+
+			array( 'element' => 'section_break', 'name' => 'step_11_heading', 'label' => 'Step 11: Consent & Review', 'description' => 'Application tracking ID and charter consent.' ),
 			array( 'name' => 'application_id', 'label' => 'Application ID', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'name' => 'consent_accepted', 'label' => 'Consent & Terms Accepted', 'element' => 'input_text', 'type' => 'text' ),
 		);
 		$fields = array();
 		foreach ( $defs as $idx => $d ) {
+			if ( 'section_break' === $d['element'] ) {
+				$fields[] = array(
+					'index'      => $idx,
+					'element'    => 'section_break',
+					'attributes' => array( 'id' => $d['name'], 'class' => '' ),
+					'settings'   => array(
+						'label'       => $d['label'],
+						'description' => $d['description'] ?? '',
+						'align'       => 'left',
+					),
+				);
+				continue;
+			}
 			$attrs = array( 'name' => $d['name'] );
 			if ( 'textarea' !== $d['element'] ) {
 				$attrs['type'] = $d['type'];
@@ -106,7 +147,10 @@ class Ikan_Partner_CRM {
 				'index'      => $idx,
 				'element'    => $d['element'],
 				'attributes' => $attrs,
-				'settings'   => array( 'label' => $d['label'] ),
+				'settings'   => array(
+					'label'             => $d['label'],
+					'admin_field_label' => $d['label'],
+				),
 			);
 		}
 		$schema = array(
@@ -373,24 +417,31 @@ class Ikan_Partner_CRM {
 			'category'            => sanitize_title( $profile['category'] ?? '' ) ?: 'therapist',
 			'credentials'         => $text( $profile['credentials'] ?? '' ),
 			'qualification'       => $text( $ver['highestQualification'] ?? $d['highest_qualification'] ?? '' ),
+			'institution'         => $text( $ver['institution'] ?? $d['institution'] ?? '' ),
 			'registration'        => $text( $ver['registration'] ?? $d['registration_body'] ?? '' ),
 			'registration_number' => $text( $ver['registrationNumber'] ?? $d['registration_number'] ?? $d['license_number'] ?? '' ),
 			'years_experience'    => is_numeric( $profile['yearsExperience'] ?? $d['years_experience'] ?? '' ) ? (int) ( $profile['yearsExperience'] ?? $d['years_experience'] ) : '',
+			'practice_setting'    => $text( $details['practiceSetting'] ?? $d['practice_setting'] ?? '' ),
 			'languages'           => sanitize_text_field( $list( $profile['languages'] ?? $d['languages'] ?? '' ) ),
 			'expertise'           => sanitize_text_field( $list( $profile['expertises'] ?? $d['expertise'] ?? '' ) ),
+			'client_preferences'  => sanitize_text_field( $list( $profile['clientPreferences'] ?? $d['clients'] ?? $d['client_preferences'] ?? '' ) ),
 			'approaches'          => sanitize_text_field( $list( $profile['therapeuticApproaches'] ?? $d['modalities'] ?? '' ) ),
 			'session_modes'       => sanitize_text_field( $list( $profile['sessionModes'] ?? '' ) ),
 			'fee_individual'      => is_numeric( $fee ) ? (float) $fee : '',
 			'bio'                 => sanitize_textarea_field( (string) ( $profile['bio'] ?? $d['bio'] ?? '' ) ),
 			'philosophy'          => sanitize_textarea_field( (string) ( $profile['therapeuticPhilosophy'] ?? '' ) ),
+			'cultural_competence' => sanitize_textarea_field( (string) ( $profile['culturalCompetence'] ?? $d['cultural_competence'] ?? '' ) ),
 			'qualifications'      => is_array( $profile['qualifications'] ?? null ) ? array_map( 'sanitize_text_field', $profile['qualifications'] ) : array(),
 			'certifications'      => is_array( $ver['certifications'] ?? null ) ? $ver['certifications'] : array(),
 			'documents'           => is_array( $ver['documents'] ?? null ) ? count( $ver['documents'] ) : 0,
 			'headshot_url'        => esc_url_raw( (string) $headshot_raw ),
 			'document_urls'       => implode( "\n", array_unique( $doc_urls ) ),
 			'days'                => sanitize_text_field( $list( $profile['availabilityPreferences']['daysAvailable'] ?? '' ) ),
+			'weekly_hours'        => $text( $profile['availabilityPreferences']['weeklyHours'] ?? $d['weekly_hours'] ?? '' ),
+			'publications'        => sanitize_textarea_field( (string) ( $profile['publications'] ?? $d['publications'] ?? '' ) ),
 			'video'               => esc_url_raw( (string) ( $profile['videoIntroUrl'] ?? $d['video_url'] ?? '' ) ),
 			'supervised_hours'    => $ver['supervisedHours'] ?? '',
+			'consent_accepted'    => $text( $d['consent_accepted'] ?? ( ! empty( $d['consent'] ) ? 'yes' : '' ) ),
 		);
 	}
 
@@ -410,22 +461,29 @@ class Ikan_Partner_CRM {
 			'state'                  => $a['state'] ?? '',
 			'pincode'                => $a['pincode'] ?? '',
 			'highest_qualification'  => $a['qualification'] ?? '',
+			'institution'            => $a['institution'] ?? '',
 			'registration_body'      => $a['registration'] ?? '',
 			'registration_number'    => $a['registration_number'] ?? '',
-			'years_experience'       => $a['years_experience'] ?? '',
 			'supervised_hours'       => $a['supervised_hours'] ?? '',
-			'languages'              => $a['languages'] ?? '',
-			'expertise'              => $a['expertise'] ?? '',
-			'therapeutic_approaches' => $a['approaches'] ?? '',
-			'session_modes'          => $a['session_modes'] ?? '',
-			'fee_individual'         => $a['fee_individual'] ?? '',
-			'bio'                    => $a['bio'] ?? '',
-			'therapeutic_philosophy' => $a['philosophy'] ?? '',
-			'availability_days'      => $a['days'] ?? '',
-			'video_intro_url'        => $a['video'] ?? '',
-			'headshot_url'           => $a['headshot_url'] ?? '',
 			'document_urls'          => $a['document_urls'] ?? '',
+			'years_experience'       => $a['years_experience'] ?? '',
+			'practice_setting'       => $a['practice_setting'] ?? '',
+			'session_modes'          => $a['session_modes'] ?? '',
+			'expertise'              => $a['expertise'] ?? '',
+			'client_preferences'     => $a['client_preferences'] ?? '',
+			'therapeutic_approaches' => $a['approaches'] ?? '',
+			'therapeutic_philosophy' => $a['philosophy'] ?? '',
+			'bio'                    => $a['bio'] ?? '',
+			'languages'              => $a['languages'] ?? '',
+			'cultural_competence'    => $a['cultural_competence'] ?? '',
+			'availability_days'      => $a['days'] ?? '',
+			'weekly_hours'           => $a['weekly_hours'] ?? '',
+			'fee_individual'         => $a['fee_individual'] ?? '',
+			'publications'           => $a['publications'] ?? '',
+			'headshot_url'           => $a['headshot_url'] ?? '',
+			'video_intro_url'        => $a['video'] ?? '',
 			'application_id'         => $a['application_id'] ?? '',
+			'consent_accepted'       => $a['consent_accepted'] ?? '',
 		);
 		try {
 			$now = current_time( 'mysql' );
@@ -468,6 +526,7 @@ class Ikan_Partner_CRM {
 		try {
 			$list = \FluentCrm\App\Models\Lists::firstOrCreate( array( 'slug' => self::LIST_SLUG ), array( 'title' => self::LIST_TITLE ) );
 			$tags = array(
+				self::tag( 'role-partner', 'Partner' ),
 				self::tag( 'partner-applied', 'partner:applied' ),
 				self::tag( 'partner-' . $a['category'], 'partner:' . $a['category'] ),
 			);
@@ -499,11 +558,14 @@ class Ikan_Partner_CRM {
 					'partner_title'               => $a['title'],
 					'partner_category'            => $a['category'],
 					'partner_qualification'       => $a['qualification'],
+					'partner_institution'         => $a['institution'],
 					'partner_registration'        => $a['registration'],
 					'partner_registration_number' => $a['registration_number'],
 					'partner_years_experience'    => $a['years_experience'],
+					'partner_practice_setting'    => $a['practice_setting'],
 					'partner_languages'           => $a['languages'],
 					'partner_expertise'           => $a['expertise'],
+					'partner_clients'             => $a['client_preferences'],
 					'partner_approaches'          => $a['approaches'],
 					'partner_session_modes'       => $a['session_modes'],
 					'partner_fee_individual'      => $a['fee_individual'],
@@ -514,15 +576,19 @@ class Ikan_Partner_CRM {
 					'partner_credentials'         => $a['credentials'],
 					'partner_supervised_hours'    => $a['supervised_hours'],
 					'partner_philosophy'          => $a['philosophy'],
+					'partner_cultural_competence' => $a['cultural_competence'],
 					'partner_availability_days'   => $a['days'],
+					'partner_weekly_hours'        => $a['weekly_hours'],
+					'partner_publications'        => $a['publications'],
 					'partner_video_url'           => $a['video'],
 					'partner_headshot_url'        => $a['headshot_url'] ?? '',
 					'partner_document_urls'       => $a['document_urls'] ?? '',
+					'partner_consent'             => $a['consent_accepted'] ?? '',
 					'bio'                         => $a['bio'],
 					)
 				),
 				static function ( $v ) {
-					return '' !== $v && null !== $v;
+					return null !== $v;
 				}
 			);
 
