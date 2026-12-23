@@ -1027,12 +1027,14 @@ function ikan_record_lead_in_fluentcrm( $data ) {
   $list_id      = ikan_fluentcrm_get_list_id( $list_title, $list_slug );
   $tag_id       = ikan_fluentcrm_get_tag_id( $tag_title, $tag_slug );
   $type_tag_map = [
-    'customer' => [ 'type-customer', 'type:customer' ],
-    'partner'  => [ 'type-partner',  'type:partner' ],
-    'org_user' => [ 'type-org-user', 'type:org-user' ],
-    'tester'   => [ 'type-tester',   'type:tester' ],
+    'customer' => [ 'role-app-user',  'App User' ],
+    'member'   => [ 'role-app-user',  'App User' ],
+    'partner'  => [ 'role-partner',   'Partner' ],
+    'org_user' => [ 'role-corporate', 'Corporate' ],
+    'tester'   => [ 'role-tester',    'Tester' ],
   ];
-  $type_tag_id  = ikan_fluentcrm_get_tag_id( $type_tag_map[ $user_type ][1], $type_tag_map[ $user_type ][0] );
+  $type_tag_info = $type_tag_map[ $user_type ] ?? $type_tag_map['customer'];
+  $type_tag_id   = ikan_fluentcrm_get_tag_id( $type_tag_info[1], $type_tag_info[0] );
 
   try {
     $contactApi = FluentCrmApi( 'contacts' );
