@@ -80,7 +80,7 @@ function loadDraft(): { form: Form; step: number; reached: number } | null {
     const prefill = (typeof window !== 'undefined' && (window as unknown as { __IKAN_PARTNER_PREFILL__?: Partial<Form> }).__IKAN_PARTNER_PREFILL__) || {};
     const raw = window.localStorage.getItem(DRAFT_KEY);
     if (!raw) {
-      if (prefill.fullName || prefill.email || prefill.phone) {
+      if (prefill.name || prefill.email || prefill.phone) {
         return { form: { ...emptyPartnerForm(), ...prefill }, step: 0, reached: 0 };
       }
       return null;
@@ -88,7 +88,7 @@ function loadDraft(): { form: Form; step: number; reached: number } | null {
     const saved = JSON.parse(raw);
     const clamp = (n: unknown) => Math.min(Math.max(0, Number(n) | 0), STEPS.length - 1);
     const merged = { ...emptyPartnerForm(), ...prefill, ...(saved.form || {}) };
-    if (!merged.fullName && prefill.fullName) merged.fullName = prefill.fullName;
+    if (!merged.name && prefill.name) merged.name = prefill.name;
     if (!merged.email && prefill.email) merged.email = prefill.email;
     if (!merged.phone && prefill.phone) merged.phone = prefill.phone;
     return { form: merged, step: clamp(saved.step), reached: clamp(saved.reached ?? saved.step) };
