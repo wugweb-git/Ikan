@@ -139,9 +139,12 @@ get_header(); ?>
                 </button>
               </form>
 
-              <div class="mt-4 pt-3 border-t border-gray-100 text-center">
+              <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
                 <a href="<?php echo esc_url( home_url( '/burnout-cost-calculator/' ) ); ?>" class="text-xs text-blue-800 hover:text-blue-950 font-medium inline-flex items-center gap-1">
-                  <span>Calculate your company's burnout cost first &rarr;</span>
+                  <span>Calculate burnout cost &rarr;</span>
+                </a>
+                <a href="<?php echo esc_url( home_url( '/corporate/portal/' ) ); ?>" class="text-xs text-gray-800 hover:text-black font-semibold underline inline-flex items-center gap-1">
+                  <span>Organisation Sign In / Sign Up &rarr;</span>
                 </a>
               </div>
 

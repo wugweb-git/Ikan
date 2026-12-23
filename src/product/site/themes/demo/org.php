@@ -356,9 +356,10 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
 </head>
 <body class="ikan2-theme">
 
+<?php $org_logged_in = is_user_logged_in(); ?>
 <div id="root">
-  <!-- Default view: Full Interactive Portal Dashboard (matching OrgPortal.tsx with DEMO_ORG) -->
-  <div id="org-app" class="ikan2-theme org-portal">
+  <!-- Portal Dashboard (shown when authenticated or via Interactive Demo) -->
+  <div id="org-app" class="ikan2-theme org-portal" style="display: <?php echo $org_logged_in ? 'block' : 'none'; ?>;">
 
     <!-- Sticky Navigation Bar -->
     <header class="org-bar">
@@ -634,8 +635,8 @@ $hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=e
 
   </div><!-- /#org-app -->
 
-  <!-- Fallback/Switchable Sign In Screen (.org-login) -->
-  <div id="org-login-view" class="ikan2-theme org-portal org-login" style="display: none;">
+  <!-- Organisation Sign In / Sign Up Screen (.org-login) -->
+  <div id="org-login-view" class="ikan2-theme org-portal org-login" style="display: <?php echo $org_logged_in ? 'none' : 'grid'; ?>;">
     <aside class="org-login__art" aria-hidden="true">
       <img src="<?php echo esc_url( $hero_img ); ?>" alt="Calm lake">
       <div class="org-login__scrim"></div>
