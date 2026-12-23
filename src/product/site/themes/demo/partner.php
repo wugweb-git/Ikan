@@ -41,12 +41,12 @@ get_header(); ?>
 
             <!-- Dual CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gray-900 text-white font-semibold text-base shadow-md hover:bg-gray-800 hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
+              <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gray-900 text-white font-semibold text-base shadow-md hover:bg-gray-800 hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
                 <span>Apply to Join Network</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
 
-              <a href="<?php echo esc_url( home_url( '/partner/account/' ) ); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-gray-300 text-gray-800 font-semibold text-base shadow-2xs hover:bg-gray-50 hover:border-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <a href="<?php echo esc_url( home_url( '/partner/login/' ) ); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-gray-300 text-gray-800 font-semibold text-base shadow-2xs hover:bg-gray-50 hover:border-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-teal-600">
                 <i data-lucide="user-check" class="w-4 h-4 text-teal-700"></i>
                 <span>Partner Account Sign In</span>
               </a>
@@ -1040,7 +1040,7 @@ get_header(); ?>
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-          <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-teal-400 hover:bg-teal-300 text-gray-950 font-bold text-base transition-all shadow-md transform hover:-translate-y-0.5">
+          <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-teal-400 hover:bg-teal-300 text-gray-950 font-bold text-base transition-all shadow-md transform hover:-translate-y-0.5">
             <span>Apply to Join Network</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
@@ -1166,7 +1166,14 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<?php
+// Only mount the 11-step Vite React application on sub-step routes (e.g. /join/partner/basic-information),
+// keeping the /join/partner/ landing & charter page intact.
+$ikan_req = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+if ( str_starts_with( $ikan_req, 'join/partner/' ) && $ikan_req !== 'join/partner' ) :
+?>
 <!-- Vite React SPA Module Mount -->
 <script type="module" crossorigin src="<?php echo esc_url( $vite_js ); ?>"></script>
+<?php endif; ?>
 
 <?php get_footer(); ?>
