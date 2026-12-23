@@ -1498,6 +1498,7 @@ function ikan_handle_ajax_user_register() {
     'email'         => $email,
     'name'          => $name,
     'phone'         => $phone,
+    'user_type'     => 'member',
     'list_slug'     => 'members',
     'list_title'    => 'iKAN Members',
     'tag_slug'      => 'onboarding',
@@ -1508,6 +1509,7 @@ function ikan_handle_ajax_user_register() {
       'focus_areas'   => $focus_str,
       'member_since'  => current_time( 'Y-m-d' ),
       'auth_provider' => 'email',
+      'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
 
@@ -1574,7 +1576,7 @@ function ikan_handle_ajax_partner_register() {
     'email'       => $email,
     'phone'       => $phone,
     'focus_areas' => 'Partner Account Signup',
-  ], home_url( '/partner/account/' ) );
+  ], home_url( '/partner/signup/' ) );
 
   ikan_record_lead_in_fluentcrm( [
     'email'         => $email,
@@ -1587,7 +1589,11 @@ function ikan_handle_ajax_partner_register() {
     'tag_title'     => 'Partner Account Created',
     'note_title'    => 'Partner Account Created',
     'note_desc'     => 'Partner registered account; redirected to complete 11-step profile.',
-    'custom_values' => [ 'auth_provider' => 'email', 'member_since' => current_time( 'Y-m-d' ) ],
+    'custom_values' => [
+      'auth_provider' => 'email',
+      'member_since'  => current_time( 'Y-m-d' ),
+      'last_seen_at'  => current_time( 'mysql' ),
+    ],
   ] );
 
   wp_set_current_user( $user_id );
@@ -2676,19 +2682,29 @@ function ikan_handle_oauth_callback(): void {
     do_action( 'wp_login', $user->user_login, $user );
   }
 
-  // Sync to FluentCRM and route to profile completion if needed
+  // Sync to Fluent Forms + FluentCRM and route to profile completion if needed
   $crm_provider = ( 'google' === $provider ) ? 'google' : 'email';
+  $oauth_source = ( 'partner' === $role ) ? home_url( '/partner/signup/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/join/' ) : home_url( '/signup/' ) );
+  if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
+    ikan_insert_fluentform_submission( 5, [
+      'full_name'   => $name ?: $email,
+      'email'       => $email,
+      'phone'       => '',
+      'focus_areas' => ucfirst( $role ) . ' ' . ucfirst( $provider ) . ' OAuth',
+    ], $oauth_source );
+  }
   ikan_record_lead_in_fluentcrm( [
     'email'         => $email,
     'name'          => $name ?: $email,
     'user_type'     => ( 'org' === $role ) ? 'org_user' : $role,
-    'list_slug'     => ( 'partner' === $role ) ? 'partners' : ( ( 'org' === $role ) ? 'org-leads' : 'members' ),
-    'list_title'    => ( 'partner' === $role ) ? 'iKAN Partners' : ( ( 'org' === $role ) ? 'Workplace & Org Leads' : 'iKAN Members' ),
+    'list_slug'     => ( 'partner' === $role ) ? 'partner-applicants' : ( ( 'org' === $role ) ? 'org-leads' : 'members' ),
+    'list_title'    => ( 'partner' === $role ) ? 'Partner Applicants' : ( ( 'org' === $role ) ? 'Workplace & Org Leads' : 'iKAN Members' ),
     'tag_slug'      => $provider . '-oauth',
     'tag_title'     => ucfirst( $provider ) . ' OAuth',
     'custom_values' => [
       'auth_provider' => $crm_provider,
       'member_since'  => current_time( 'Y-m-d' ),
+      'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
 

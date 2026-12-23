@@ -12,10 +12,10 @@ $vite_css = $assets['css'] ?? '/assets/index-_0EzZI--.css';
 get_header(); ?>
 
 <main id="main-content" tabindex="-1" class="flex-1 w-full relative outline-none p-0" role="main" aria-label="Therapist Partnership and Practice Alignment Charter">
-  <div class="ikan2-theme ikan2-type accent-calm site-page-below-nav therapist-alignment-landing" style="font-family: var(--font-sans); background: #FAF9F6; color: #151515;">
+  <div class="ikan2-theme ikan2-type accent-calm site-page-below-nav therapist-alignment-landing" style="font-family: var(--font-sans); background: var(--canvas); color: var(--ink);">
 
     <!-- ── 1. Hero Section ── -->
-    <section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-200/70" style="background: radial-gradient(100% 85% at 50% 0%, #F5F1EA 0%, #FAF9F6 100%);">
+    <section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-200/70" style="background: radial-gradient(100% 85% at 50% 0%, var(--card, #f7f9f7) 0%, var(--canvas) 100%);">
       <!-- Ambient Decorative Circles -->
       <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-teal-100/40 blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-100/40 blur-3xl pointer-events-none" aria-hidden="true"></div>
@@ -25,7 +25,7 @@ get_header(); ?>
           
           <!-- Left Column: Value Proposition -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs font-semibold tracking-wide shadow-2xs">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs font-semibold tracking-wide shadow-sm">
               <i data-lucide="shield-check" class="w-4 h-4 text-teal-700 shrink-0"></i>
               <span>Therapist Partnership &amp; Practice Alignment Charter · India</span>
             </div>
@@ -46,7 +46,7 @@ get_header(); ?>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
 
-              <a href="<?php echo esc_url( home_url( '/partner/login/' ) ); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-gray-300 text-gray-800 font-semibold text-base shadow-2xs hover:bg-gray-50 hover:border-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <a href="<?php echo esc_url( home_url( '/partner/login/' ) ); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-gray-300 text-gray-800 font-semibold text-base shadow-sm hover:bg-gray-50 hover:border-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-teal-600">
                 <i data-lucide="user-check" class="w-4 h-4 text-teal-700"></i>
                 <span>Partner Account Sign In</span>
               </a>
@@ -59,19 +59,19 @@ get_header(); ?>
 
             <!-- 4 Value Pills Strip -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-gray-200/80">
-              <div class="bg-white/80 backdrop-blur-xs p-3.5 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-teal-800" style="font-family: var(--font-display);">90%</span>
                 <span class="text-xs text-gray-600 font-medium">Direct Clinician Payout</span>
               </div>
-              <div class="bg-white/80 backdrop-blur-xs p-3.5 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-gray-900" style="font-family: var(--font-display);">₹0</span>
                 <span class="text-xs text-gray-600 font-medium">Listing &amp; Upfront Fees</span>
               </div>
-              <div class="bg-white/80 backdrop-blur-xs p-3.5 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-teal-800" style="font-family: var(--font-display);">100%</span>
                 <span class="text-xs text-gray-600 font-medium">Clinical Independence</span>
               </div>
-              <div class="bg-white/80 backdrop-blur-xs p-3.5 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-gray-900" style="font-family: var(--font-display);">Daily</span>
                 <span class="text-xs text-gray-600 font-medium">Session Settlements</span>
               </div>
@@ -260,7 +260,7 @@ get_header(); ?>
     </section>
 
     <!-- ── 3. End-to-End Journey (Step-by-Step Flow) ── -->
-    <section class="py-16 md:py-24 bg-[#FAF9F6] border-b border-gray-200/70">
+    <section class="py-16 md:py-24 border-b border-gray-200/70" style="background: var(--canvas);">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="max-w-3xl mx-auto text-center mb-16">
@@ -405,7 +405,7 @@ get_header(); ?>
 
           <!-- Gale-Shapley Algorithm Illustration Card -->
           <div class="lg:col-span-6">
-            <div class="bg-[#FAF9F6] p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-md">
+            <div class="p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-md" style="background: var(--card, #f7f9f7);">
               <div class="flex items-center justify-between pb-4 mb-5 border-b border-gray-200/80">
                 <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Bilateral Deferred Acceptance (Gale-Shapley)</span>
                 <span class="text-[11px] font-semibold text-gray-500">Mutual Compatibility</span>
@@ -689,7 +689,7 @@ get_header(); ?>
     </section>
 
     <!-- ── 7. Side-by-Side Comparison Grid ── -->
-    <section class="py-16 md:py-24 bg-[#FAF9F6] border-b border-gray-200/70">
+    <section class="py-16 md:py-24 border-b border-gray-200/70" style="background: var(--canvas);">
       <div class="site-container max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="max-w-2xl mx-auto text-center mb-16">
@@ -859,7 +859,7 @@ get_header(); ?>
     </section>
 
     <!-- ── 9. Deep Co-Founder FAQ Accordion (From Alignment Workbook) ── -->
-    <section class="py-16 md:py-24 bg-[#FAF9F6] border-b border-gray-200/70">
+    <section class="py-16 md:py-24 border-b border-gray-200/70" style="background: var(--canvas);">
       <div class="site-container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center mb-14">
