@@ -41,7 +41,7 @@ get_header(); ?>
 
             <!-- Dual CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gray-900 text-white font-semibold text-base shadow-md hover:bg-gray-800 hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
+              <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gray-900 text-white font-semibold text-base shadow-md hover:bg-gray-800 hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
                 <span>Apply to Join Network</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
@@ -1040,7 +1040,7 @@ get_header(); ?>
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-          <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-teal-400 hover:bg-teal-300 text-gray-950 font-bold text-base transition-all shadow-md transform hover:-translate-y-0.5">
+          <a href="<?php echo esc_url( home_url( '/partner/join/' ) ); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-teal-400 hover:bg-teal-300 text-gray-950 font-bold text-base transition-all shadow-md transform hover:-translate-y-0.5">
             <span>Apply to Join Network</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
@@ -1171,7 +1171,27 @@ document.addEventListener('DOMContentLoaded', function() {
 // keeping the /join/partner/ landing & charter page intact.
 $ikan_req = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 if ( str_starts_with( $ikan_req, 'join/partner/' ) && $ikan_req !== 'join/partner' ) :
+  if ( is_user_logged_in() ) :
+    $cu = wp_get_current_user();
+    $cu_phone = preg_replace( '/\D+/', '', (string) get_user_meta( $cu->ID, 'phone', true ) );
+    if ( strlen( $cu_phone ) > 10 && str_starts_with( $cu_phone, '91' ) ) {
+      $cu_phone = substr( $cu_phone, -10 );
+    }
 ?>
+<script>
+(function() {
+  try {
+    var k = 'ikan.partner-application.draft.v1';
+    var existing = JSON.parse(localStorage.getItem(k) || '{}');
+    var form = existing.form || {};
+    if (!form.fullName) form.fullName = <?php echo wp_json_encode( (string) ( $cu->display_name ?: $cu->first_name ) ); ?>;
+    if (!form.email) form.email = <?php echo wp_json_encode( (string) $cu->user_email ); ?>;
+    if (!form.phone && <?php echo wp_json_encode( $cu_phone ); ?>) form.phone = <?php echo wp_json_encode( $cu_phone ); ?>;
+    localStorage.setItem(k, JSON.stringify({ form: form, step: existing.step || 0, reached: existing.reached || 0 }));
+  } catch (e) {}
+})();
+</script>
+<?php endif; ?>
 <!-- Vite React SPA Module Mount -->
 <script type="module" crossorigin src="<?php echo esc_url( $vite_js ); ?>"></script>
 <?php endif; ?>
