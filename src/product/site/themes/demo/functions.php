@@ -2817,16 +2817,36 @@ function ikan_complete_social_signin( string $provider, string $role, string $em
   return home_url( '/assessments/' );
 }
 
+function ikan_supabase_auth_config(): array {
+  return [
+    'url'      => 'https://jpfvoevxegnknxoqmwye.supabase.co',
+    'anon_key' => 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwZnZvZXZ4ZWdua254b3Ftd3llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxMjIyNDIsImV4cCI6MjA3MzY5ODI0Mn0.VGYSE8LqBEggrQcUHJH9NcvursaoNfQK9K8-ESCo-rc',
+  ];
+}
+
 function ikan_render_social_auth_buttons( string $role = 'member' ): void {
   $role             = in_array( $role, [ 'member', 'partner', 'org' ], true ) ? $role : 'member';
   $google_client_id = ikan_get_google_client_id();
   $google_secret    = trim( (string) get_option( 'ikan_google_client_secret', '' ) );
   $use_gsi          = ( '' !== $google_client_id && '' === $google_secret );
   $google_url       = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'google', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
-  $linkedin_url     = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'linkedin', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
-  $oauth_err        = sanitize_text_field( wp_unslash( $_GET['oauth_error'] ?? '' ) );
-  $ajax_url         = admin_url( 'admin-ajax.php' );
-  $nonce            = wp_create_nonce( 'ikan_form_nonce' );
+
+  $linkedin_id      = trim( (string) get_option( 'ikan_linkedin_client_id', '' ) );
+  $linkedin_secret  = trim( (string) get_option( 'ikan_linkedin_client_secret', '' ) );
+  if ( '' !== $linkedin_id && '' !== $linkedin_secret ) {
+    $linkedin_url = add_query_arg( [ 'action' => 'ikan_oauth_start', 'provider' => 'linkedin', 'role' => $role ], admin_url( 'admin-ajax.php' ) );
+  } else {
+    $sb          = ikan_supabase_auth_config();
+    $return_base = ( 'partner' === $role ) ? home_url( '/partner/login/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/login/' ) : home_url( '/login/' ) );
+    $linkedin_url = add_query_arg( [
+      'provider'    => 'linkedin_oidc',
+      'redirect_to' => add_query_arg( 'ikan_social_role', $role, $return_base ),
+    ], $sb['url'] . '/auth/v1/authorize' );
+  }
+
+  $oauth_err = sanitize_text_field( wp_unslash( $_GET['oauth_error'] ?? '' ) );
+  $ajax_url  = admin_url( 'admin-ajax.php' );
+  $nonce     = wp_create_nonce( 'ikan_form_nonce' );
   ?>
   <?php if ( $oauth_err ) : ?>
     <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium" role="alert">
@@ -2862,10 +2882,10 @@ function ikan_render_social_auth_buttons( string $role = 'member' ): void {
   </div>
   <?php if ( $use_gsi ) : ?>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <?php endif; ?>
   <script>
   (function(){
     var role = <?php echo wp_json_encode( $role ); ?>;
-    var clientId = <?php echo wp_json_encode( $google_client_id ); ?>;
     var ajaxUrl = <?php echo wp_json_encode( $ajax_url ); ?>;
     var nonce = <?php echo wp_json_encode( $nonce ); ?>;
     var errEl = document.getElementById('ikan-social-error-' + role);
@@ -2874,6 +2894,39 @@ function ikan_render_social_auth_buttons( string $role = 'member' ): void {
       errEl.textContent = msg;
       errEl.classList.remove('hidden');
     }
+
+    // Handle Supabase OAuth redirect (#access_token=... from LinkedIn OIDC)
+    if (window.location.hash && window.location.hash.indexOf('access_token=') !== -1) {
+      var hashParams = new URLSearchParams(window.location.hash.substring(1));
+      var accessToken = hashParams.get('access_token');
+      var queryParams = new URLSearchParams(window.location.search);
+      var targetRole = queryParams.get('ikan_social_role') || role;
+      if (accessToken && targetRole === role) {
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch(e) {}
+        var sfd = new FormData();
+        sfd.append('action', 'ikan_supabase_social');
+        sfd.append('nonce', nonce);
+        sfd.append('role', role);
+        sfd.append('provider', 'linkedin');
+        sfd.append('access_token', accessToken);
+        fetch(ajaxUrl, { method: 'POST', credentials: 'same-origin', body: sfd })
+          .then(function(r){ return r.json(); })
+          .then(function(data){
+            if (data && data.success && data.data && data.data.redirect) {
+              window.location.href = data.data.redirect;
+            } else {
+              showErr((data && data.data && data.data.message) || 'LinkedIn sign-in failed. Please try again.');
+            }
+          })
+          .catch(function(){ showErr('Network error during LinkedIn sign-in.'); });
+      }
+    } else if (window.location.hash && window.location.hash.indexOf('error_description=') !== -1) {
+      var errParams = new URLSearchParams(window.location.hash.substring(1));
+      showErr(errParams.get('error_description') || 'Social sign-in was cancelled.');
+    }
+
+    <?php if ( $use_gsi ) : ?>
+    var clientId = <?php echo wp_json_encode( $google_client_id ); ?>;
     function handleCredential(resp){
       if (!resp || !resp.credential) { showErr('Google sign-in returned no credential.'); return; }
       var fd = new FormData();
@@ -2914,11 +2967,49 @@ function ikan_render_social_auth_buttons( string $role = 'member' ): void {
     var timer = setInterval(function(){
       if (initGsi() || ++tries > 40) clearInterval(timer);
     }, 150);
+    <?php endif; ?>
   })();
   </script>
-  <?php endif; ?>
   <?php
 }
+
+function ikan_handle_ajax_supabase_social(): void {
+  check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
+  $access_token = trim( (string) wp_unslash( $_POST['access_token'] ?? '' ) );
+  $role         = sanitize_key( wp_unslash( $_POST['role'] ?? 'member' ) );
+  $provider     = sanitize_key( wp_unslash( $_POST['provider'] ?? 'linkedin' ) );
+  if ( '' === $access_token ) {
+    wp_send_json_error( [ 'message' => 'Missing social access token.' ] );
+    return;
+  }
+
+  $sb  = ikan_supabase_auth_config();
+  $res = wp_remote_get( $sb['url'] . '/auth/v1/user', [
+    'timeout' => 15,
+    'headers' => [
+      'Authorization' => 'Bearer ' . $access_token,
+      'apikey'        => $sb['anon_key'],
+    ],
+  ] );
+  if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+    wp_send_json_error( [ 'message' => 'Could not verify social login session. Please try again.' ] );
+    return;
+  }
+
+  $user  = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+  $meta  = is_array( $user['user_metadata'] ?? null ) ? $user['user_metadata'] : [];
+  $email = sanitize_email( (string) ( $user['email'] ?? $meta['email'] ?? '' ) );
+  $name  = sanitize_text_field( (string) ( $meta['full_name'] ?? $meta['name'] ?? '' ) );
+  if ( ! is_email( $email ) ) {
+    wp_send_json_error( [ 'message' => 'No verified email address was returned.' ] );
+    return;
+  }
+
+  $redirect = ikan_complete_social_signin( $provider, $role, $email, $name );
+  wp_send_json_success( [ 'redirect' => $redirect ] );
+}
+add_action( 'wp_ajax_ikan_supabase_social', 'ikan_handle_ajax_supabase_social' );
+add_action( 'wp_ajax_nopriv_ikan_supabase_social', 'ikan_handle_ajax_supabase_social' );
 
 function ikan_handle_ajax_google_gsi(): void {
   check_ajax_referer( 'ikan_form_nonce', 'nonce', false );
