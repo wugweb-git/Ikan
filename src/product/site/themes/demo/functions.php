@@ -2655,7 +2655,8 @@ function ikan_handle_oauth_callback(): void {
       $c = FluentCrmApi( 'contacts' )->getContact( $email );
       $has_partner_app = $c && ! empty( $c->custom_fields()['partner_status'] );
     }
-    $dash_url = $user ? home_url( '/partner/@' . $user->user_nicename . '/dashboard' ) : home_url( '/partner/login/' );
+    $partner_handle = $user ? sanitize_title( (string) get_user_meta( $user->ID, 'ikan_partner_handle', true ) ?: ( current( explode( '@', $user->user_email ) ) ?: $user->user_nicename ) ) : '';
+    $dash_url = $partner_handle ? home_url( '/partner/@' . $partner_handle . '/dashboard' ) : home_url( '/partner/login/' );
     wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/partner/onboarding/' ) );
     exit;
   }

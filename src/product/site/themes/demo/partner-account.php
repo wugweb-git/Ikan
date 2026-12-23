@@ -74,7 +74,8 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
           $has_app = $c && ! empty( $c->custom_fields()['partner_status'] );
         } catch ( Throwable $e ) {}
       }
-      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename . '/dashboard' ) : home_url( '/partner/onboarding/' ) );
+      $partner_handle = sanitize_title( (string) get_user_meta( $signon->ID, 'ikan_partner_handle', true ) ?: ( current( explode( '@', $signon->user_email ) ) ?: $signon->user_nicename ) );
+      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $partner_handle . '/dashboard' ) : home_url( '/partner/onboarding/' ) );
       exit;
     }
   } else {
