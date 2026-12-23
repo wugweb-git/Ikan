@@ -54,11 +54,11 @@ class Ikan_Partner_CRM {
 
 	/** Keep Fluent Form 4's field definitions 1:1 with the 11-step /join/partner/ wizard. */
 	public static function maybe_sync_fluent_form() {
-		if ( get_option( 'ikan_partner_ff_schema_v' ) === '2.0.0' ) {
+		if ( get_option( 'ikan_partner_ff_schema_v' ) === '2.1.0' ) {
 			return;
 		}
 		if ( self::sync_fluent_form_schema() ) {
-			update_option( 'ikan_partner_ff_schema_v', '2.0.0' );
+			update_option( 'ikan_partner_ff_schema_v', '2.1.0' );
 		}
 	}
 
@@ -90,6 +90,8 @@ class Ikan_Partner_CRM {
 			array( 'name' => 'therapeutic_philosophy', 'label' => 'Therapeutic Philosophy', 'element' => 'textarea', 'type' => 'textarea' ),
 			array( 'name' => 'availability_days', 'label' => 'Days Available', 'element' => 'input_text', 'type' => 'text' ),
 			array( 'name' => 'video_intro_url', 'label' => 'Video Intro URL', 'element' => 'input_text', 'type' => 'url' ),
+			array( 'name' => 'headshot_url', 'label' => 'Headshot URL', 'element' => 'input_text', 'type' => 'url' ),
+			array( 'name' => 'document_urls', 'label' => 'Verification Document URLs', 'element' => 'textarea', 'type' => 'textarea' ),
 			array( 'name' => 'application_id', 'label' => 'Application ID', 'element' => 'input_text', 'type' => 'text' ),
 		);
 		$fields = array();
@@ -332,6 +334,32 @@ class Ikan_Partner_CRM {
 
 		$fee = $profile['pricing']['individual'] ?? $d['session_fee'] ?? '';
 
+		$extract_urls = static function ( $items ): array {
+			$out = array();
+			if ( ! is_array( $items ) ) {
+				return $out;
+			}
+			foreach ( $items as $item ) {
+				if ( is_string( $item ) && filter_var( $item, FILTER_VALIDATE_URL ) ) {
+					$out[] = esc_url_raw( $item );
+				} elseif ( is_array( $item ) && ! empty( $item['url'] ) ) {
+					$lbl   = trim( (string) ( $item['kind'] ?? $item['name'] ?? '' ) );
+					$u     = esc_url_raw( (string) $item['url'] );
+					$out[] = $lbl ? ( $lbl . ': ' . $u ) : $u;
+				}
+			}
+			return $out;
+		};
+		$doc_urls = array_merge(
+			$extract_urls( $ver['documents'] ?? array() ),
+			$extract_urls( $d['documents'] ?? array() ),
+			$extract_urls( $ver['certifications'] ?? array() )
+		);
+		$headshot_raw = $profile['photoUrl'] ?? ( is_array( $profile['photo'] ?? null ) ? ( $profile['photo']['url'] ?? '' ) : ( $profile['photo'] ?? '' ) );
+		if ( ! $headshot_raw ) {
+			$headshot_raw = is_array( $profile['headshot'] ?? null ) ? ( $profile['headshot']['url'] ?? '' ) : ( is_array( $d['headshot'] ?? null ) ? ( $d['headshot']['url'] ?? '' ) : ( $d['headshot_url'] ?? '' ) );
+		}
+
 		return array(
 			'application_id'      => $text( $d['application_id'] ?? '' ),
 			'name'                => $name,
@@ -358,6 +386,8 @@ class Ikan_Partner_CRM {
 			'qualifications'      => is_array( $profile['qualifications'] ?? null ) ? array_map( 'sanitize_text_field', $profile['qualifications'] ) : array(),
 			'certifications'      => is_array( $ver['certifications'] ?? null ) ? $ver['certifications'] : array(),
 			'documents'           => is_array( $ver['documents'] ?? null ) ? count( $ver['documents'] ) : 0,
+			'headshot_url'        => esc_url_raw( (string) $headshot_raw ),
+			'document_urls'       => implode( "\n", array_unique( $doc_urls ) ),
 			'days'                => sanitize_text_field( $list( $profile['availabilityPreferences']['daysAvailable'] ?? '' ) ),
 			'video'               => esc_url_raw( (string) ( $profile['videoIntroUrl'] ?? $d['video_url'] ?? '' ) ),
 			'supervised_hours'    => $ver['supervisedHours'] ?? '',
@@ -393,6 +423,8 @@ class Ikan_Partner_CRM {
 			'therapeutic_philosophy' => $a['philosophy'] ?? '',
 			'availability_days'      => $a['days'] ?? '',
 			'video_intro_url'        => $a['video'] ?? '',
+			'headshot_url'           => $a['headshot_url'] ?? '',
+			'document_urls'          => $a['document_urls'] ?? '',
 			'application_id'         => $a['application_id'] ?? '',
 		);
 		try {
@@ -484,6 +516,8 @@ class Ikan_Partner_CRM {
 					'partner_philosophy'          => $a['philosophy'],
 					'partner_availability_days'   => $a['days'],
 					'partner_video_url'           => $a['video'],
+					'partner_headshot_url'        => $a['headshot_url'] ?? '',
+					'partner_document_urls'       => $a['document_urls'] ?? '',
 					'bio'                         => $a['bio'],
 					)
 				),

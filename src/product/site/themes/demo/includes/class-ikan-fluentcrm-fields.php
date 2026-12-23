@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ikan_FluentCRM_Fields {
 
-	const SCHEMA_VERSION = '1.5.0'; // 1.5.0: Partner city/state/pincode, Org domains/contact, Contact & Newsletter fields
+	const SCHEMA_VERSION = '1.6.0'; // 1.6.0: Partner headshot & document upload URLs
 	const OPTION_KEY     = 'ikan_fluentcrm_fields_version';
 
 	/**
@@ -133,6 +133,8 @@ class Ikan_FluentCRM_Fields {
 			array( 'slug' => 'partner_philosophy', 'label' => 'Therapeutic Philosophy', 'type' => 'textarea', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_availability_days', 'label' => 'Availability Days', 'type' => 'text', 'group' => 'Partner Application' ),
 			array( 'slug' => 'partner_video_url', 'label' => 'Video Intro URL', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_headshot_url', 'label' => 'Headshot URL', 'type' => 'text', 'group' => 'Partner Application' ),
+			array( 'slug' => 'partner_document_urls', 'label' => 'Verification Document URLs', 'type' => 'textarea', 'group' => 'Partner Application' ),
 
 			// 11. Organisation, Burnout & Onboarding
 			array( 'slug' => 'org_company', 'label' => 'Organisation / Company', 'type' => 'text', 'group' => 'Organisation & Leads' ),
