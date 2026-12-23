@@ -46,7 +46,7 @@ $year = ! empty( $attributes['year'] ) ? $attributes['year'] : gmdate( 'Y' );
           <li><a href="<?php echo esc_url( home_url( '/assessments' ) ); ?>">Assessments</a></li>
           <li><a href="<?php echo esc_url( home_url( '/equip-programs' ) ); ?>">Equip Programs</a></li>
           <li><a href="<?php echo esc_url( home_url( '/resources' ) ); ?>">Resources</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/org' ) ); ?>">For Organisations</a></li>
+          <li><a href="<?php echo esc_url( home_url( '/corporate/' ) ); ?>">For Organisations</a></li>
           <li><a href="<?php echo esc_url( home_url( '/partner/' ) ); ?>">Join as Partner</a></li>
           <li><a href="<?php echo esc_url( home_url( '/burnout-cost-calculator' ) ); ?>">Burnout cost calculator</a></li>
         </ul>

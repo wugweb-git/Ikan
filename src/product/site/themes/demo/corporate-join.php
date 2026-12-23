@@ -12,10 +12,10 @@ $vite_css = $assets['css'] ?? '/assets/index-ioCBHsFn.css';
 get_header(); ?>
 
 <main id="main-content" tabindex="-1" class="flex-1 w-full relative outline-none p-0" role="main" aria-label="Corporate Workplace Mental Health">
-  <div class="ikan2-theme ikan2-type accent-calm site-page-below-nav corporate-landing" style="font-family: var(--font-sans); background: #FAF9F6; color: #151515;">
+  <div class="ikan2-theme ikan2-type accent-calm site-page-below-nav corporate-landing" style="font-family: var(--font-sans); background: var(--canvas); color: var(--ink);">
 
     <!-- ── 1. Hero Section ── -->
-    <section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-200/70" style="background: radial-gradient(100% 85% at 50% 0%, #F5F1EA 0%, #FAF9F6 100%);">
+    <section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-200/70" style="background: radial-gradient(100% 85% at 50% 0%, var(--card, #f7f9f7) 0%, var(--canvas) 100%);">
       <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-100/40 blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-teal-100/40 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
@@ -39,32 +39,32 @@ get_header(); ?>
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <a href="#demo-form" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gray-900 text-white font-semibold text-base shadow-md hover:bg-gray-800 transition-all transform hover:-translate-y-0.5">
-                <span>Book Organisation Pilot</span>
+              <a href="<?php echo esc_url( home_url( '/corporate/signup/' ) ); ?>" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gray-900 text-white font-semibold text-base shadow-md hover:bg-gray-800 transition-all transform hover:-translate-y-0.5 no-underline">
+                <span>Create Corporate Account</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
 
-              <a href="<?php echo esc_url( home_url( '/corporate/portal/' ) ); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-gray-300 text-gray-800 font-semibold text-base shadow-2xs hover:bg-gray-50 transition-all">
+              <a href="<?php echo esc_url( home_url( '/corporate/login/' ) ); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-gray-300 text-gray-800 font-semibold text-base shadow-sm hover:bg-gray-50 transition-all no-underline">
                 <i data-lucide="layout-dashboard" class="w-4 h-4 text-gray-600"></i>
-                <span>Explore Live Portal Demo</span>
+                <span>Corporate Portal Sign In</span>
               </a>
             </div>
 
             <!-- Stats Bar -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-gray-200/80">
-              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-blue-900" style="font-family: var(--font-display);">75%+</span>
                 <span class="text-xs text-gray-600 font-medium">Voluntary Adoption</span>
               </div>
-              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-gray-900" style="font-family: var(--font-display);">k &ge; 5</span>
                 <span class="text-xs text-gray-600 font-medium">Strict Anonymity</span>
               </div>
-              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-teal-800" style="font-family: var(--font-display);">-34%</span>
                 <span class="text-xs text-gray-600 font-medium">Burnout Exposure</span>
               </div>
-              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-2xs">
+              <div class="bg-white/80 p-3 rounded-xl border border-gray-200/70 shadow-sm">
                 <span class="block text-xl font-bold text-gray-900" style="font-family: var(--font-display);">24/7</span>
                 <span class="text-xs text-gray-600 font-medium">Equip Tools</span>
               </div>

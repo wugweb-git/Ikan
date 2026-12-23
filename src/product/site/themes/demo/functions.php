@@ -329,7 +329,26 @@ add_action( 'wp', function() {
     }
   }
 
-  // Intercept Corporate paths (/corporate/join, /corporate/portal, /org)
+  // Intercept Corporate paths (/corporate/, /corporate/signup/, /corporate/login/, /corporate/portal/)
+  if (
+    $req_path === 'corporate/signup' || str_starts_with( $req_path, 'corporate/signup/' ) ||
+    $req_path === 'corporate/register' || str_starts_with( $req_path, 'corporate/register/' ) ||
+    $req_path === 'corporate/login' || str_starts_with( $req_path, 'corporate/login/' )
+  ) {
+    status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    $is_corp_signup = str_starts_with( $req_path, 'corporate/signup' ) || str_starts_with( $req_path, 'corporate/register' );
+    $corp_title = $is_corp_signup ? 'Corporate Sign Up — iKAN Health' : 'Corporate Sign In — iKAN Health';
+    add_filter( 'pre_get_document_title', fn() => $corp_title, 999 );
+    add_filter( 'rank_math/frontend/title', fn() => $corp_title, 999 );
+    $tpl = locate_template( 'corporate-account.php' );
+    if ( $tpl ) {
+      load_template( $tpl );
+      exit;
+    }
+  }
+
   if (
     $req_path === 'corporate/join' || str_starts_with( $req_path, 'corporate/join/' ) ||
     $req_path === 'corporate' || $req_path === 'corporate/' ||
@@ -338,8 +357,8 @@ add_action( 'wp', function() {
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
-    add_filter( 'pre_get_document_title', fn() => 'Corporate Pilot & Demo — iKAN Health', 999 );
-    add_filter( 'rank_math/frontend/title', fn() => 'Corporate Pilot & Demo — iKAN Health', 999 );
+    add_filter( 'pre_get_document_title', fn() => 'For Organisations — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'For Organisations — iKAN Health', 999 );
     $tpl = locate_template( 'corporate-join.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -347,16 +366,19 @@ add_action( 'wp', function() {
     }
   }
 
+  if ( $req_path === 'org' || str_starts_with( $req_path, 'org/' ) || $req_path === 'organisation' || str_starts_with( $req_path, 'organisation/' ) ) {
+    wp_redirect( home_url( '/corporate/portal/' ), 301 );
+    exit;
+  }
+
   if (
-    $req_path === 'corporate/portal' || str_starts_with( $req_path, 'corporate/portal/' ) ||
-    $req_path === 'org' || str_starts_with( $req_path, 'org/' ) ||
-    $req_path === 'organisation' || str_starts_with( $req_path, 'organisation/' )
+    $req_path === 'corporate/portal' || str_starts_with( $req_path, 'corporate/portal/' )
   ) {
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
-    add_filter( 'pre_get_document_title', fn() => 'Organisation Portal — iKAN Health', 999 );
-    add_filter( 'rank_math/frontend/title', fn() => 'Organisation Portal — iKAN Health', 999 );
+    add_filter( 'pre_get_document_title', fn() => 'Corporate Portal — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Corporate Portal — iKAN Health', 999 );
     $tpl = locate_template( 'org.php' );
     if ( $tpl ) {
       load_template( $tpl );
@@ -513,6 +535,14 @@ add_filter( 'template_include', function( $template ) {
   }
 
   // 1. Corporate Routes (/corporate/join, /corporate/portal, /org)
+  // 1. Corporate Routes (/corporate, /corporate/signup, /corporate/login, /corporate/portal)
+  if (
+    $req_path === 'corporate/signup' || str_starts_with( $req_path, 'corporate/signup' ) ||
+    $req_path === 'corporate/register' || str_starts_with( $req_path, 'corporate/register' ) ||
+    $req_path === 'corporate/login' || str_starts_with( $req_path, 'corporate/login' )
+  ) {
+    return get_template_directory() . '/corporate-account.php';
+  }
   if (
     $req_path === 'corporate/join' || str_starts_with( $req_path, 'corporate/join' ) ||
     $req_path === 'corporate' || $req_path === 'org/join' || str_starts_with( $req_path, 'org/join' )
@@ -1682,6 +1712,7 @@ function ikan_handle_ajax_org_register() {
       'org_team_size' => $team,
       'auth_provider' => 'email',
       'member_since'  => current_time( 'Y-m-d' ),
+      'last_seen_at'  => current_time( 'mysql' ),
     ],
   ] );
 
@@ -2684,7 +2715,7 @@ function ikan_handle_oauth_callback(): void {
 
   // Sync to Fluent Forms + FluentCRM and route to profile completion if needed
   $crm_provider = ( 'google' === $provider ) ? 'google' : 'email';
-  $oauth_source = ( 'partner' === $role ) ? home_url( '/partner/signup/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/join/' ) : home_url( '/signup/' ) );
+  $oauth_source = ( 'partner' === $role ) ? home_url( '/partner/signup/' ) : ( ( 'org' === $role ) ? home_url( '/corporate/signup/' ) : home_url( '/signup/' ) );
   if ( function_exists( 'ikan_insert_fluentform_submission' ) ) {
     ikan_insert_fluentform_submission( 5, [
       'full_name'   => $name ?: $email,
@@ -2724,7 +2755,7 @@ function ikan_handle_oauth_callback(): void {
       $c = FluentCrmApi( 'contacts' )->getContact( $email );
       $has_org = $c && ! empty( $c->custom_fields()['org_company'] );
     }
-    wp_safe_redirect( $has_org ? home_url( '/corporate/portal/' ) : home_url( '/corporate/join/' ) );
+    wp_safe_redirect( $has_org ? home_url( '/corporate/portal/' ) : home_url( '/corporate/signup/' ) );
     exit;
   }
 
