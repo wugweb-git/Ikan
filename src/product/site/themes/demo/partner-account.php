@@ -12,7 +12,9 @@ $vite_css = $assets['css'] ?? '/assets/index-ioCBHsFn.css';
 $is_logged_in = is_user_logged_in();
 $current_user = $is_logged_in ? wp_get_current_user() : null;
 $req_uri_path = trim( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-$force_auth_view = in_array( $req_uri_path, [ 'partner/join', 'partner/login', 'partner/signup', 'partner/register' ], true ) || ! empty( $_GET['auth'] );
+$is_signup_mode = in_array( $req_uri_path, [ 'partner/signup', 'partner/register' ], true ) || ( ( $_GET['tab'] ?? '' ) === 'signup' );
+$is_login_mode  = in_array( $req_uri_path, [ 'partner/login', 'partner/account', 'partner/portal' ], true ) && ! $is_signup_mode;
+$force_auth_view = in_array( $req_uri_path, [ 'partner/login', 'partner/signup', 'partner/register' ], true ) || ! empty( $_GET['auth'] );
 
 $partner_crm_status = '';
 $partner_crm_category = '';
@@ -44,7 +46,14 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['partner_login_nonce
     if ( is_wp_error( $signon ) ) {
       $login_error = $signon->get_error_message();
     } else {
-      wp_safe_redirect( home_url( '/partner/@' . $signon->user_nicename ) );
+      $has_app = false;
+      if ( function_exists( 'FluentCrmApi' ) ) {
+        try {
+          $c = FluentCrmApi( 'contacts' )->getContact( $signon->user_email );
+          $has_app = $c && ! empty( $c->custom_fields()['partner_status'] );
+        } catch ( Throwable $e ) {}
+      }
+      wp_safe_redirect( $has_app ? home_url( '/partner/@' . $signon->user_nicename ) : home_url( '/join/partner/basic-information' ) );
       exit;
     }
   } else {
@@ -186,12 +195,8 @@ get_header(); ?>
           <!-- Right Column: Sign In Card -->
           <div class="order-1 lg:order-2 lg:col-span-6">
             <div class="rounded-3xl p-6 sm:p-8 md:p-10 max-w-md mx-auto" style="background: var(--card); border: 1px solid var(--border); box-shadow: 0 20px 45px rgba(21,21,21,0.06);">
-              
-              <div class="flex rounded-xl p-1 mb-5" role="tablist" style="background: var(--secondary);">
-                <button type="button" id="partner-tab-signin" role="tab" aria-selected="true" onclick="switchPartnerTab('signin')" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all">Sign In</button>
-                <button type="button" id="partner-tab-signup" role="tab" aria-selected="false" onclick="switchPartnerTab('signup')" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all">Create Account</button>
-              </div>
 
+              <?php if ( ! $is_signup_mode ) : ?>
               <div id="partner-pane-signin">
               <div class="mb-5">
                 <h2 class="text-xl font-bold text-gray-900" style="font-family: var(--font-display);">Provider Sign In</h2>
@@ -247,9 +252,12 @@ get_header(); ?>
               </form>
 
               <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'partner' ); ?>
+              <p class="text-xs text-center text-gray-600 mt-5">
+                New to iKAN Partner Network? <a href="<?php echo esc_url( home_url( '/partner/signup/' ) ); ?>" class="font-semibold underline" style="color: var(--brand-teal-ink);">Create Partner Account &rarr;</a>
+              </p>
               </div>
-
-              <div id="partner-pane-signup" class="hidden">
+              <?php else : ?>
+              <div id="partner-pane-signup">
                 <div class="mb-5">
                   <h2 class="text-xl font-bold text-gray-900" style="font-family: var(--font-display);">Create Partner Account</h2>
                   <p class="text-xs text-gray-500 mt-1">Create your login first, then complete your 11-step clinician profile</p>
@@ -278,29 +286,13 @@ get_header(); ?>
                   </button>
                 </form>
                 <?php if ( function_exists( 'ikan_render_social_auth_buttons' ) ) ikan_render_social_auth_buttons( 'partner' ); ?>
+                <p class="text-xs text-center text-gray-600 mt-5">
+                  Already have a partner account? <a href="<?php echo esc_url( home_url( '/partner/login/' ) ); ?>" class="font-semibold underline" style="color: var(--brand-teal-ink);">Sign in &rarr;</a>
+                </p>
               </div>
+              <?php endif; ?>
 
               <script>
-              function switchPartnerTab(tab) {
-                var sIn = document.getElementById('partner-pane-signin');
-                var sUp = document.getElementById('partner-pane-signup');
-                var bIn = document.getElementById('partner-tab-signin');
-                var bUp = document.getElementById('partner-tab-signup');
-                if (tab === 'signup') {
-                  sIn.classList.add('hidden'); sUp.classList.remove('hidden');
-                  bUp.setAttribute('aria-selected', 'true'); bIn.setAttribute('aria-selected', 'false');
-                  bUp.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all';
-                  bIn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all';
-                } else {
-                  sUp.classList.add('hidden'); sIn.classList.remove('hidden');
-                  bIn.setAttribute('aria-selected', 'true'); bUp.setAttribute('aria-selected', 'false');
-                  bIn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-white text-gray-900 shadow-xs transition-all';
-                  bUp.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 transition-all';
-                }
-              }
-              if (window.location.pathname.indexOf('/join') !== -1 || window.location.pathname.indexOf('/signup') !== -1 || window.location.search.indexOf('tab=signup') !== -1) {
-                switchPartnerTab('signup');
-              }
               (function() {
                 var f = document.getElementById('form-partner-signup');
                 var al = document.getElementById('partner-signup-alert');
@@ -318,7 +310,7 @@ get_header(); ?>
                     if (data && data.success) {
                       al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
                       al.textContent = data.data.message || 'Account created!';
-                      window.location.href = (data.data && data.data.redirect) ? data.data.redirect : '/join/partner/basic-information';
+                      window.location.href = (data.data && data.data.redirect) ? data.data.redirect : '/join/partner/';
                     } else {
                       al.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-red-50 border border-red-200 text-red-800';
                       al.textContent = (data && data.data && data.data.message) ? data.data.message : 'Unable to create account.';

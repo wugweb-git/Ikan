@@ -244,26 +244,52 @@ add_action( 'wp', function() {
     }
   }
 
-  // Intercept Partner Auth paths (/partner/join, /partner/login, /partner/signup, /partner/account)
+  // Partner Signup ONLY (/partner/signup) & Partner Login ONLY (/partner/login)
   if (
-    $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ||
+    $req_path === 'partner/signup' || str_starts_with( $req_path, 'partner/signup/' ) ||
+    $req_path === 'partner/register' || str_starts_with( $req_path, 'partner/register/' )
+  ) {
+    status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Partner Sign Up — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Partner Sign Up — iKAN Health', 999 );
+    $tpl = locate_template( 'partner-account.php' );
+    if ( $tpl ) {
+      load_template( $tpl );
+      exit;
+    }
+  }
+
+  if (
+    $req_path === 'partner/login' || str_starts_with( $req_path, 'partner/login/' ) ||
+    $req_path === 'partner/account' || str_starts_with( $req_path, 'partner/account/' ) ||
+    $req_path === 'partner/portal' || str_starts_with( $req_path, 'partner/portal/' )
+  ) {
+    status_header( 200 );
+    global $wp_query;
+    if ( $wp_query ) { $wp_query->is_404 = false; }
+    add_filter( 'pre_get_document_title', fn() => 'Partner Sign In — iKAN Health', 999 );
+    add_filter( 'rank_math/frontend/title', fn() => 'Partner Sign In — iKAN Health', 999 );
+    $tpl = locate_template( 'partner-account.php' );
+    if ( $tpl ) {
+      load_template( $tpl );
+      exit;
+    }
+  }
+
+  // /partner/join/ -> redirect to /join/partner/ (Before you start 11-step intro)
+  if ( $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ) {
+    wp_redirect( home_url( '/join/partner/' ), 301 );
+    exit;
+  }
+
+  if (
     $req_path === 'join/partner/apply' || str_starts_with( $req_path, 'join/partner/apply/' ) ||
     $req_path === 'join/professional/apply' || str_starts_with( $req_path, 'join/professional/apply/' ) ||
     $req_path === 'partner/apply' || str_starts_with( $req_path, 'partner/apply/' ) ||
     $req_path === 'professional-application' || str_starts_with( $req_path, 'professional-application/' )
   ) {
-    if ( $req_path === 'partner/join' || str_starts_with( $req_path, 'partner/join/' ) ) {
-      status_header( 200 );
-      global $wp_query;
-      if ( $wp_query ) { $wp_query->is_404 = false; }
-      add_filter( 'pre_get_document_title', fn() => 'Partner Sign Up — iKAN Health', 999 );
-      add_filter( 'rank_math/frontend/title', fn() => 'Partner Sign Up — iKAN Health', 999 );
-      $tpl = locate_template( 'partner-account.php' );
-      if ( $tpl ) {
-        load_template( $tpl );
-        exit;
-      }
-    }
     status_header( 200 );
     global $wp_query;
     if ( $wp_query ) { $wp_query->is_404 = false; }
@@ -1576,8 +1602,8 @@ function ikan_handle_ajax_partner_register() {
   wp_set_auth_cookie( $user_id, true );
 
   wp_send_json_success( [
-    'message'  => 'Partner account created! Redirecting to complete your profile...',
-    'redirect' => home_url( '/join/partner/basic-information' ),
+    'message'  => 'Partner account created! Opening your application...',
+    'redirect' => home_url( '/join/partner/' ),
   ] );
 }
 add_action( 'wp_ajax_ikan_partner_register', 'ikan_handle_ajax_partner_register' );
@@ -2680,8 +2706,8 @@ function ikan_handle_oauth_callback(): void {
       $c = FluentCrmApi( 'contacts' )->getContact( $email );
       $has_partner_app = $c && ! empty( $c->custom_fields()['partner_status'] );
     }
-    $dash_url = $user ? home_url( '/partner/@' . $user->user_nicename ) : home_url( '/partner/account/' );
-    wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/join/partner/basic-information' ) );
+    $dash_url = $user ? home_url( '/partner/@' . $user->user_nicename ) : home_url( '/partner/login/' );
+    wp_safe_redirect( $has_partner_app ? $dash_url : home_url( '/join/partner/' ) );
     exit;
   }
   if ( 'org' === $role ) {
