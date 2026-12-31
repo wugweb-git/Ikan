@@ -9,7 +9,8 @@
  * @package iKAN_Health
  */
 
-if ( ! is_user_logged_in() ) {
+$ikan_has_portal = function_exists( 'ikan_get_portal_session' ) && (bool) ikan_get_portal_session();
+if ( ! is_user_logged_in() && ! $ikan_has_portal ) {
 	return;
 }
 
