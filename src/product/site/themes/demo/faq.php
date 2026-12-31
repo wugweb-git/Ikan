@@ -26,7 +26,7 @@ $cta_description = $faq_data['ctaDescription'] ?? "Can't find the answer you're 
 $cta_button_text = $faq_data['ctaButtonText'] ?? 'Contact Support';
 ?>
 
-<div class="ikan2-theme info-page site-page-below-nav">
+<main id="main-content" tabindex="-1" role="main" aria-label="Frequently Asked Questions" class="ikan2-theme info-page site-page-below-nav outline-none">
   <section class="info-band">
     <div class="info-band__inner">
       <p class="info-eyebrow">Help</p>
@@ -109,7 +109,7 @@ $cta_button_text = $faq_data['ctaButtonText'] ?? 'Contact Support';
 
     </div>
   </section>
-</div>
+</main>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
