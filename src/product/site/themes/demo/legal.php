@@ -136,6 +136,7 @@ if ( has_blocks( $content ) ) {
 <div class="ikan2-theme info-page site-page-below-nav">
   <section class="info-band">
     <div class="info-band__inner">
+      <?php get_template_part( 'template-parts/breadcrumb', null, [ 'parent_label' => 'Legal', 'parent_url' => home_url( '/legal/' ), 'current' => $current_policy['title'] ] ); ?>
       <p class="info-eyebrow">Legal</p>
       <h1 class="info-title"><?php echo esc_html( $current_policy['title'] ); ?></h1>
       <p class="info-subtitle"><?php echo esc_html( $current_policy['subtitle'] ); ?></p>

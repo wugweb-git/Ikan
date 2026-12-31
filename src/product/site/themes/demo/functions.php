@@ -135,6 +135,7 @@ add_action( 'wp_enqueue_scripts', 'demo_enqueue_styles' );
 add_action( 'init', function() {
 	$blocks = [
 		'ikan-hero',
+		'ikan-breadcrumb',
 		'ikan-disclosure',
 		'ikan-resource-card',
 		'ikan-assessment-card',

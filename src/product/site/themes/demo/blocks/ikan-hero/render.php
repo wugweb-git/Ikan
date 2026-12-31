@@ -13,20 +13,24 @@
  * @package iKAN_Health
  */
 
-$eyebrow   = $attributes['eyebrow']  ?? '';
-$headline  = $attributes['headline'] ?? '';
-$subtitle  = $attributes['subtitle'] ?? '';
-$cta_label = $attributes['ctaLabel'] ?? '';
-$cta_url   = $attributes['ctaUrl']   ?? '';
-$wide      = ! empty( $attributes['wide'] );
+$eyebrow         = $attributes['eyebrow']  ?? '';
+$headline        = $attributes['headline'] ?? '';
+$subtitle        = $attributes['subtitle'] ?? '';
+$cta_label       = $attributes['ctaLabel'] ?? '';
+$cta_url         = $attributes['ctaUrl']   ?? '';
+$wide            = ! empty( $attributes['wide'] );
+$show_breadcrumb = ! empty( $attributes['showBreadcrumb'] );
 
 // Container class mirrors InfoShell's max-w-app / max-w-read + mx-auto + bg-background
 $container_class = $wide ? 'max-w-read' : 'max-w-app';
 ?>
 <div class="ikan2-theme bg-canvas">
   <header class="<?php echo esc_attr( $container_class ); ?> mx-auto bg-background shadow-app px-5 pt-8 pb-6">
+    <?php if ( $show_breadcrumb ) : ?>
+      <?php get_template_part( 'template-parts/breadcrumb', null, [ 'current' => $headline ?: get_the_title() ] ); ?>
+    <?php endif; ?>
     <?php if ( $eyebrow ) : ?>
-      <p class="type-label-lg font-semibold text-[#2B634D] mb-1"><?php echo esc_html( $eyebrow ); ?></p>
+      <p class="type-label-lg font-semibold mb-1" style="color: var(--wp--preset--color--brand-teal, #2B634D);"><?php echo esc_html( $eyebrow ); ?></p>
     <?php endif; ?>
 
     <?php if ( $headline ) : ?>

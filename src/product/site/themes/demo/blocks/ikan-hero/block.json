@@ -34,6 +34,11 @@
       "default": false,
       "description": "Use max-w-read (38rem) instead of max-w-app (30rem) — matches InfoShell wide prop"
     },
+    "showBreadcrumb": {
+      "type": "boolean",
+      "default": false,
+      "description": "Render accessible BreadcrumbList above the eyebrow label."
+    },
     "align": {
       "type": "string",
       "default": "full"

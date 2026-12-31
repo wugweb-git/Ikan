@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ikan/breadcrumb",
+  "version": "1.0.0",
+  "title": "iKAN Breadcrumb",
+  "category": "ikan",
+  "description": "Accessible schema.org BreadcrumbList navigation synced with Rank Math and theme.json tokens.",
+  "keywords": ["breadcrumb", "navigation", "seo", "ikan"],
+  "textdomain": "ikan-health",
+  "attributes": {
+    "parentLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "parentUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "current": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "render": "file:./render.php"
+}
