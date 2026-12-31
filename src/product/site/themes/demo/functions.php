@@ -44,7 +44,12 @@ function demo_theme_features() {
   add_theme_support( 'align-wide' );
   add_theme_support( 'block-templates' );
   add_theme_support( 'editor-styles' );
-  add_editor_style( 'style.css' );
+  add_editor_style( [
+    'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap',
+    'assets/css/tailwind.css',
+    'assets/css/app.css',
+    'style.css',
+  ] );
   add_theme_support( 'custom-logo', [
     'height'      => 60,
     'width'       => 200,
