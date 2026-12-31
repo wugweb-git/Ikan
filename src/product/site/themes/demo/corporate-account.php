@@ -76,43 +76,7 @@ $hero_img = 'https://ikanhealth.in/wp-content/uploads/2026/12/ikan-auth-hero.jpg
   <?php endif; ?>
   <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'assets/css/tailwind.css' ) ); ?>">
   <link rel="stylesheet" href="<?php echo esc_url( get_stylesheet_uri() ); ?>">
-  <style>
-    .ikan2-theme {
-      --canvas: #f8f9fa;
-      --foreground: #151515;
-      --background: #ffffff;
-      --muted-foreground: #717182;
-      --border: rgba(0, 0, 0, 0.08);
-      --font-display: 'Sora', system-ui, sans-serif;
-      --font-sans: 'Manrope', 'Inter', system-ui, sans-serif;
-      --brand-teal-ink: #0d9488;
-    }
-    body.ikan2-theme { margin: 0; padding: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
-    .ikan2-theme .org-login { display: grid; grid-template-columns: 1fr; min-height: 100svh; }
-    @media (min-width: 900px) { .ikan2-theme .org-login { grid-template-columns: 45% 1fr; } }
-    .ikan2-theme .org-login__art { display: none; position: relative; overflow: hidden; background: #151515; }
-    @media (min-width: 900px) { .ikan2-theme .org-login__art { display: block; } }
-    .ikan2-theme .org-login__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .ikan2-theme .org-login__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,21,21,0.45) 0%, rgba(21,21,21,0.72) 60%, rgba(21,21,21,0.90) 100%); }
-    .ikan2-theme .org-login__words { position: absolute; inset: auto 0 0 0; padding: 48px 40px; color: #ffffff; }
-    .ikan2-theme .org-login__words h2 { margin: 0 0 12px; max-width: 400px; font-family: var(--font-display); font-size: 30px; line-height: 1.18; font-weight: 600; color: #ffffff; }
-    .ikan2-theme .org-login__words p { margin: 0; max-width: 380px; font-size: 15px; line-height: 1.55; opacity: 0.82; color: #ffffff; }
-    .ikan2-theme .org-login__form { display: flex; flex-direction: column; gap: 24px; padding: 32px 24px 48px; background: var(--background); }
-    @media (min-width: 900px) { .ikan2-theme .org-login__form { padding: 40px 48px; } }
-    .ikan2-theme .org-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 18px; font-weight: 700; text-decoration: none; color: var(--foreground); }
-    .ikan2-theme .org-brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .ikan2-theme .org-login__card { width: 100%; max-width: 400px; margin: auto; }
-    .ikan2-theme .org-page__title { font-family: var(--font-display); font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--foreground); }
-    .ikan2-theme .org-page__lede { font-size: 14px; line-height: 22px; color: var(--muted-foreground); margin: 8px 0 22px; }
-    .ikan2-theme .org-field { display: block; margin-bottom: 14px; }
-    .ikan2-theme .org-field span { display: block; font-size: 12px; font-weight: 600; color: var(--foreground); margin-bottom: 6px; }
-    .ikan2-theme .org-field input, .ikan2-theme .org-field select { width: 100%; height: 42px; padding: 0 14px; border: 1px solid rgba(0,0,0,0.14); border-radius: 12px; background: #f8f9fa; color: var(--foreground); font-size: 14px; font-family: var(--font-sans); box-sizing: border-box; }
-    .ikan2-theme .org-field input:focus, .ikan2-theme .org-field select:focus { outline: none; border-color: var(--foreground); background: #ffffff; }
-    .ikan2-theme .org-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; padding: 0 20px; border: 0; border-radius: 9999px; background: var(--foreground); color: #ffffff; font-family: var(--font-sans); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s ease; }
-    .ikan2-theme .org-button:hover { opacity: 0.9; }
-    .ikan2-theme .org-login__help { margin: 22px 0 0; font-size: 13px; line-height: 20px; color: var(--muted-foreground); }
-    .ikan2-theme .org-login__help a { color: var(--brand-teal-ink); font-weight: 600; }
-  </style>
+  <?php get_template_part( 'template-parts/auth-split-styles' ); ?>
   <?php wp_head(); ?>
 </head>
 <body class="ikan2-theme">
