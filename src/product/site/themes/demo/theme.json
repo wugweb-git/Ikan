@@ -215,10 +215,25 @@
           "fontSize": "15px"
         }
       },
+      "core/heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--sora)",
+          "fontWeight": "600",
+          "letterSpacing": "-0.01em"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--foreground)"
+        }
+      },
       "core/paragraph": {
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--manrope)",
           "lineHeight": "1.65"
+        }
+      },
+      "core/image": {
+        "border": {
+          "radius": "16px"
         }
       },
       "core/separator": {
@@ -228,6 +243,125 @@
         "border": {
           "width": "1px",
           "style": "solid"
+        }
+      },
+      "core/calendar": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--manrope)",
+          "fontSize": "var(--wp--preset--font-size--body-sm)"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--foreground)",
+          "background": "var(--wp--preset--color--background)"
+        },
+        "border": {
+          "radius": "16px",
+          "width": "1px",
+          "style": "solid",
+          "color": "var(--wp--preset--color--border)"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var(--wp--preset--color--brand-teal)"
+            }
+          }
+        }
+      },
+      "core/list": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--manrope)",
+          "lineHeight": "1.65"
+        }
+      },
+      "core/quote": {
+        "border": {
+          "left": {
+            "color": "var(--wp--preset--color--brand-teal)",
+            "width": "3px",
+            "style": "solid"
+          }
+        },
+        "spacing": {
+          "padding": {
+            "left": "var(--wp--preset--spacing--md)"
+          }
+        },
+        "color": {
+          "text": "var(--wp--preset--color--muted)"
+        }
+      },
+      "core/table": {
+        "border": {
+          "color": "var(--wp--preset--color--border)",
+          "width": "1px",
+          "style": "solid"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--manrope)",
+          "fontSize": "var(--wp--preset--font-size--body-md)"
+        }
+      },
+      "core/code": {
+        "color": {
+          "background": "var(--wp--preset--color--secondary)",
+          "text": "var(--wp--preset--color--foreground)"
+        },
+        "border": {
+          "radius": "8px",
+          "width": "1px",
+          "style": "solid",
+          "color": "var(--wp--preset--color--border)"
+        },
+        "spacing": {
+          "padding": {
+            "top": "var(--wp--preset--spacing--xs)",
+            "bottom": "var(--wp--preset--spacing--xs)",
+            "left": "var(--wp--preset--spacing--sm)",
+            "right": "var(--wp--preset--spacing--sm)"
+          }
+        }
+      },
+      "core/details": {
+        "border": {
+          "radius": "16px",
+          "width": "1px",
+          "style": "solid",
+          "color": "var(--wp--preset--color--border)"
+        },
+        "spacing": {
+          "padding": {
+            "top": "var(--wp--preset--spacing--md)",
+            "bottom": "var(--wp--preset--spacing--md)",
+            "left": "var(--wp--preset--spacing--lg)",
+            "right": "var(--wp--preset--spacing--lg)"
+          }
+        },
+        "color": {
+          "background": "var(--wp--preset--color--background)"
+        }
+      },
+      "core/search": {
+        "border": {
+          "radius": "12px"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--manrope)",
+          "fontSize": "var(--wp--preset--font-size--body-md)"
+        }
+      },
+      "core/social-links": {
+        "color": {
+          "text": "var(--wp--preset--color--brand-teal)"
+        }
+      },
+      "core/site-title": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--sora)",
+          "fontWeight": "700"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--foreground)"
         }
       },
       "core/group": {
