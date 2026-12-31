@@ -119,13 +119,15 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  // Universal Newsletter Subscription Handler (scoped strictly to newsletter forms)
-  document.querySelectorAll("form").forEach(function(nForm) {
-    var emailInput = nForm.querySelector("#newsletter-email");
+  // Universal Newsletter Subscription Handler (supports .js-ikan-newsletter-form & #newsletter-email)
+  document.querySelectorAll("form.js-ikan-newsletter-form, form").forEach(function(nForm) {
+    var isNewsletter = nForm.classList.contains("js-ikan-newsletter-form");
+    var emailInput = isNewsletter ? nForm.querySelector("input[type='email']") : nForm.querySelector("#newsletter-email");
     var submitBtn = nForm.querySelector("button[type='submit']");
-    if (!emailInput || !submitBtn) {
+    if (!emailInput || !submitBtn || nForm.dataset.ikanNewsletterBound === "1") {
       return;
     }
+    nForm.dataset.ikanNewsletterBound = "1";
 
     nForm.addEventListener("submit", async function(e) {
       e.preventDefault();
