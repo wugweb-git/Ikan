@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ikan/newsletter",
+  "version": "1.0.0",
+  "title": "iKAN Newsletter Band",
+  "category": "ikan",
+  "description": "Reusable iKAN newsletter subscription band wired to Fluent Forms Form 2 and FluentCRM.",
+  "keywords": ["newsletter", "subscribe", "email", "form", "ikan"],
+  "textdomain": "ikan-health",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "STAY IN TOUCH"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Stay Informed About Mental Health"
+    },
+    "subheading": {
+      "type": "string",
+      "default": "Get weekly mental health tips and insights"
+    },
+    "fine": {
+      "type": "string",
+      "default": "We store and process your personal data based on our privacy policy. You can unsubscribe at any time."
+    },
+    "inputId": {
+      "type": "string",
+      "default": "newsletter-email"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["full", "wide"]
+  },
+  "render": "file:./render.php"
+}

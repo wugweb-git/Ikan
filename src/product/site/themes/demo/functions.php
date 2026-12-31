@@ -147,6 +147,7 @@ add_action( 'init', function() {
 		'ikan-consultant-card',
 		'ikan-support-card',
 		'ikan-cta-banner',
+		'ikan-newsletter',
 		'ikan-header',
 		'ikan-footer',
 		'ikan-bottom-nav',
