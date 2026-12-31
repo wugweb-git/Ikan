@@ -3205,9 +3205,9 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
     update_option( Ikan_FluentCRM_Fields::OPTION_KEY, Ikan_FluentCRM_Fields::SCHEMA_VERSION );
   }
 
-  // 2. Ensure Form 4 has full 11-step section-broken schema
+  // 2. Ensure Form 4 has full 11-step section-broken schema (real field types, options & validation)
   if ( class_exists( 'Ikan_Partner_CRM' ) && Ikan_Partner_CRM::sync_fluent_form_schema() ) {
-    update_option( 'ikan_partner_ff_schema_v', '3.0.0' );
+    update_option( 'ikan_partner_ff_schema_v', '4.0.0' );
     $summary['forms_updated']++;
   }
 
@@ -3262,18 +3262,102 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
     [ 'name' => 'full_name',           'label' => 'Full Name',                  'element' => 'input_text', 'type' => 'text' ],
     [ 'name' => 'email',               'label' => 'Work Email',                 'element' => 'input_email', 'type' => 'email' ],
     [ 'name' => 'company_name',        'label' => 'Company Name',               'element' => 'input_text', 'type' => 'text' ],
-    [ 'name' => 'team_size',           'label' => 'Team Headcount',             'element' => 'input_text', 'type' => 'text' ],
+    [ 'name' => 'team_size',           'label' => 'Team Headcount',             'element' => 'input_number', 'type' => 'number' ],
     [ 'name' => 'phone',               'label' => 'Phone Number',               'element' => 'input_text', 'type' => 'tel' ],
     [ 'name' => 'role',                'label' => 'Role / Title',               'element' => 'input_text', 'type' => 'text' ],
     [ 'name' => 'org_allowed_domains', 'label' => 'Allowed Email Domains',      'element' => 'input_text', 'type' => 'text' ],
     [ 'name' => 'org_primary_contact', 'label' => 'Primary Contact Name',       'element' => 'input_text', 'type' => 'text' ],
     [ 'name' => 'org_industry',        'label' => 'Industry',                   'element' => 'input_text', 'type' => 'text' ],
-    [ 'name' => 'org_website',         'label' => 'Company Website',            'element' => 'input_text', 'type' => 'url' ],
+    [ 'name' => 'org_website',         'label' => 'Company Website',            'element' => 'input_url', 'type' => 'url' ],
     [ 'name' => 'org_city',            'label' => 'City',                       'element' => 'input_text', 'type' => 'text' ],
     [ 'name' => 'message',             'label' => 'Goals / Requirements',       'element' => 'textarea' ],
   ], 'Submit Organisation Details' );
   wpFluent()->table( 'fluentform_forms' )->where( 'id', 6 )->update( [ 'form_fields' => $form6_schema, 'updated_at' => current_time( 'mysql' ) ] );
   $summary['forms_updated']++;
+
+  // 3b. Sync Confirmation Messaging (formSettings) & Email Notifications (Admin + User Receipt) on Forms 2-6
+  $ff_messaging = [
+    2 => [
+      'confirmation' => "You're subscribed! Welcome to iKAN Health evidence-based mental wellness updates.",
+      'admin_subj'   => 'New Newsletter Subscriber: {inputs.email}',
+      'user_subj'    => 'Welcome to iKAN Health Updates',
+      'user_body'    => '<p>Hi there,</p><p>Thank you for subscribing to iKAN Health. You will receive evidence-based mental wellbeing resources, articles, and updates.</p><p>Warm regards,<br>iKAN Health Team</p>',
+    ],
+    3 => [
+      'confirmation' => 'Your Burnout Cost Report has been generated. Our workplace wellbeing team will follow up with tailored recommendations.',
+      'admin_subj'   => 'New Burnout Cost Lead: {inputs.company_name} ({inputs.email})',
+      'user_subj'    => 'Your iKAN Burnout Cost Report Summary',
+      'user_body'    => '<p>Hi {inputs.full_name},</p><p>Thank you for using the iKAN Burnout Cost Calculator for <strong>{inputs.company_name}</strong>.</p><p>Estimated Cost: <strong>{inputs.calculated_cost}</strong><br>Estimated Lost Days: <strong>{inputs.lost_days}</strong></p><p>Our workplace team will reach out shortly to discuss pilot options.</p><p>Warm regards,<br>iKAN Health Workplace Team</p>',
+    ],
+    4 => [
+      'confirmation' => 'Thank you for applying to become an iKAN Partner! Our clinical credentialing team reviews every application and will contact you within 3–5 business days.',
+      'admin_subj'   => 'New Partner Application: {inputs.full_name} ({inputs.category})',
+      'user_subj'    => 'We received your iKAN Partner application',
+      'user_body'    => '<p>Hi {inputs.full_name},</p><p>Thank you for applying to join the iKAN Partner Network. Your application ID is <strong>{inputs.application_id}</strong>.</p><p>Our clinical credentialing team will review your qualifications and reach out within 3–5 business days.</p><p>Warm regards,<br>iKAN Health Partner Team</p>',
+    ],
+    5 => [
+      'confirmation' => 'Your iKAN account has been created! Welcome aboard.',
+      'admin_subj'   => 'New iKAN User Signup: {inputs.full_name} ({inputs.email})',
+      'user_subj'    => 'Welcome to iKAN Health',
+      'user_body'    => '<p>Hi {inputs.full_name},</p><p>Welcome to iKAN Health! Your account ({inputs.email}) is now ready.</p><p>Warm regards,<br>iKAN Health Team</p>',
+    ],
+    6 => [
+      'confirmation' => 'Thank you for submitting your organisation details. Our workplace wellbeing team will reach out within 1 business day.',
+      'admin_subj'   => 'New Corporate Pilot / Onboarding: {inputs.company_name}',
+      'user_subj'    => 'iKAN Corporate Portal — We received your details',
+      'user_body'    => '<p>Hi {inputs.full_name},</p><p>Thank you for registering <strong>{inputs.company_name}</strong> with iKAN Health. Our workplace team will follow up within 1 business day to schedule your pilot walkthrough.</p><p>Warm regards,<br>iKAN Health Workplace Team</p>',
+    ],
+  ];
+
+  foreach ( $ff_messaging as $fid => $msg ) {
+    $fs_row = wpFluent()->table( 'fluentform_form_meta' )
+      ->where( 'form_id', $fid )
+      ->where( 'meta_key', 'formSettings' )
+      ->first();
+    $fs_val = $fs_row ? ( json_decode( (string) $fs_row->value, true ) ?: [] ) : [];
+    $fs_val['confirmation'] = array_merge( (array) ( $fs_val['confirmation'] ?? [] ), [
+      'redirectTo'           => 'samePage',
+      'messageToShow'        => $msg['confirmation'],
+      'samePageFormBehavior' => 'hide_form',
+    ] );
+    if ( $fs_row ) {
+      wpFluent()->table( 'fluentform_form_meta' )->where( 'id', $fs_row->id )->update( [ 'value' => wp_json_encode( $fs_val ) ] );
+    } else {
+      wpFluent()->table( 'fluentform_form_meta' )->insert( [ 'form_id' => $fid, 'meta_key' => 'formSettings', 'value' => wp_json_encode( $fs_val ) ] );
+    }
+
+    wpFluent()->table( 'fluentform_form_meta' )
+      ->where( 'form_id', $fid )
+      ->where( 'meta_key', 'notifications' )
+      ->delete();
+
+    $admin_notif = [
+      'name'         => 'Admin Alert (iKAN Support)',
+      'sendTo'       => [ 'type' => 'email', 'email' => 'support@ikanhealth.in', 'field' => 'email', 'routing' => [ [ 'email' => null, 'field' => null, 'operator' => '=', 'value' => null ] ] ],
+      'fromName'     => 'iKAN Health',
+      'fromEmail'    => 'noreply@ikanhealth.in',
+      'replyTo'      => '{inputs.email}',
+      'bcc'          => '',
+      'subject'      => $msg['admin_subj'],
+      'message'      => '<p>{all_data}</p>',
+      'conditionals' => [ 'conditions' => [], 'status' => false, 'type' => 'all' ],
+      'enabled'      => true,
+    ];
+    $user_notif = [
+      'name'         => 'User Confirmation Receipt',
+      'sendTo'       => [ 'type' => 'field', 'email' => null, 'field' => 'email', 'routing' => [ [ 'email' => null, 'field' => null, 'operator' => '=', 'value' => null ] ] ],
+      'fromName'     => 'iKAN Health',
+      'fromEmail'    => 'noreply@ikanhealth.in',
+      'replyTo'      => 'support@ikanhealth.in',
+      'bcc'          => '',
+      'subject'      => $msg['user_subj'],
+      'message'      => $msg['user_body'],
+      'conditionals' => [ 'conditions' => [], 'status' => false, 'type' => 'all' ],
+      'enabled'      => true,
+    ];
+    wpFluent()->table( 'fluentform_form_meta' )->insert( [ 'form_id' => $fid, 'meta_key' => 'notifications', 'value' => wp_json_encode( $admin_notif ) ] );
+    wpFluent()->table( 'fluentform_form_meta' )->insert( [ 'form_id' => $fid, 'meta_key' => 'notifications', 'value' => wp_json_encode( $user_notif ) ] );
+  }
 
   // 4. Ensure all 4 role tags & lists exist
   $tag_app_user  = (int) ikan_fluentcrm_get_tag_id( 'App User', 'role-app-user' );
@@ -3538,11 +3622,11 @@ function ikan_sync_all_fluent_forms_and_crm_feeds(): array {
 }
 
 add_action( 'admin_init', function() {
-  if ( '3.0.2' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
+  if ( '4.0.0' === get_option( 'ikan_all_forms_crm_sync_v' ) ) {
     return;
   }
   ikan_sync_all_fluent_forms_and_crm_feeds();
-  update_option( 'ikan_all_forms_crm_sync_v', '3.0.2' );
+  update_option( 'ikan_all_forms_crm_sync_v', '4.0.0' );
 }, 35 );
 
 

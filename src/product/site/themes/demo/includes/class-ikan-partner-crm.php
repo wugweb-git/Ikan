@@ -54,11 +54,11 @@ class Ikan_Partner_CRM {
 
 	/** Keep Fluent Form 4's field definitions 1:1 with the 11-step /partner/onboarding/ wizard. */
 	public static function maybe_sync_fluent_form() {
-		if ( get_option( 'ikan_partner_ff_schema_v' ) === '3.0.2' ) {
+		if ( get_option( 'ikan_partner_ff_schema_v' ) === '4.0.0' ) {
 			return;
 		}
 		if ( self::sync_fluent_form_schema() ) {
-			update_option( 'ikan_partner_ff_schema_v', '3.0.2' );
+			update_option( 'ikan_partner_ff_schema_v', '4.0.0' );
 		}
 	}
 
@@ -67,65 +67,66 @@ class Ikan_Partner_CRM {
 			return false;
 		}
 		$defs = array(
-			array( 'element' => 'section_break', 'name' => 'step_1_heading', 'label' => 'Step 1: Basic Information', 'description' => 'Identity, contact details, title, credentials, and practice location.' ),
-			array( 'name' => 'full_name', 'label' => 'Full Name', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'email', 'label' => 'Email Address', 'element' => 'input_email', 'type' => 'email' ),
-			array( 'name' => 'phone', 'label' => 'Phone Number', 'element' => 'input_text', 'type' => 'tel' ),
-			array( 'name' => 'professional_title', 'label' => 'Professional Title', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'category', 'label' => 'Partner Category', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'credentials', 'label' => 'Credentials', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'city', 'label' => 'City', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'state', 'label' => 'State', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'pincode', 'label' => 'PIN Code', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'element' => 'section_break', 'name' => 'step_1_heading', 'label' => 'Step 1: Basic Information', 'description' => 'Identity, contact details, professional title, credentials, and practice location.' ),
+			array( 'name' => 'full_name', 'label' => 'Full Name', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'Dr. / Ms. / Mr. Full Name', 'required' => true ),
+			array( 'name' => 'email', 'label' => 'Email Address', 'element' => 'input_email', 'type' => 'email', 'placeholder' => 'doctor@practice.com', 'required' => true ),
+			array( 'name' => 'phone', 'label' => 'Phone Number', 'element' => 'input_text', 'type' => 'tel', 'placeholder' => '+91 98765 43210', 'required' => true, 'help' => 'For our team only. Not shown publicly.' ),
+			array( 'name' => 'professional_title', 'label' => 'Professional Title', 'element' => 'select', 'required' => true, 'placeholder' => 'Select professional title', 'options' => array( 'Clinical Psychologist', 'Counselling Psychologist', 'Psychiatrist', 'Psychotherapist', 'Counsellor', 'Other Mental Health Professional' ) ),
+			array( 'name' => 'category', 'label' => 'Partner Category', 'element' => 'select', 'required' => true, 'placeholder' => 'Select partner category', 'options' => array( 'therapist', 'psychologist', 'psychiatrist', 'counselor' ) ),
+			array( 'name' => 'credentials', 'label' => 'Credentials Summary', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'e.g. M.Phil Clinical Psychology, RCI Licensed' ),
+			array( 'name' => 'city', 'label' => 'City', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'e.g. Bengaluru', 'required' => true ),
+			array( 'name' => 'state', 'label' => 'State', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'e.g. Karnataka', 'required' => true ),
+			array( 'name' => 'pincode', 'label' => 'PIN Code', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'e.g. 560008', 'required' => true ),
 
-			array( 'element' => 'section_break', 'name' => 'step_2_heading', 'label' => 'Step 2: Qualifications & Verification', 'description' => 'Academic degree, institution, council registration, and verification documents.' ),
-			array( 'name' => 'highest_qualification', 'label' => 'Highest Qualification', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'institution', 'label' => 'Institution / University', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'registration_body', 'label' => 'Registration Body', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'registration_number', 'label' => 'License / Registration Number', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'supervised_hours', 'label' => 'Supervised Hours', 'element' => 'input_text', 'type' => 'number' ),
-			array( 'name' => 'document_urls', 'label' => 'Verification Document URLs', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'element' => 'section_break', 'name' => 'step_2_heading', 'label' => 'Step 2: Qualifications & Verification', 'description' => 'Kept strictly confidential by our clinical credentialing board and never exposed publicly.' ),
+			array( 'name' => 'highest_qualification', 'label' => 'Highest Qualification', 'element' => 'select', 'required' => true, 'placeholder' => 'Select qualification', 'options' => array( 'M.Phil Clinical Psychology', 'Psy.D Clinical Psychology', 'Ph.D Psychology', 'M.D. Psychiatry', 'M.A. / M.Sc. Applied Psychology', 'M.A. / M.Sc. Counselling Psychology', 'M.A. / M.Sc. Psychology', 'Other' ) ),
+			array( 'name' => 'institution', 'label' => 'University / Awarding Institution', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'e.g. NIMHANS, CIP, TISS, Delhi University', 'required' => true ),
+			array( 'name' => 'registration_body', 'label' => 'Registration Council / Body', 'element' => 'select', 'placeholder' => 'Select council (if applicable)', 'options' => array( 'Rehabilitation Council of India (RCI)', 'National Medical Commission (NMC)', 'State Medical Council', 'Indian Association of Clinical Psychologists (IACP)', 'Not Applicable' ) ),
+			array( 'name' => 'registration_number', 'label' => 'License / Registration Number', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'e.g. CRR / MCI / SMC number' ),
+			array( 'name' => 'supervised_hours', 'label' => 'Supervised Clinical Hours', 'element' => 'input_number', 'type' => 'number', 'placeholder' => 'e.g. 240' ),
+			array( 'name' => 'document_urls', 'label' => 'Verification Document URLs', 'element' => 'textarea', 'placeholder' => 'URLs to degree and registration certificates (one per line)', 'help' => 'Degree certificate, registration certificate, or supporting PDFs/images.' ),
 
-			array( 'element' => 'section_break', 'name' => 'step_3_heading', 'label' => 'Step 3: Practice Information', 'description' => 'Years of practice, practice setting, and session modes.' ),
-			array( 'name' => 'years_experience', 'label' => 'Years of Experience', 'element' => 'input_text', 'type' => 'number' ),
-			array( 'name' => 'practice_setting', 'label' => 'Practice Setting', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'session_modes', 'label' => 'Session Modes', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'element' => 'section_break', 'name' => 'step_3_heading', 'label' => 'Step 3: Practice Information', 'description' => 'Years of post-qualification practice, primary setting, and session formats.' ),
+			array( 'name' => 'years_experience', 'label' => 'Years of Post-Qualification Practice', 'element' => 'select', 'required' => true, 'placeholder' => 'Select experience', 'options' => array( '0', '1-3', '4-7', '8-12', '12+' ) ),
+			array( 'name' => 'practice_setting', 'label' => 'Primary Practice Setting', 'element' => 'select', 'placeholder' => 'Select practice setting', 'options' => array( 'Private Practice', 'Hospital / Clinic', 'Academic Institution', 'Tele-health Only' ) ),
+			array( 'name' => 'session_modes', 'label' => 'Session Modes', 'element' => 'input_checkbox', 'options' => array( 'Online', 'In-Person', 'Hybrid' ) ),
 
-			array( 'element' => 'section_break', 'name' => 'step_4_heading', 'label' => 'Step 4: Clinical Expertise', 'description' => 'Primary areas of clinical expertise and focus.' ),
-			array( 'name' => 'expertise', 'label' => 'Areas of Expertise', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'element' => 'section_break', 'name' => 'step_4_heading', 'label' => 'Step 4: Clinical Expertise', 'description' => 'Primary clinical areas treated (select all that apply).' ),
+			array( 'name' => 'expertise', 'label' => 'Areas of Expertise', 'element' => 'input_checkbox', 'required' => true, 'options' => array( 'Anxiety & Panic', 'Depression & Mood', 'Workplace Burnout & Stress', 'Trauma & PTSD', 'OCD', 'Relationship & Marriage', 'Grief & Loss', 'ADHD & Neurodivergence', 'Sleep Disorders', 'LGBTQ+ Affirmative' ) ),
 
-			array( 'element' => 'section_break', 'name' => 'step_5_heading', 'label' => 'Step 5: Client Preferences', 'description' => 'Preferred client age groups and populations.' ),
-			array( 'name' => 'client_preferences', 'label' => 'Client Preferences', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'element' => 'section_break', 'name' => 'step_5_heading', 'label' => 'Step 5: Client Preferences', 'description' => 'Client demographics and populations you work with.' ),
+			array( 'name' => 'client_preferences', 'label' => 'Client Demographics Treated', 'element' => 'input_checkbox', 'required' => true, 'options' => array( 'Adults (18–64)', 'Young Adults (18–25)', 'Adolescents (13–17)', 'Couples', 'Corporate / Executives', 'Geriatric (65+)' ) ),
 
-			array( 'element' => 'section_break', 'name' => 'step_6_heading', 'label' => 'Step 6: Therapy Style', 'description' => 'Therapeutic approaches, philosophy, and clinician biography.' ),
-			array( 'name' => 'therapeutic_approaches', 'label' => 'Therapeutic Approaches', 'element' => 'textarea', 'type' => 'textarea' ),
-			array( 'name' => 'therapeutic_philosophy', 'label' => 'Therapeutic Philosophy', 'element' => 'textarea', 'type' => 'textarea' ),
-			array( 'name' => 'bio', 'label' => 'Bio', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'element' => 'section_break', 'name' => 'step_6_heading', 'label' => 'Step 6: Therapy Style', 'description' => 'Therapeutic modalities, personal philosophy, and clinician biography.' ),
+			array( 'name' => 'therapeutic_approaches', 'label' => 'Therapeutic Modalities', 'element' => 'input_checkbox', 'required' => true, 'options' => array( 'Cognitive Behavioural Therapy (CBT)', 'Acceptance & Commitment (ACT)', 'Mindfulness-Based (MBCT)', 'Psychodynamic Therapy', 'Compassion Focused', 'Humanistic / Person-Centered', 'EMDR', 'Schema Therapy' ) ),
+			array( 'name' => 'therapeutic_philosophy', 'label' => 'Therapeutic Philosophy', 'element' => 'textarea', 'placeholder' => 'Describe how you approach sessions and build safety with clients...' ),
+			array( 'name' => 'bio', 'label' => 'Public Clinician Bio', 'element' => 'textarea', 'required' => true, 'placeholder' => 'Short biography shown on your approved iKAN public profile...' ),
 
-			array( 'element' => 'section_break', 'name' => 'step_7_heading', 'label' => 'Step 7: Cultural Competence', 'description' => 'Languages spoken and cultural competence.' ),
-			array( 'name' => 'languages', 'label' => 'Languages', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'cultural_competence', 'label' => 'Cultural Competence', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'element' => 'section_break', 'name' => 'step_7_heading', 'label' => 'Step 7: Cultural Competence', 'description' => 'Languages of clinical fluency and inclusive care notes.' ),
+			array( 'name' => 'languages', 'label' => 'Languages of Clinical Fluency', 'element' => 'input_checkbox', 'required' => true, 'options' => array( 'English', 'Hindi', 'Bengali', 'Marathi', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Gujarati', 'Punjabi', 'Urdu' ) ),
+			array( 'name' => 'cultural_competence', 'label' => 'Cultural Competence Notes', 'element' => 'textarea', 'placeholder' => 'Optional notes on culturally responsive, queer-affirmative, or community-specific practice...' ),
 
-			array( 'element' => 'section_break', 'name' => 'step_8_heading', 'label' => 'Step 8: Availability & Fees', 'description' => 'Available days, weekly hours, and individual session fee.' ),
-			array( 'name' => 'availability_days', 'label' => 'Days Available', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'weekly_hours', 'label' => 'Weekly Availability Hours', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'fee_individual', 'label' => 'Individual Session Fee (INR)', 'element' => 'input_text', 'type' => 'number' ),
+			array( 'element' => 'section_break', 'name' => 'step_8_heading', 'label' => 'Step 8: Availability & Fees', 'description' => 'Days available, weekly capacity for iKAN, and standard 50-minute session fee.' ),
+			array( 'name' => 'availability_days', 'label' => 'Days Available', 'element' => 'input_checkbox', 'options' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ) ),
+			array( 'name' => 'weekly_hours', 'label' => 'Weekly Availability (Hours/Week)', 'element' => 'select', 'placeholder' => 'Select weekly hours', 'options' => array( '4-8 hours / week', '8-15 hours / week', '15-25 hours / week', '25+ hours / week' ) ),
+			array( 'name' => 'fee_individual', 'label' => 'Standard 50-Min Session Fee (INR)', 'element' => 'input_number', 'type' => 'number', 'required' => true, 'placeholder' => 'e.g. 1500' ),
 
-			array( 'element' => 'section_break', 'name' => 'step_9_heading', 'label' => 'Step 9: Publications & Professional Contributions', 'description' => 'Publications, research, or clinical talks.' ),
-			array( 'name' => 'publications', 'label' => 'Publications & Contributions', 'element' => 'textarea', 'type' => 'textarea' ),
+			array( 'element' => 'section_break', 'name' => 'step_9_heading', 'label' => 'Step 9: Publications & Professional Contributions', 'description' => 'Optional research papers, talks, workshops, or book chapters.' ),
+			array( 'name' => 'publications', 'label' => 'Publications, Research or Book Chapters', 'element' => 'textarea', 'placeholder' => 'List relevant publications, papers, or clinical talks...' ),
 
-			array( 'element' => 'section_break', 'name' => 'step_10_heading', 'label' => 'Step 10: Media', 'description' => 'Public profile headshot and introductory video.' ),
-			array( 'name' => 'headshot_url', 'label' => 'Headshot URL', 'element' => 'input_text', 'type' => 'url' ),
-			array( 'name' => 'video_intro_url', 'label' => 'Video Intro URL', 'element' => 'input_text', 'type' => 'url' ),
+			array( 'element' => 'section_break', 'name' => 'step_10_heading', 'label' => 'Step 10: Media', 'description' => 'Headshot photo and optional introduction video for your public profile.' ),
+			array( 'name' => 'headshot_url', 'label' => 'Headshot Photo URL', 'element' => 'input_url', 'type' => 'url', 'placeholder' => 'https://... (clear, well-lit headshot)' ),
+			array( 'name' => 'video_intro_url', 'label' => 'Introductory Video URL', 'element' => 'input_url', 'type' => 'url', 'placeholder' => 'https://youtube.com/... or https://vimeo.com/...' ),
 
-			array( 'element' => 'section_break', 'name' => 'step_11_heading', 'label' => 'Step 11: Consent & Review', 'description' => 'Application tracking ID and charter consent.' ),
-			array( 'name' => 'application_id', 'label' => 'Application ID', 'element' => 'input_text', 'type' => 'text' ),
-			array( 'name' => 'consent_accepted', 'label' => 'Consent & Terms Accepted', 'element' => 'input_text', 'type' => 'text' ),
+			array( 'element' => 'section_break', 'name' => 'step_11_heading', 'label' => 'Step 11: Consent & Review', 'description' => 'Application tracking ID and Partner Charter agreement.' ),
+			array( 'name' => 'application_id', 'label' => 'Application ID', 'element' => 'input_text', 'type' => 'text', 'placeholder' => 'Auto-generated tracking ID' ),
+			array( 'name' => 'consent_accepted', 'label' => 'Partner Charter & Consent', 'element' => 'input_checkbox', 'required' => true, 'options' => array( 'I confirm all submitted credentials are accurate and accept the iKAN Partner Charter.' ) ),
 		);
 		$fields = array();
 		foreach ( $defs as $idx => $d ) {
 			$uniq = 'el_' . substr( md5( 'ff4_' . $d['name'] ), 0, 13 );
-			if ( 'section_break' === $d['element'] ) {
+			$el   = $d['element'];
+			if ( 'section_break' === $el ) {
 				$fields[] = array(
 					'index'          => $idx,
 					'element'        => 'section_break',
@@ -145,26 +146,72 @@ class Ikan_Partner_CRM {
 				);
 				continue;
 			}
-			$attrs = array( 'name' => $d['name'], 'value' => '', 'id' => '', 'class' => '', 'placeholder' => $d['label'] );
-			if ( 'textarea' !== $d['element'] ) {
-				$attrs['type'] = $d['type'];
-			} else {
-				$attrs['rows'] = 3;
+
+			$rules = array(
+				'required' => array(
+					'value'   => ! empty( $d['required'] ),
+					'message' => 'This field is required',
+				),
+			);
+			if ( 'input_email' === $el ) {
+				$rules['email'] = array( 'value' => true, 'message' => 'This field must contain a valid email' );
+			} elseif ( 'input_number' === $el ) {
+				$rules['numeric'] = array( 'value' => true, 'message' => 'This field must contain a numeric value' );
+			} elseif ( 'input_url' === $el ) {
+				$rules['url'] = array( 'value' => true, 'message' => 'This field must contain a valid URL' );
 			}
-			$tpl  = ( 'textarea' === $d['element'] ) ? 'inputTextarea' : 'inputText';
-			$icon = ( 'textarea' === $d['element'] ) ? 'ff-edit-textarea' : ( ( 'input_email' === $d['element'] ) ? 'ff-edit-email' : 'ff-edit-text' );
+
+			$attrs    = array(
+				'name'        => $d['name'],
+				'value'       => ( 'input_checkbox' === $el ) ? array() : '',
+				'id'          => '',
+				'class'       => '',
+				'placeholder' => $d['placeholder'] ?? $d['label'],
+			);
+			$settings = array(
+				'label'              => $d['label'],
+				'admin_field_label'  => $d['label'],
+				'label_placement'    => '',
+				'help_message'       => $d['help'] ?? '',
+				'container_class'    => '',
+				'validation_rules'   => $rules,
+				'conditional_logics' => array(),
+			);
+
+			if ( 'textarea' === $el ) {
+				$attrs['rows'] = 3;
+				$tpl           = 'inputTextarea';
+				$icon          = 'ff-edit-textarea';
+			} elseif ( 'select' === $el ) {
+				$settings['placeholder']       = $d['placeholder'] ?? 'Select an option';
+				$settings['randomize_options'] = 'no';
+				$settings['advanced_options']  = array_map(
+					static fn( $o ) => array( 'label' => $o, 'value' => $o, 'calc_value' => '' ),
+					$d['options'] ?? array()
+				);
+				$tpl  = 'select';
+				$icon = 'ff-edit-dropdown';
+			} elseif ( 'input_checkbox' === $el ) {
+				$attrs['type']                 = 'checkbox';
+				$settings['layout_class']      = '';
+				$settings['randomize_options'] = 'no';
+				$settings['advanced_options']  = array_map(
+					static fn( $o ) => array( 'label' => $o, 'value' => $o, 'calc_value' => '' ),
+					$d['options'] ?? array()
+				);
+				$tpl  = 'inputCheckable';
+				$icon = 'ff-edit-checkbox-1';
+			} else {
+				$attrs['type'] = $d['type'] ?? 'text';
+				$tpl           = 'inputText';
+				$icon          = ( 'input_email' === $el ) ? 'ff-edit-email' : ( ( 'input_number' === $el ) ? 'ff-edit-numeric' : ( ( 'input_url' === $el ) ? 'ff-edit-website-url' : 'ff-edit-text' ) );
+			}
+
 			$fields[] = array(
 				'index'          => $idx,
-				'element'        => $d['element'],
+				'element'        => $el,
 				'attributes'     => $attrs,
-				'settings'       => array(
-					'label'              => $d['label'],
-					'admin_field_label'  => $d['label'],
-					'label_placement'    => '',
-					'help_message'       => '',
-					'container_class'    => '',
-					'conditional_logics' => array(),
-				),
+				'settings'       => $settings,
 				'editor_options' => array(
 					'title'      => $d['label'],
 					'icon_class' => $icon,
