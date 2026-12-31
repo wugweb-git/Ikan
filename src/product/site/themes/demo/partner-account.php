@@ -223,7 +223,7 @@ endif;
 // ── Split-Screen Partner Auth Layout (.org-login) ──────────────────────────
 $assets   = ikan_get_vite_assets();
 $vite_css = $assets['css'] ?? '';
-$hero_img = 'https://images.unsplash.com/photo-1759951609703-f03171e6f66e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYWxtJTIwc3Vuc2V0JTIwbGFrZSUyMG5hdHVyZSUyMG1pbmRmdWxuZXNzJTIwcGVhY2VmdWx8ZW58MXx8fHwxNzczNjY4MjU5fDA&ixlib=rb-4.1.0&q=80&w=1080';
+$hero_img = 'https://ikanhealth.in/wp-content/uploads/2026/12/ikan-auth-hero.jpg';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
