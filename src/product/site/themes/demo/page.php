@@ -9,22 +9,24 @@
  */
 
 get_header();
-?>
 
-<main id="main-content" tabindex="-1" class="ikan2-theme site-page-below-nav flex-1 w-full outline-none" role="main" aria-label="Page content">
-  <?php
-  if ( have_posts() ) :
-    while ( have_posts() ) :
-      the_post();
+if ( have_posts() ) :
+  while ( have_posts() ) :
+    the_post();
+    $raw_content = get_the_content();
+    $has_shell   = ( strpos( $raw_content, 'site-page-below-nav' ) !== false || strpos( $raw_content, 'ikan2-theme' ) !== false );
+    if ( $has_shell ) :
+      the_content();
+    else :
       ?>
-      <article id="post-<?php the_ID(); ?>" <?php post_class( 'site-container py-10 sm:py-14 prose-ikan' ); ?>>
-        <?php the_content(); ?>
-      </article>
+      <main id="main-content" tabindex="-1" class="ikan2-theme site-page-below-nav flex-1 w-full outline-none" role="main" aria-label="Page content">
+        <article id="post-<?php the_ID(); ?>" <?php post_class( 'site-container py-10 sm:py-14 prose-ikan' ); ?>>
+          <?php the_content(); ?>
+        </article>
+      </main>
       <?php
-    endwhile;
-  endif;
-  ?>
-</main>
+    endif;
+  endwhile;
+endif;
 
-<?php
 get_footer();
