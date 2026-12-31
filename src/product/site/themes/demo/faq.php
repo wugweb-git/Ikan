@@ -27,7 +27,7 @@ $cta_button_text = $faq_data['ctaButtonText'] ?? 'Contact Support';
 ?>
 
 <main id="main-content" tabindex="-1" role="main" aria-label="Frequently Asked Questions" class="ikan2-theme info-page site-page-below-nav outline-none">
-  <section class="info-band">
+  <section class="info-band" aria-label="Frequently Asked Questions">
     <div class="info-band__inner">
       <p class="info-eyebrow">Help</p>
       <h1 class="info-title"><?php echo esc_html( $hero_title ); ?></h1>
@@ -74,7 +74,7 @@ $cta_button_text = $faq_data['ctaButtonText'] ?? 'Contact Support';
       <!-- FAQ Groups -->
       <div id="faq-groups-container">
         <?php foreach ( $categories as $cat ) : ?>
-          <section class="faq-group mt-8" data-group-id="<?php echo esc_attr( $cat['id'] ); ?>">
+          <section class="faq-group mt-8" data-group-id="<?php echo esc_attr( $cat['id'] ); ?>" aria-label="<?php echo esc_attr( $cat['title'] ); ?>">
             <h2 class="faq-group__title font-display text-xl font-semibold text-foreground mb-3">
               <?php echo esc_html( $cat['title'] ); ?>
             </h2>
@@ -96,7 +96,7 @@ $cta_button_text = $faq_data['ctaButtonText'] ?? 'Contact Support';
       </div>
 
       <!-- CTA Card -->
-      <section class="faq-cta mt-12 rounded-[24px] bg-secondary p-8 text-center sm:text-left">
+      <section class="faq-cta mt-12 rounded-[24px] bg-secondary p-8 text-center sm:text-left" aria-label="Still have questions">
         <p class="faq-cta__title font-display text-xl font-semibold text-foreground"><?php echo esc_html( $cta_title ); ?></p>
         <p class="faq-cta__body text-sm text-muted-foreground mt-1 mb-4"><?php echo esc_html( $cta_description ); ?></p>
         <a

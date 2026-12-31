@@ -31,9 +31,9 @@ if ( empty( $items ) ) {
 	];
 }
 ?>
-<section style="background-color: var(--card, var(--wp--preset--color--background)); padding: 80px 0;">
+<section id="home-faq" aria-labelledby="home-faq-heading" style="background-color: var(--card, var(--wp--preset--color--background)); padding: 80px 0;">
   <div style="max-width: 1100px; margin: 0 auto; padding: 0 24px;">
-    <h2 style="font-family: var(--font-display); font-size: 32px; font-weight: 500; color: var(--foreground); line-height: 1.15; margin: 0 0 48px;">
+    <h2 id="home-faq-heading" style="font-family: var(--font-display); font-size: 32px; font-weight: 500; color: var(--foreground); line-height: 1.15; margin: 0 0 48px;">
       <span>Frequently</span><br><span>asked questions</span>
     </h2>
     <div class="faq-two-col">

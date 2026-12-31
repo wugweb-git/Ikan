@@ -53,7 +53,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
 <main id="main-content" tabindex="-1" role="main" aria-label="About Us" class="ikan2-theme about-page site-page-below-nav outline-none">
 
   <!-- ── Hero ── -->
-  <section class="about-band about-band--canvas">
+  <section class="about-band about-band--canvas" aria-label="About Us Hero">
     <div class="about-band__inner">
       <p class="about-eyebrow">About Us</p>
       <h1 class="about-title"><?php echo esc_html( $a['hero']['title'] ?? '' ); ?></h1>
@@ -62,7 +62,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
   </section>
 
   <!-- ── Our Story ── -->
-  <section class="about-band about-band--white">
+  <section class="about-band about-band--white" aria-label="Our Story">
     <div class="about-band__inner">
       <div class="about-story-split">
         <div>
@@ -85,7 +85,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
   </section>
 
   <!-- ── Mission / Vision ── -->
-  <section class="about-band about-band--canvas">
+  <section class="about-band about-band--canvas" aria-label="About Us Hero">
     <div class="about-band__inner">
       <div class="about-mv">
         <?php foreach ( array( 'mission' => 'dark', 'vision' => 'calm' ) as $key => $tone ) : $m = (array) ( $a[ $key ] ?? array() ); ?>
@@ -100,7 +100,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
   </section>
 
   <!-- ── Values ── -->
-  <section class="about-band about-band--white">
+  <section class="about-band about-band--white" aria-label="Our Story">
     <div class="about-band__inner">
       <h2 class="about-h2"><?php echo esc_html( $a['valuesHeading'] ?? '' ); ?></h2>
       <div class="about-values">
@@ -139,7 +139,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
   </section>
 
   <!-- ── Who is it for ── -->
-  <section class="about-band about-band--white">
+  <section class="about-band about-band--white" aria-label="Our Story">
     <div class="about-band__inner">
       <h2 class="about-h2"><?php echo esc_html( $a['whoFor']['heading'] ?? '' ); ?></h2>
       <div class="about-who">
@@ -156,7 +156,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
   </section>
 
   <!-- ── Our Team ── -->
-  <section class="about-band about-band--canvas">
+  <section class="about-band about-band--canvas" aria-label="About Us Hero">
     <div class="about-band__inner">
       <h2 class="about-h2"><?php echo esc_html( $a['teamHeading'] ?? '' ); ?></h2>
       <p class="about-team-intro"><?php echo esc_html( $a['teamDescription'] ?? '' ); ?></p>
