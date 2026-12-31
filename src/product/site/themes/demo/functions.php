@@ -3636,6 +3636,45 @@ add_action( 'admin_init', function() {
   update_option( 'ikan_all_forms_crm_sync_v', '4.0.0' );
 }, 35 );
 
+// ── FAQPage JSON-LD Structured Data (Home + /faq/) ──────────────────────────
+add_action( 'wp_head', function() {
+  if ( ! ( is_front_page() || is_page( 'faq' ) ) || ! class_exists( 'Ikan_Content' ) ) {
+    return;
+  }
+  $faq_data = Ikan_Content::page_data( 'faq' );
+  $limit    = is_front_page() ? 5 : 50;
+  $entities = [];
+  foreach ( (array) ( $faq_data['categories'] ?? [] ) as $cat ) {
+    foreach ( (array) ( $cat['items'] ?? [] ) as $it ) {
+      $q = wp_strip_all_tags( (string) ( $it['question'] ?? '' ) );
+      $a = wp_strip_all_tags( (string) ( $it['answer'] ?? '' ) );
+      if ( '' === $q || '' === $a ) {
+        continue;
+      }
+      $entities[] = [
+        '@type'          => 'Question',
+        'name'           => $q,
+        'acceptedAnswer' => [
+          '@type' => 'Answer',
+          'text'  => $a,
+        ],
+      ];
+      if ( count( $entities ) >= $limit ) {
+        break 2;
+      }
+    }
+  }
+  if ( empty( $entities ) ) {
+    return;
+  }
+  $schema = [
+    '@context'   => 'https://schema.org',
+    '@type'      => 'FAQPage',
+    'mainEntity' => $entities,
+  ];
+  echo "\n" . '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}, 25 );
+
 
 
 
