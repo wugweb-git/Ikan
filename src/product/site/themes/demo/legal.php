@@ -133,7 +133,7 @@ if ( has_blocks( $content ) ) {
 }
 ?>
 
-<div class="ikan2-theme info-page site-page-below-nav">
+<main id="main-content" tabindex="-1" role="main" aria-label="Legal document" class="ikan2-theme info-page site-page-below-nav outline-none">
   <section class="info-band">
     <div class="info-band__inner">
       <?php get_template_part( 'template-parts/breadcrumb', null, [ 'parent_label' => 'Legal', 'parent_url' => home_url( '/legal/' ), 'current' => $current_policy['title'] ] ); ?>
@@ -161,6 +161,6 @@ if ( has_blocks( $content ) ) {
 
     </div>
   </section>
-</div>
+</main>
 
 <?php get_footer(); ?>

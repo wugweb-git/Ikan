@@ -16,7 +16,13 @@ if ( have_posts() ) :
     $raw_content = get_the_content();
     $has_shell   = ( strpos( $raw_content, 'site-page-below-nav' ) !== false || strpos( $raw_content, 'ikan2-theme' ) !== false );
     if ( $has_shell ) :
-      the_content();
+      if ( strpos( $raw_content, '<main' ) === false ) :
+        echo '<main id="main-content" tabindex="-1" class="outline-none" role="main" aria-label="Page content">';
+        the_content();
+        echo '</main>';
+      else :
+        the_content();
+      endif;
     else :
       ?>
       <main id="main-content" tabindex="-1" class="ikan2-theme site-page-below-nav flex-1 w-full outline-none" role="main" aria-label="Page content">

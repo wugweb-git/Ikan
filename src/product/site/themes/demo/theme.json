@@ -128,6 +128,40 @@
         "hairline": "1px",
         "default": "1.5px",
         "strong": "2px"
+      },
+      "containers": {
+        "appMax": "480px",
+        "readMax": "640px",
+        "contentMax": "1200px",
+        "wideMax": "1280px",
+        "pageMin": "320px"
+      },
+      "grids": {
+        "colsMobile": "1",
+        "colsTablet": "2",
+        "colsDesktop": "3",
+        "colsWide": "4",
+        "gapSm": "12px",
+        "gapMd": "16px",
+        "gapLg": "24px",
+        "gapXl": "32px"
+      },
+      "padding": {
+        "pageMobile": "16px",
+        "pageDesktop": "24px",
+        "cardSm": "16px",
+        "cardMd": "24px",
+        "cardLg": "32px",
+        "sectionYMobile": "40px",
+        "sectionYDesktop": "64px"
+      },
+      "icons": {
+        "xs": "14px",
+        "sm": "16px",
+        "md": "20px",
+        "lg": "24px",
+        "xl": "32px",
+        "strokeWidth": "1.75"
       }
     }
   },

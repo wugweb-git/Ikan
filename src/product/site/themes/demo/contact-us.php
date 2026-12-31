@@ -20,7 +20,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
 }
 ?>
 
-<div class="ikan2-theme info-page site-page-below-nav">
+<main id="main-content" tabindex="-1" role="main" aria-label="Let's Talk" class="ikan2-theme info-page site-page-below-nav outline-none">
   <section class="info-band">
     <div class="info-band__inner">
       <p class="info-eyebrow">Let's Talk</p>
@@ -200,7 +200,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
 
     </div>
   </section>
-</div>
+</main>
 
 <?php
 if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {

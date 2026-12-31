@@ -50,7 +50,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
 }
 ?>
 
-<div class="ikan2-theme about-page site-page-below-nav">
+<main id="main-content" tabindex="-1" role="main" aria-label="About Us" class="ikan2-theme about-page site-page-below-nav outline-none">
 
   <!-- ── Hero ── -->
   <section class="about-band about-band--canvas">
@@ -182,7 +182,7 @@ if ( function_exists( 'ikan_maybe_render_replaced_blocks' ) && ikan_maybe_render
     </div>
   </section>
 
-</div>
+</main>
 
 <?php
 if ( function_exists( 'ikan_maybe_render_appended_blocks' ) ) {
